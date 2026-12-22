@@ -1542,6 +1542,38 @@
         }
       }
     },
+    "/v1/supplements": {
+      "get": {
+        "operationId": "getSupplements",
+        "summary": "Verified additive CC BY 4.0 FAC/CPA Single Audit summary and post-snapshot state RHTP delta watch",
+        "responses": {
+          "200": {
+            "description": "Aggregate GSA FAC CPA firm graph summary and verified OR/WA/VA/CA state award delta watch with SHA-256 provenance digests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Verified additive supplements",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/corrections": {
       "get": {
         "operationId": "listCorrections",

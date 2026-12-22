@@ -59,6 +59,7 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
         "/v1/budget-shift-check",
         "/v1/eligibility-check",
         "/v1/procurement-check",
+        "/v1/supplements",
         "/openapi.json",
         "/docs",
         "/.well-known/mcp.json",
@@ -138,3 +139,23 @@ def test_institutional_docs_completeness_and_hygiene() -> None:
         assert "glenview" not in text.lower(), f"Location tag in {doc_name}"
         assert "san antonio" not in text.lower(), f"Location tag in {doc_name}"
         assert "1.4.0" in text, f"{doc_name} missing 1.4.0 reference"
+
+
+def test_supplements_manifest_sha256_and_hygiene() -> None:
+    import hashlib
+
+    sup_dir = REPO_ROOT / "data" / "supplements"
+    manifest_path = sup_dir / "supplements-manifest.json"
+    assert manifest_path.is_file()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["core_worker_snapshot_sha256"] == EXPECTED_SHA
+    assert len(manifest["files"]) == 4
+
+    for fname, meta in manifest["files"].items():
+        fp = sup_dir / fname
+        assert fp.is_file(), f"Missing supplement {fname}"
+        raw = fp.read_bytes()
+        assert len(raw) == meta["bytes"], f"Byte mismatch on {fname}"
+        assert hashlib.sha256(raw).hexdigest() == meta["sha256"], f"SHA mismatch on {fname}"
+        txt = raw.decode("utf-8")
+        assert "reg074" not in txt.lower(), f"Internal suppression label leaked in {fname}"

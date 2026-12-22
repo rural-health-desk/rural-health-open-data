@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "as_of_date": "2026-12-22",
+  "source_note": "Aggregate national counts derived from official GSA Federal Audit Clearinghouse (FAC) bulk CSV filings matched to Rural Health Desk tracked hospitals. Zero personal contact data.",
+  "source_bundle_sha256": "da378fdc3cf04eb5c3c1f9285f376e4a93baa113c9f197a1095d07fd7a7780d2",
+  "summary": {
+    "total_hospitals": 1839,
+    "fac_matched_hospitals": 1118,
+    "fac_match_pct": 60.8,
+    "funded_hospitals": 683,
+    "funded_fac_matched": 526,
+    "funded_fac_match_pct": 77.0,
+    "independent_hospitals": 860,
+    "independent_fac_matched": 710,
+    "independent_fac_match_pct": 82.6,
+    "unique_cpa_firms": 139,
+    "hospitals_with_3yr_findings": 503,
+    "hospitals_with_procurement_findings": 54,
+    "critical_crossing_risk_count": 111
+  },
+  "top_10_cpa_firms": [
+    {
+      "cpa_firm": "Eide Bailly LLP",
+      "states_served": 22,
+      "hospitals_audited": 171,
+      "funded_rhtp_clients": 103,
+      "independent_clients": 124,
+      "verified_rhtp_exposure_usd": 169935832.0
+    },
+    {
+      "cpa_firm": "Forvis Mazars, LLP",
+      "states_served": 27,
+      "hospitals_audited": 165,
+      "funded_rhtp_clients": 86,
+      "independent_clients": 104,
+      "verified_rhtp_exposure_usd": 161132990.0
+    },
+    {
+      "cpa_firm": "Wipfli LLP",
+      "states_served": 23,
+      "hospitals_audited": 95,
+      "funded_rhtp_clients": 37,
+      "independent_clients": 73,
+      "verified_rhtp_exposure_usd": 65697651.0
+    },
+    {
+      "cpa_firm": "CliftonLarsonAllen LLP (CLA)",
+      "states_served": 20,
+      "hospitals_audited": 69,
+      "funded_rhtp_clients": 40,
+      "independent_clients": 55,
+      "verified_rhtp_exposure_usd": 73792493.0
+    },
+    {
+      "cpa_firm": "DZA (Dingus, Zarecor & Associates)",
+      "states_served": 14,
+      "hospitals_audited": 66,
+      "funded_rhtp_clients": 28,
+      "independent_clients": 59,
+      "verified_rhtp_exposure_usd": 69093702.0
+    },
+    {
+      "cpa_firm": "Ernst & Young LLP",
+      "states_served": 20,
+      "hospitals_audited": 44,
+      "funded_rhtp_clients": 9,
+      "independent_clients": 3,
+      "verified_rhtp_exposure_usd": 4794743.0
+    },
+    {
+      "cpa_firm": "KPMG LLP",
+      "states_served": 14,
+      "hospitals_audited": 42,
+      "funded_rhtp_clients": 12,
+      "independent_clients": 2,
+      "verified_rhtp_exposure_usd": 18958564.0
+    },
+    {
+      "cpa_firm": "Draffin & Tucker, LLP",
+      "states_served": 4,
+      "hospitals_audited": 37,
+      "funded_rhtp_clients": 30,
+      "independent_clients": 24,
+      "verified_rhtp_exposure_usd": 37066281.0
+    },
+    {
+      "cpa_firm": "Plante & Moran, PLLC",
+      "states_served": 6,
+      "hospitals_audited": 28,
+      "funded_rhtp_clients": 0,
+      "independent_clients": 7,
+      "verified_rhtp_exposure_usd": 0.0
+    },
+    {
+      "cpa_firm": "Blue & Co., LLC",
+      "states_served": 6,
+      "hospitals_audited": 26,
+      "funded_rhtp_clients": 13,
+      "independent_clients": 23,
+      "verified_rhtp_exposure_usd": 20814895.0
+    }
+  ]
+}

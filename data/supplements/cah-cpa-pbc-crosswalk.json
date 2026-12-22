@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0.0",
+  "owner": "Rural Health Desk",
+  "purpose": "Baseline 6-folder Single Audit readiness structure reconciled to each external CPA firm's actual Prepared By Client (PBC) request list to support audit-ready documentation for independent Critical Access Hospital engagements.",
+  "boundary_notice": "Operational grant documentation assembled for hospital management review and independent CPA audit support. Rural Health Desk does not render CPA audit opinions or legal advice. The state pass-through agency makes the 2 CFR 200.331 subrecipient determination; hospital management approves all submissions and, with its independent external CPA, assesses 2 CFR 200.501 Single Audit applicability based on aggregate federal expenditures in the fiscal year.",
+  "cpa_firms_covered": [
+    "DZA (Dingus, Zarecor & Associates)",
+    "Forvis Mazars",
+    "Wipfli",
+    "Eide Bailly",
+    "Blue & Co.",
+    "Lutz",
+    "CLA (CliftonLarsonAllen)"
+  ],
+  "folders": [
+    {
+      "folder_id": "01_Award_and_Amendments",
+      "folder_number": "01",
+      "title": "Award Notices, Amendments, SEFA & Legal-Entity Alias Reconciliation",
+      "description": "Executed federal and state pass-through grant agreements, approved budgets, NOFOs, SAM.gov UEI confirmations, period-of-performance amendments, SEFA workpapers, ALN/FAIN tracking, and hospital district or foundation alias reconciliation."
+    },
+    {
+      "folder_id": "02_Budget_and_10pct_Shift_Tracker_200_308",
+      "folder_number": "02",
+      "title": "Budget Revisions and 10% Shift Tracker (2 CFR 200.308(i))",
+      "description": "Approved budget line tracking, per-award cumulative budget-shift calculations, prior written agency approvals, and P.L. 119-21 / CMS RHTP Program Guidance cap compliance schedules."
+    },
+    {
+      "folder_id": "03_Procurement_Shield_200_320_214_216",
+      "folder_number": "03",
+      "title": "Procurement Shield (2 CFR 200.320, 200.214, 200.216, 200.319)",
+      "description": "Procurement policy, threshold determinations ($15,000 federal micro-purchase default / $350,000 SAT effective October 1, 2025), competitive quote matrices or sole-source justifications, SAM.gov exclusion evidence, prohibited telecom screenings, COI attestations, and spec-drafting firewalls."
+    },
+    {
+      "folder_id": "04_Reimbursement_Packets_and_GL_TieOut",
+      "folder_number": "04",
+      "title": "Reimbursement Packets, Cost Allowability, and GL Tie-Out",
+      "description": "Submitted state drawdown vouchers, vendor invoices, proof of payment, payroll time-and-effort records, general ledger cost-center exports, and non-supplanting evidence."
+    },
+    {
+      "folder_id": "05_Equipment_Inventory_200_313",
+      "folder_number": "05",
+      "title": "Federal Equipment Inventory & Property Tagging (2 CFR 200.313)",
+      "description": "Grant-funded equipment register ($10,000 per-unit threshold under updated 2 CFR 200.313), serial/FAIN/ALN property tagging, biennial physical inventory logs, safeguarding records, and federal disposition approvals."
+    },
+    {
+      "folder_id": "06_Progress_Reports_and_Board_Minutes",
+      "folder_number": "06",
+      "title": "Progress Reports, Board Oversight, and Closeout Records",
+      "description": "Quarterly and annual performance reports, Board of Trustees resolutions and grant oversight minutes, state agency correspondence, and corrective action records."
+    }
+  ],
+  "pbc_items": [
+    {
+      "pbc_code": "PBC-01A",
+      "folder_id": "01_Award_and_Amendments",
+      "pbc_request_title": "Executed Notice of Award (NOA) and State Pass-Through Subaward Agreements",
+      "uniform_guidance_citation": "2 CFR 200.332(a)",
+      "compliance_supplement_area": "Activities Allowed or Unallowed; Period of Performance",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Fully executed federal or state subaward agreement with Federal Award Identification Number (FAIN)",
+        "Assistance Listing Number (ALN, e.g., 93.798 for CMS RHTP) and pass-through entity contact",
+        "Approved project narrative, line-item budget, and period of performance dates"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Index executed award agreements, verify FAIN/ALN completeness, and flag missing state subaward elements before drawdown.",
+      "external_cpa_determination_role": "External CPA verifies federal award identification and reviews the state pass-through agency's 2 CFR 200.331 subrecipient determination."
+    },
+    {
+      "pbc_code": "PBC-01B",
+      "folder_id": "01_Award_and_Amendments",
+      "pbc_request_title": "Grant Amendments, No-Cost Extensions, and Carryover Approvals",
+      "uniform_guidance_citation": "2 CFR 200.308; 2 CFR 200.309",
+      "compliance_supplement_area": "Period of Performance",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Chronological log of all written award amendments and funding modifications",
+        "State or federal agency written approvals for period-of-performance extensions",
+        "Updated budget ceilings aligned to amended end dates"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Maintain chronological amendment index and reconcile obligation cutoff dates against project purchase orders.",
+      "external_cpa_determination_role": "External CPA tests cutoff and confirms expenditures occurred within the authorized period of performance."
+    },
+    {
+      "pbc_code": "PBC-01C",
+      "folder_id": "01_Award_and_Amendments",
+      "pbc_request_title": "Active SAM.gov Unique Entity Identifier (UEI) and Registration Proof",
+      "uniform_guidance_citation": "2 CFR Part 25",
+      "compliance_supplement_area": "Eligibility; Reporting",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz"],
+      "required_artifacts": [
+        "Dated SAM.gov registration summary showing active UEI and legal entity name",
+        "Renewal calendar alert set 45 days before annual expiration"
+      ],
+      "hospital_cfo_signoff_required": false,
+      "rhd_operational_role": "Archive timestamped SAM.gov registration PDFs and monitor annual renewal dates.",
+      "external_cpa_determination_role": "External CPA confirms entity eligibility and UEI match to federal reporting."
+    },
+    {
+      "pbc_code": "PBC-01D",
+      "folder_id": "01_Award_and_Amendments",
+      "pbc_request_title": "Program NOFO, State RFA Terms, and Special Award Conditions",
+      "uniform_guidance_citation": "2 CFR 200.208; P.L. 119-21 Sec. 71401",
+      "compliance_supplement_area": "Activities Allowed or Unallowed; Special Tests and Provisions",
+      "typical_cpa_firms": ["Forvis Mazars", "Wipfli", "Eide Bailly", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Official state RFA/NOFO and published FAQ addenda (including state-specific cost bars)",
+        "Checklist of special conditions attached to the hospital subaward"
+      ],
+      "hospital_cfo_signoff_required": false,
+      "rhd_operational_role": "Extract program prohibitions and statutory caps into the hospital's pre-draw compliance checklist.",
+      "external_cpa_determination_role": "External CPA designs compliance test procedures around binding award terms."
+    },
+    {
+      "pbc_code": "PBC-02A",
+      "folder_id": "01_Award_and_Amendments",
+      "pbc_request_title": "Draft Schedule of Expenditures of Federal Awards (SEFA) Supporting Schedule",
+      "uniform_guidance_citation": "2 CFR 200.510(b); 2 CFR 200.501",
+      "compliance_supplement_area": "SEFA Completeness and Accuracy",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Award-by-award schedule of federal expenditures incurred during the hospital's fiscal year by ALN, FAIN, and pass-through agency",
+        "Identification of direct federal awards vs. state pass-through awards (such as CMS RHTP ALN 93.798)",
+        "Reconciliation of total federal expenditures against the $1,000,000 expenditure-based Single Audit threshold"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Assemble operational expenditure rollups by ALN and fiscal year for CFO review.",
+      "external_cpa_determination_role": "External CPA audits the SEFA, selects major programs, renders audit opinions, and consults with hospital management as auditee on 2 CFR 200.501 Single Audit applicability (and 2 CFR 200.501(i) / 2 CFR 300.218(d) for for-profit entities where applicable)."
+    },
+    {
+      "pbc_code": "PBC-02B",
+      "folder_id": "01_Award_and_Amendments",
+      "pbc_request_title": "Legal-Entity Alias and Inter-Entity Pass-Through Memo (District / Foundation)",
+      "uniform_guidance_citation": "2 CFR 200.331; 2 CFR 200.510",
+      "compliance_supplement_area": "Subrecipient Monitoring; SEFA Reporting Entity",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Eide Bailly", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Written memo linking named awardee entity (e.g., Hospital Service District or Hospital Foundation) to operating hospital accounts",
+        "Inter-entity transfer agreement or board resolution authorizing fund flow and cost reimbursement",
+        "EIN and UEI cross-reference table showing which legal entity incurs expenditures"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Identify district/foundation alias mismatches early and organize inter-entity transfer documentation.",
+      "external_cpa_determination_role": "External CPA evaluates reporting-entity consolidation and blended component unit treatment alongside the state pass-through agency's 2 CFR 200.331 subrecipient determination."
+    },
+    {
+      "pbc_code": "PBC-02C",
+      "folder_id": "01_Award_and_Amendments",
+      "pbc_request_title": "SEFA to Trial Balance and General Ledger Reconciliation",
+      "uniform_guidance_citation": "2 CFR 200.302(b)",
+      "compliance_supplement_area": "Financial Management; SEFA Accuracy",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Bridge tying grant-fund trial balance accounts and cost-center activity to SEFA expenditure totals",
+        "Explanation of timing differences between cash reimbursement received and accrual-basis expenditures incurred",
+        "Confirmation of zero double-counting between Medicare cost report reimbursable costs and federal grant draws"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Prepare monthly and year-end grant-to-GL tie-out workpapers for CFO approval.",
+      "external_cpa_determination_role": "External CPA reconciles SEFA to audited financial statements and evaluates Medicare cost report offset implications."
+    },
+    {
+      "pbc_code": "PBC-02D",
+      "folder_id": "01_Award_and_Amendments",
+      "pbc_request_title": "Prior-Year Audit Findings and Schedule of Prior Audit Findings Follow-Up",
+      "uniform_guidance_citation": "2 CFR 200.511",
+      "compliance_supplement_area": "Audit Follow-Up",
+      "typical_cpa_firms": ["Forvis Mazars", "Wipfli", "Eide Bailly", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Copy of prior-year Single Audit report (if applicable) and corrective action status log",
+        "Evidence of implemented controls for any prior grant compliance observations"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Track corrective action milestones and assemble supporting control evidence.",
+      "external_cpa_determination_role": "External CPA evaluates prior finding resolution and low-risk auditee criteria."
+    },
+    {
+      "pbc_code": "PBC-03A",
+      "folder_id": "02_Budget_and_10pct_Shift_Tracker_200_308",
+      "pbc_request_title": "Approved Budget vs. Actual Expenditure Tracker by Cost Category",
+      "uniform_guidance_citation": "2 CFR 200.302(b)(4); 2 CFR 200.308",
+      "compliance_supplement_area": "Allowable Costs; Financial Management",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Line-by-line budget-to-actual worksheet updated after each monthly drawdown",
+        "Variance commentary for every category above or below approved budget lines"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Maintain live budget-vs-actual schedules and flag budget overruns before invoice submission.",
+      "external_cpa_determination_role": "External CPA tests whether expenditures stayed within approved budget categories."
+    },
+    {
+      "pbc_code": "PBC-03B",
+      "folder_id": "02_Budget_and_10pct_Shift_Tracker_200_308",
+      "pbc_request_title": "Cumulative 10% Budget-Shift Log and Prior Agency Revision Approvals",
+      "uniform_guidance_citation": "2 CFR 200.308(i); 2 CFR 200.308(f)",
+      "compliance_supplement_area": "Allowable Costs; Program Budget Modifications",
+      "typical_cpa_firms": ["Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Per-award calculation of cumulative transfers among direct-cost categories against the 10% threshold (where Federal share exceeds the $350,000 Simplified Acquisition Threshold) or stricter state RFA threshold",
+        "Written state agency prior-approval emails or signed budget revision notices for any shift requiring approval",
+        "Prior-approval documentation for any scope change, key personnel change, or capital equipment change"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Calculate per-award cumulative shift percentages before each purchase and draft budget modification requests for hospital submission.",
+      "external_cpa_determination_role": "External CPA tests compliance with prior-approval requirements under 2 CFR 200.308."
+    },
+    {
+      "pbc_code": "PBC-03C",
+      "folder_id": "02_Budget_and_10pct_Shift_Tracker_200_308",
+      "pbc_request_title": "P.L. 119-21 & CMS RHTP Cap & Indirect/Admin Cost Allocation Schedule",
+      "uniform_guidance_citation": "P.L. 119-21 Sec. 71401; CMS RHTP Guidance; 2 CFR 200.414",
+      "compliance_supplement_area": "Allowable Costs; Special Tests and Provisions",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Schedule documenting adherence to P.L. 119-21 Sec. 71401 (10% state admin limit) and CMS RHTP Program Guidance/FAQ caps (5% full EHR replacement where a HITECH-certified EHR was in place on September 1, 2025, 15% provider payments, 20% renovations, 0% ground-up construction)",
+        "Indirect cost rate agreement or 2 CFR 200.414(f) de minimis election documentation where applicable"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Track categorical spend percentages against statutory, CMS guidance, and state RFA caps on every packet.",
+      "external_cpa_determination_role": "External CPA tests adherence to program caps and indirect cost methodology."
+    },
+    {
+      "pbc_code": "PBC-04A",
+      "folder_id": "03_Procurement_Shield_200_320_214_216",
+      "pbc_request_title": "Written Hospital Procurement Policy & Micro-Purchase Threshold Documentation",
+      "uniform_guidance_citation": "2 CFR 200.318(a); 2 CFR 200.320(a)(1)",
+      "compliance_supplement_area": "Procurement, Suspension and Debarment",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Board-approved hospital procurement policy compliant with 2 CFR 200.318 through 200.327 (applying $15,000 federal micro-purchase default effective October 1, 2025 under FAR 2.101 / 2 CFR 200.1, or stricter lower local threshold under 2 CFR 200.318(a))",
+        "Annual micro-purchase self-certification memo (if hospital uses a threshold above $15,000 up to $50,000 under 2 CFR 200.320(a)(1)(iv) based on 2 CFR 200.520 low-risk auditee status, annual internal risk assessment, or higher state-law limit; cognizant agency approval required above $50,000)"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Confirm current hospital procurement thresholds before initiating grant-funded purchases and log threshold rules per file.",
+      "external_cpa_determination_role": "External CPA evaluates whether hospital written procurement policies meet Uniform Guidance standards."
+    },
+    {
+      "pbc_code": "PBC-04B",
+      "folder_id": "03_Procurement_Shield_200_320_214_216",
+      "pbc_request_title": "Competitive Quote Matrices, Bid Tabulations, or Sole-Source Justifications",
+      "uniform_guidance_citation": "2 CFR 200.320(a)-(c); 2 CFR 200.318(i)",
+      "compliance_supplement_area": "Procurement, Suspension and Debarment",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Procurement File Cover Sheet recording cost/price rationale and selection basis for every grant purchase",
+        "Price or rate quotations from an adequate number of qualified sources (commonly two to three written quotes per hospital purchasing policy) for small purchases up to the $350,000 Simplified Acquisition Threshold, or sealed-bid/RFP evaluation records above $350,000",
+        "Written sole-source justification citing a qualifying 2 CFR 200.320(c) basis where competition was not feasible"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Build complete vendor-neutral quote comparison matrices and verify documentation completeness before PO execution.",
+      "external_cpa_determination_role": "External CPA samples grant procurements to verify competitive procedures and cost/price analysis."
+    },
+    {
+      "pbc_code": "PBC-04C",
+      "folder_id": "03_Procurement_Shield_200_320_214_216",
+      "pbc_request_title": "SAM.gov Suspension and Debarment Verification Logs",
+      "uniform_guidance_citation": "2 CFR 200.214; 2 CFR 180.300; 2 CFR Part 180",
+      "compliance_supplement_area": "Procurement, Suspension and Debarment",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Timestamped SAM.gov exclusion search PDF/screenshot dated prior to contract award or PO execution",
+        "Vendor legal name, UEI/CAGE code, and clear-status log for every covered transaction"
+      ],
+      "hospital_cfo_signoff_required": false,
+      "rhd_operational_role": "Run and archive dated SAM.gov exclusion screenshots for every vendor prior to hospital commitment.",
+      "external_cpa_determination_role": "External CPA verifies suspension and debarment controls were performed prior to contract award."
+    },
+    {
+      "pbc_code": "PBC-04D",
+      "folder_id": "03_Procurement_Shield_200_320_214_216",
+      "pbc_request_title": "Prohibited Telecommunications & Surveillance Vendor Screening (NDAA Sec. 889)",
+      "uniform_guidance_citation": "2 CFR 200.216; 2 CFR Appendix II",
+      "compliance_supplement_area": "Procurement, Suspension and Debarment; Allowable Costs",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Completed vendor screening checklist confirming zero Huawei, ZTE, Hytera, Hikvision, or Dahua equipment or services",
+        "Required 2 CFR Part 200 Appendix II federal contract clauses attached to purchase orders and vendor agreements"
+      ],
+      "hospital_cfo_signoff_required": false,
+      "rhd_operational_role": "Document 5-entity telecom screening and verify Appendix II contract rider inclusion on every IT/equipment purchase.",
+      "external_cpa_determination_role": "External CPA reviews compliance with federal telecom prohibitions and required contract clauses."
+    },
+    {
+      "pbc_code": "PBC-04E",
+      "folder_id": "03_Procurement_Shield_200_320_214_216",
+      "pbc_request_title": "Conflict-of-Interest, No-Gratuities, and 2 CFR 200.319(b) Spec-Drafting Firewall Log",
+      "uniform_guidance_citation": "2 CFR 200.318(c); 2 CFR 200.319(b)",
+      "compliance_supplement_area": "Procurement, Suspension and Debarment",
+      "typical_cpa_firms": ["Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Signed written Conflict-of-Interest and No-Gratuities attestations from procurement participants",
+        "Door 1 to Door 2 Firewall Attestation confirming that any consultant drafting specifications or SOWs is excluded from competing on the resulting contract"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Collect signed hospital COI attestations and maintain the 2 CFR 200.319(b) spec-author firewall log on every procurement.",
+      "external_cpa_determination_role": "External CPA evaluates organizational conflict-of-interest controls and full-and-open competition safeguards."
+    },
+    {
+      "pbc_code": "PBC-05A",
+      "folder_id": "04_Reimbursement_Packets_and_GL_TieOut",
+      "pbc_request_title": "Submitted State Reimbursement Vouchers and Payment Remittance Advices",
+      "uniform_guidance_citation": "2 CFR 200.305(b)",
+      "compliance_supplement_area": "Cash Management; Reporting",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Complete copy of each monthly or quarterly reimbursement voucher packet submitted to the state pass-through agency",
+        "Proof of prior payment (ACH/check clearance) before reimbursement drawdown under 2 CFR 200.305(b)(3)",
+        "State remittance advices and bank deposit confirmations tied to voucher totals"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Assemble voucher binders, verify proof-of-payment attachments, and track state turnaround and remittance reconciliation.",
+      "external_cpa_determination_role": "External CPA tests cash management timing and reconciles state draws to underlying expenditures."
+    },
+    {
+      "pbc_code": "PBC-05B",
+      "folder_id": "04_Reimbursement_Packets_and_GL_TieOut",
+      "pbc_request_title": "Vendor Invoices, Receiving Reports, and Cost Allowability Review Sheets",
+      "uniform_guidance_citation": "2 CFR 200.403; 2 CFR 200.404; 2 CFR 200.405",
+      "compliance_supplement_area": "Allowable Costs / Cost Principles",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Itemized vendor invoices showing service dates within the approved period of performance",
+        "Receiving/delivery sign-off for equipment and capital acquisitions",
+        "Pre-draw screening confirming zero state-barred items (such as barred direct food costs in KS/AZ/DE) and zero unallowable costs under Subpart E"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Pre-screen every invoice against Subpart E and state RFA disallowance lists prior to CFO approval.",
+      "external_cpa_determination_role": "External CPA selects non-payroll disbursement samples to test allowability, allocability, and reasonableness."
+    },
+    {
+      "pbc_code": "PBC-05C",
+      "folder_id": "04_Reimbursement_Packets_and_GL_TieOut",
+      "pbc_request_title": "Payroll Time-and-Effort Records and Benefit Allocation Support",
+      "uniform_guidance_citation": "2 CFR 200.430(g); 2 CFR 200.431",
+      "compliance_supplement_area": "Allowable Costs / Cost Principles (Payroll)",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Payroll registers and approved time-and-effort distributions for grant-charged staff",
+        "Fringe benefit allocation schedule showing consistent treatment across federal and non-federal cost centers",
+        "Non-supplanting memo confirming grant-funded clinical roles expand capacity rather than replacing existing operating lines"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Compile pay-period effort certifications and verify payroll totals tie cleanly to general ledger grant cost centers.",
+      "external_cpa_determination_role": "External CPA samples grant-charged payroll transactions and tests internal controls over personnel compensation."
+    },
+    {
+      "pbc_code": "PBC-05D",
+      "folder_id": "05_Equipment_Inventory_200_313",
+      "pbc_request_title": "Grant-Funded Equipment Inventory & Physical Control Log",
+      "uniform_guidance_citation": "2 CFR 200.313(d)",
+      "compliance_supplement_area": "Equipment and Real Property Management",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Property ledger for federal grant equipment (>= $10,000 unit cost under updated Uniform Guidance) with serial number, FAIN, location, acquisition cost, federal participation percentage, and condition",
+        "Biennial physical inventory schedule and maintenance/safeguarding records"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Maintain grant-tagged asset schedules tied to capital invoices and fixed-asset ledger entries.",
+      "external_cpa_determination_role": "External CPA verifies existence, federal property tagging, and disposition compliance."
+    },
+    {
+      "pbc_code": "PBC-06A",
+      "folder_id": "06_Progress_Reports_and_Board_Minutes",
+      "pbc_request_title": "Quarterly and Annual Financial & Performance Progress Reports",
+      "uniform_guidance_citation": "2 CFR 200.328; 2 CFR 200.329",
+      "compliance_supplement_area": "Reporting",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Copies of all submitted quarterly/annual state RHTP or federal HRSA/USDA financial and programmatic reports",
+        "Portal submission receipts confirming on-time filing",
+        "Workpapers tying reported financial figures directly to general ledger balances"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Draft operational progress narratives and financial report tie-outs for hospital management approval and submission.",
+      "external_cpa_determination_role": "External CPA tests report timeliness and traces reported key line items to accounting records."
+    },
+    {
+      "pbc_code": "PBC-06B",
+      "folder_id": "06_Progress_Reports_and_Board_Minutes",
+      "pbc_request_title": "Board of Trustees Grant Resolutions and Quarterly Oversight Minutes",
+      "uniform_guidance_citation": "2 CFR 200.303",
+      "compliance_supplement_area": "Internal Controls Over Compliance",
+      "typical_cpa_firms": ["DZA (Dingus, Zarecor & Associates)", "Forvis Mazars", "Wipfli", "Eide Bailly", "Blue & Co.", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Board resolution approving grant acceptance, signatory authority, and any inter-entity pass-through arrangement",
+        "Quarterly Board of Trustees Grant Oversight Summaries and approved meeting minutes documenting governance review"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Prepare 1-page Quarterly Board Oversight Summaries linking authorization, spend pace, procurement shield status, and open exceptions.",
+      "external_cpa_determination_role": "External CPA evaluates control environment and governance oversight under COSO and 2 CFR 200.303."
+    },
+    {
+      "pbc_code": "PBC-06C",
+      "folder_id": "06_Progress_Reports_and_Board_Minutes",
+      "pbc_request_title": "State Agency Monitoring Correspondence and Exception Resolution Log",
+      "uniform_guidance_citation": "2 CFR 200.332(d); 2 CFR 200.334",
+      "compliance_supplement_area": "Monitoring; Record Retention",
+      "typical_cpa_firms": ["Forvis Mazars", "Wipfli", "Eide Bailly", "Lutz", "CLA (CliftonLarsonAllen)"],
+      "required_artifacts": [
+        "Complete log of state pass-through desk reviews, reimbursement exception notices, and written hospital responses",
+        "Confirmation of 3-year post-final-report record retention schedule (2 CFR 200.334)"
+      ],
+      "hospital_cfo_signoff_required": true,
+      "rhd_operational_role": "Log every state agency question, prepare corrective documentation packages, and maintain the complete correspondence archive.",
+      "external_cpa_determination_role": "External CPA reviews pass-through monitoring letters for potential questioned costs or noncompliance."
+    }
+  ]
+}

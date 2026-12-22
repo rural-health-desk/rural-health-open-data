@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "as_of_date": "2026-12-22",
+  "license_data": "CC-BY-4.0",
+  "core_worker_snapshot_sha256": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba",
+  "notice": "Additive verified public-record supplements synced alongside the immutable core 2026-12-22 release bundle. Zero PII, zero PHI, zero CPA audit opinions or legal advice.",
+  "files": {
+    "fac-cpa-national-summary.json": {
+      "bytes": 3255,
+      "sha256": "4af4209466be106b6cd6f6d8467c03b941bbe94d5fa17b50c71f0dd7c6ff0ad4",
+      "source_note": "Factory 4 public/data (GSA FAC CPA firm graph aggregate summary)"
+    },
+    "rhtp-state-delta-watch.json": {
+      "bytes": 4685,
+      "sha256": "4c40779eb4b62a9b1e21e3e17105e065a07f25dfcd8b4636c1fc907e4e5cb09c",
+      "source_note": "Factory 4 public/data (post-snapshot OR/WA/VA/CA verified award delta watch)"
+    },
+    "cah-cpa-pbc-crosswalk.json": {
+      "bytes": 30129,
+      "sha256": "f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2",
+      "source_note": "Canonical 6-folder, 23-item rural CAH Single Audit PBC crosswalk across 7 CPA firms"
+    },
+    "national-2027-grant-calendar.csv": {
+      "bytes": 19590,
+      "sha256": "d35776335cb4ff5ffbeb6c32a79dca2fc0ebf1531ccc62cab40ae40a76b08923",
+      "source_note": "Factory 1 verified 2027 multi-grant funding calendar (84 rows, Grants.gov + RHTP + USDA + FCC)"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "as_of_date": "2026-12-22",
+  "source_note": "Supplement tracking official executed .gov state releases verified after the 2026-12-22 immutable snapshot. Pending formal integration into the canonical release bundle. Zero fabricated per-hospital splits on pool-only state PDFs.",
+  "source_bundle_sha256": "6624357401b67cc5aa2e23a957c1932818e06008c126837bf0c3adc2732cda4c",
+  "summary": {
+    "baseline_funded_hospitals": 683,
+    "net_new_hospitals_verified": 34,
+    "net_new_independent_hospitals": 27,
+    "combined_funded_hospitals": 717,
+    "oregon_matched_facility_usd": 13496959.8,
+    "oregon_matched_hospitals": 9,
+    "washington_obligated_hospitals_pool_only": 25,
+    "non_final_rows_excluded": 141
+  },
+  "oregon_verified_facilities": [
+    {
+      "ccn": "381321",
+      "hospital_name": "Grande Ronde Hospital",
+      "award_rows": 1,
+      "total_usd": 3208988.0,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    },
+    {
+      "ccn": "381307",
+      "hospital_name": "Harney District Hospital",
+      "award_rows": 1,
+      "total_usd": 2409781.19,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    },
+    {
+      "ccn": "381318",
+      "hospital_name": "Providence Hood River Memorial Hospital",
+      "award_rows": 1,
+      "total_usd": 2294245.23,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    },
+    {
+      "ccn": "381306",
+      "hospital_name": "Wallowa Memorial Hospital",
+      "award_rows": 2,
+      "total_usd": 1862541.76,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    },
+    {
+      "ccn": "381311",
+      "hospital_name": "Lower Umpqua Hospital District",
+      "award_rows": 2,
+      "total_usd": 1850000.0,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    },
+    {
+      "ccn": "381323",
+      "hospital_name": "Samaritan Lebanon Community Hospital",
+      "award_rows": 1,
+      "total_usd": 796298.3,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    },
+    {
+      "ccn": "381322",
+      "hospital_name": "Curry General Hospital",
+      "award_rows": 1,
+      "total_usd": 600000.0,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    },
+    {
+      "ccn": "381316",
+      "hospital_name": "Peace Harbor Medical Center",
+      "award_rows": 1,
+      "total_usd": 246020.98,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    },
+    {
+      "ccn": "381302",
+      "hospital_name": "Samaritan North Lincoln Hospital",
+      "award_rows": 1,
+      "total_usd": 229084.34,
+      "source_url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx"
+    }
+  ],
+  "state_sources": [
+    {
+      "state": "OR",
+      "label": "Oregon OHA Year 1 Approved Catalyst Awards (.xlsx)",
+      "url": "https://www.oregon.gov/oha/HPA/HP/Documents/RHTP-Awards-Data.xlsx",
+      "sha256_prefix": "3939ce5c65ae",
+      "status": "executed_disclosed_usd",
+      "note": "9 net-new tracked rural hospitals with exact disclosed awards ($13.5M matched hospital subtotal across 103 workbook rows)."
+    },
+    {
+      "state": "WA",
+      "label": "Washington HCA Obligated Funds (.pdf)",
+      "url": "https://www.hca.wa.gov/assets/program/rht-obligated-funds.pdf",
+      "sha256_prefix": "2f2169108d7e",
+      "status": "executed_pool_only_no_splits",
+      "note": "25 net-new tracked rural hospitals named in $181.26M obligated portfolio; zero per-hospital dollar splits fabricated."
+    },
+    {
+      "state": "VA",
+      "label": "Virginia VDH Rural Maternal Grants (Dec 11, 2026)",
+      "url": "https://www.vdh.virginia.gov/blog/2026/12/11/secretary-figueroa-announces-nearly-12-million-to-improve-maternal-care-in-rural-areas/",
+      "sha256_prefix": "b37effb5f08a",
+      "status": "executed_pool_only_no_splits",
+      "note": "21 grant rows disclosed inside a nearly $12M maternal-care pool; individual splits not published."
+    },
+    {
+      "state": "CA",
+      "label": "California HCAI CalRHT Recommended List",
+      "url": "https://hcai.ca.gov/rural-health/calrht/calrht-program-updates/",
+      "sha256_prefix": "058b7845c314",
+      "status": "excluded_recommended_only",
+      "note": "108 recommended-only entries strictly excluded until final subrecipient execution."
+    }
+  ]
+}

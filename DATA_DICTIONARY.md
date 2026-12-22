@@ -115,6 +115,7 @@ Two additional immutable, zero-PII reference datasets are served directly by the
 
 - **2027 Multi-Grant Funding Calendar** (`GET /v1/grant-deadlines`, MCP `get_grant_deadlines`): 85 active and upcoming opportunities spanning state RHTP RFAs, 50-state Year 2 RHTP cycles, HRSA FORHP, HHS-HRSA, USDA Rural Development, FCC RHC, and live Grants.gov postings (`grant_calendar_sha256`: `e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f`).
 - **Rural CAH Single Audit PBC Crosswalk** (`GET /v1/compliance/pbc-crosswalk`, MCP `get_cpa_pbc_checklist`): Canonical 6-folder, 23-item Prepared By Client crosswalk reconciled across 7 rural CPA audit firms (`pbc_crosswalk_sha256`: `f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2`).
+- **Additive CC BY 4.0 Supplements** (`data/supplements/`, `GET /v1/supplements`, verified by `data/supplements/supplements-manifest.json`): `fac-cpa-national-summary.json` (aggregate GSA FAC CPA firm graph), `rhtp-state-delta-watch.json` (post-snapshot OR/WA/VA/CA delta watch), `cah-cpa-pbc-crosswalk.json`, and `national-2027-grant-calendar.csv`.
 
 ## Scope and Boundary Notice
 

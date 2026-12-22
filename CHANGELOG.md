@@ -25,6 +25,12 @@ and public dataset bundle are documented in this file.
   and [METHODOLOGY.md](METHODOLOGY.md) covering every table column, `.gov`
   data lineage, SHA-256 receipt replay, and `2 CFR Part 200` / `P.L. 119-21`
   citation standards.
+- **Additive Verified Supplements (`data/supplements/`, `GET /v1/supplements`):**
+  Synced byte-exact CC BY 4.0 supplements (`fac-cpa-national-summary.json`,
+  `rhtp-state-delta-watch.json`, `cah-cpa-pbc-crosswalk.json`, and
+  `national-2027-grant-calendar.csv`) with `supplements-manifest.json` SHA-256
+  verification and `.gitattributes` preservation without altering the locked
+  core snapshot (`cfd93ef705fb...`).
 - **Expanded Verification Suite and CI:** Added `tests/test_v140_toolkit.py`
   verifying all 7 MCP client configs, `mcp/openapi-chatgpt.json`, all 8 SQL
   queries in both SQLite and DuckDB, both Python examples, and institutional

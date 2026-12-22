@@ -1,2 +1,3 @@
 data/* -text
+data/supplements/* -text
 warehouse/*.parquet binary

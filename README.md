@@ -129,7 +129,7 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - `GET /v1/admin-cap-check` (exact integer-cent `2 CFR 200.414(f)` 15% de minimis vs. NICRA vs. 10% RHTP cap, `no-store`)
 - `GET /v1/budget-shift-check` (exact integer-cent `2 CFR 200.308(i)` 10% cumulative budget-shift evaluator, `no-store`)
 - `GET /v1/eligibility-check`, `GET /v1/procurement-check` (`no-store`)
-- `GET /v1/national-benchmarks`, `GET /v1/signals`
+- `GET /v1/national-benchmarks`, `GET /v1/signals`, `GET /v1/supplements`
 
 ### MCP v1.4.0 Read-Only Tools (13 Tools, All Annotated Read-Only)
 
