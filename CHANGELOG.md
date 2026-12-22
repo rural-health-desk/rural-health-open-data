@@ -6,20 +6,24 @@ and public dataset bundle are documented in this file.
 ## [1.2.1] - Release `2026-12-22`
 
 ### Changed
-- **Expanded 7-State Merged Public Release (`data/`, `warehouse/*.parquet`):**
-  Synced the expanded public release bundle (`worker_snapshot_sha256`:
-  `0b758731d49e67498e017375a35bea27f262f79ae9c6f2c16cb4584dda998a99`) covering
-  **687 funded rural hospitals across 36 states** (`1,152` unmatched hospitals
-  preserving strict blank / SQL `NULL`) and **1,287 verified public award
-  actions** (`1,287 / 1,287` direct source URLs, `780` legal-entity alias
-  matches across `416` hospitals), including newly added awards in Wisconsin
-  (`21` funded hospitals) and Missouri (`13` funded hospitals) alongside SC,
-  MS, AR, CO, and MD updates.
+- **Final Post-Audit Public Release (`data/`, `warehouse/*.parquet`):**
+  Synced the locked post-audit public release bundle (`worker_snapshot_sha256`:
+  `0cc3eda0afd84051602fa1ab9365b4c6380bab0f1df63fbfeca385eb45877a7a`) covering
+  **682 funded rural hospitals across 35 states** (`$1,132,721,207` total
+  verified facility awards, `359` at `$1M+`, `427` independent funded, `1,157`
+  unmatched preserving strict blank / SQL `NULL`, `962` indexable profiles) and
+  **1,281 verified public award actions** (`1,281 / 1,281` direct source URLs,
+  `0` pending URLs, `0` unverified spend-by dates, `780` legal-entity alias
+  matches across `413` hospitals). Includes 4 verified Wyoming rural hospital
+  winners (`531316`, `531313`, `531315`, `531311`; `WY: 17` funded), newly
+  added Wisconsin (`21`) and Missouri (`13`) funded cohorts, exclusion of 7
+  CMS-review-contingent Michigan entries, and removal of 2 superseded July 31
+  South Carolina rows.
 - **Rebuilt Apache Parquet Warehouse & CI Assertions:** Rebuilt all 4 ZSTD
-  Parquet files (`~207 KB` total), updated `mcp/server.json` to version
-  `1.2.1`, updated `.github/workflows/verify-release.yml` pre-rebuild Parquet
-  assertions, and updated all 4 national benchmark cohorts in
-  `tests/test_receipt_replay.py` verified natively in DuckDB 2.0.1.
+  Parquet files (`~206 KB` total), synced `mcp/server.json` (`v1.2.1`), updated
+  `.github/workflows/verify-release.yml` pre-rebuild Parquet assertions, and
+  verified all 4 national benchmark cohorts natively in DuckDB 2.0.1 with zero
+  mismatches against `rhd-open-data`.
 
 ## [1.2.0] - Release `2026-12-22`
 

@@ -1566,16 +1566,16 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 7,
+      "published_hospital_awards_count": 0,
       "total_hospitals_count": 54,
       "independent_hospitals_count": 16,
-      "independent_unfunded_count": 10,
+      "independent_unfunded_count": 16,
       "rhtp_peer_sizing": {
-        "cohort_label": "Michigan public rural hospital awards",
-        "count": 7,
-        "min_usd": 83333,
-        "median_usd": 330000,
-        "max_usd": 1000000
+        "cohort_label": "No verified in-state hospital subawards published yet in Michigan",
+        "count": 0,
+        "min_usd": null,
+        "median_usd": null,
+        "max_usd": null
       },
       "signals": [
         {
@@ -1612,8 +1612,8 @@
           "signal_id": "sig-mi-subaward-cadence",
           "state": "MI",
           "category": "subaward_publication",
-          "headline": "7 of 54 tracked Michigan rural hospitals hold published facility awards",
-          "detail": "Public notices document 7 funded rural hospitals across Michigan; 10 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "No facility-level rural hospital RHTP subawards published yet in Michigan",
+          "detail": "Public notices document 0 funded rural hospitals across Michigan; 16 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
           "source_url": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid/rural-health-transformation-program",
           "rule_id": "STATE-SUBAWARD-CADENCE"
@@ -2862,16 +2862,16 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 5,
+      "published_hospital_awards_count": 3,
       "total_hospitals_count": 12,
       "independent_hospitals_count": 2,
       "independent_unfunded_count": 0,
       "rhtp_peer_sizing": {
-        "cohort_label": "South Carolina Critical Access Hospital RHTP awards",
-        "count": 2,
+        "cohort_label": "South Carolina rural hospital RHTP awards",
+        "count": 3,
         "min_usd": 3046165,
-        "median_usd": 4960351,
-        "max_usd": 6874537
+        "median_usd": 9712520,
+        "max_usd": 13438749
       },
       "signals": [
         {
@@ -2908,8 +2908,8 @@
           "signal_id": "sig-sc-subaward-cadence",
           "state": "SC",
           "category": "subaward_publication",
-          "headline": "5 of 12 tracked South Carolina rural hospitals hold published facility awards",
-          "detail": "Public notices document 5 funded rural hospitals across South Carolina; 0 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "3 of 12 tracked South Carolina rural hospitals hold published facility awards",
+          "detail": "Public notices document 3 funded rural hospitals across South Carolina; 0 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
           "source_url": "https://www.scdhhs.gov/rural-health-transformation-program-rhtp",
           "rule_id": "STATE-SUBAWARD-CADENCE"
@@ -3592,15 +3592,15 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 13,
+      "published_hospital_awards_count": 17,
       "total_hospitals_count": 21,
       "independent_hospitals_count": 14,
-      "independent_unfunded_count": 4,
+      "independent_unfunded_count": 1,
       "rhtp_peer_sizing": {
         "cohort_label": "Wyoming public rural hospital awards",
-        "count": 13,
-        "min_usd": 584262,
-        "median_usd": 1750000,
+        "count": 17,
+        "min_usd": 1000000,
+        "median_usd": 3847000,
         "max_usd": 7799858
       },
       "signals": [
@@ -3638,8 +3638,8 @@
           "signal_id": "sig-wy-subaward-cadence",
           "state": "WY",
           "category": "subaward_publication",
-          "headline": "13 of 21 tracked Wyoming rural hospitals hold published facility awards",
-          "detail": "Public notices document 13 funded rural hospitals across Wyoming; 4 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "17 of 21 tracked Wyoming rural hospitals hold published facility awards",
+          "detail": "Public notices document 17 funded rural hospitals across Wyoming; 1 independent rural hospital has no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
           "source_url": "https://health.wyo.gov/admin/rural-health-transformation-program/",
           "rule_id": "STATE-SUBAWARD-CADENCE"

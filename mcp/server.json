@@ -19,7 +19,7 @@
     "com.ruralhealthdesk/open-data": {
       "server_id": "rural-health-desk-open-data",
       "release_id": "2026-12-22",
-      "dataset_sha256": "0b758731d49e67498e017375a35bea27f262f79ae9c6f2c16cb4584dda998a99",
+      "dataset_sha256": "0cc3eda0afd84051602fa1ab9365b4c6380bab0f1df63fbfeca385eb45877a7a",
       "read_only": true,
       "authentication": {
         "required": false,

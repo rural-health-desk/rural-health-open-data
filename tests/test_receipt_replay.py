@@ -32,7 +32,7 @@ from sync_release import RELEASE_FILES, sha256_file, verify_release_dir
 from weekly_release_check import compute_release_diff, render_markdown_report
 
 EXPECTED_WORKER_SNAPSHOT_SHA256 = (
-    "0b758731d49e67498e017375a35bea27f262f79ae9c6f2c16cb4584dda998a99"
+    "0cc3eda0afd84051602fa1ab9365b4c6380bab0f1df63fbfeca385eb45877a7a"
 )
 LOCAL_WORKER_SNAPSHOT = DATA_DIR / "rhd-worker-snapshot.json"
 SOURCE_WORKER_SNAPSHOT = pathlib.Path(
@@ -64,7 +64,7 @@ def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
     v = report["verified_files"]
     assert v["rhtp-50-state-summary.csv"]["rows"] == 50
     assert v["rural-hospitals-benchmark.csv"]["rows"] == 1839
-    assert v["rhtp-award-actions.csv"]["rows"] == 1287
+    assert v["rhtp-award-actions.csv"]["rows"] == 1281
     assert v["state-signals.json"]["rows"] == 204
     assert v["rhd-worker-snapshot.json"]["rows"] == 1839
     assert v["rhd-worker-snapshot.json"]["sha256"] == manifest_sha
@@ -121,7 +121,7 @@ def test_warehouse_manifest_and_hashes(built_warehouse: dict) -> None:
     assert manifest["table_counts"] == {
         "rhtp_states": 50,
         "rural_hospitals": 1839,
-        "rhtp_award_actions": 1287,
+        "rhtp_award_actions": 1281,
         "state_signals": 204,
     }
     expected_artifacts = {
@@ -159,10 +159,10 @@ def test_p0_p1_data_hygiene_and_null_conventions(built_warehouse: dict) -> None:
     )
     row = counts[0]
     assert row["total_hospitals"] == 1839
-    assert row["funded_hospitals"] == 687
-    assert row["unmatched_hospitals"] == 1152
-    assert row["unmatched_null_usd"] == 1152
-    assert row["unmatched_null_alias_usd"] == 1152
+    assert row["funded_hospitals"] == 682
+    assert row["unmatched_hospitals"] == 1157
+    assert row["unmatched_null_usd"] == 1157
+    assert row["unmatched_null_alias_usd"] == 1157
 
     # 2. Zero AK Letters of Interest, zero OR pending notices, zero unverified spend_by dates
     _, bad_actions = execute_local_sql(
@@ -178,8 +178,8 @@ def test_p0_p1_data_hygiene_and_null_conventions(built_warehouse: dict) -> None:
         db_path=db_path,
     )
     a = bad_actions[0]
-    assert a["total_actions"] == 1287
-    assert a["verified_urls"] == 1287
+    assert a["total_actions"] == 1281
+    assert a["verified_urls"] == 1281
     assert a["ak_lois"] == 0
     assert a["or_pending"] == 0
     assert a["unverified_spend_by"] == 0
@@ -215,7 +215,7 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
 
     assert len(results["01_state_rhtp_pools.sql"]) == 50
     assert len(results["02_legal_entity_alias_awards.sql"]) >= 780
-    assert len(results["03_million_plus_single_audit_review.sql"]) == 357
+    assert len(results["03_million_plus_single_audit_review.sql"]) == 359
 
     # Direct replay of exact Worker DuckDB read_csv_auto() SQL receipts (q=Bartlett + subawards_desc)
     _, bart_replay = execute_local_sql(
@@ -234,7 +234,7 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
         r["total_verified_facility_awards_usd"] >= 1_000_000
         for r in results["03_million_plus_single_audit_review.sql"]
     )
-    assert len(results["04_unfunded_independent_cahs.sql"]) == 358
+    assert len(results["04_unfunded_independent_cahs.sql"]) == 360
     assert all(
         r["award_status_label"].startswith("No public award located")
         for r in results["04_unfunded_independent_cahs.sql"]
@@ -264,7 +264,7 @@ def test_receipt_replay_parity_against_worker_snapshot(built_warehouse: dict) ->
     assert sum_rows[0]["total_hospitals"] == snap["summary"]["total_hospitals"] == 1839
     assert sum_rows[0]["independent_hospitals"] == snap["summary"]["independent_hospitals"] == 860
     assert sum_rows[0]["cah_hospitals"] == snap["summary"]["cah_hospitals"] == 1384
-    assert sum_rows[0]["awarded_hospitals"] == snap["summary"]["awarded_hospitals"] == 687
+    assert sum_rows[0]["awarded_hospitals"] == snap["summary"]["awarded_hospitals"] == 682
 
     # 2. 50-state totals parity
     state_totals_sql = (
@@ -429,7 +429,7 @@ def test_parquet_and_duckdb_warehouse_tables_and_null_preservation(built_warehou
     """Verify all 4 Parquet files and DuckDB database load cleanly with strict NULL preservation."""
     expected_parquet = {
         "rural_hospitals.parquet": 1839,
-        "rhtp_award_actions.parquet": 1287,
+        "rhtp_award_actions.parquet": 1281,
         "rhtp_states.parquet": 50,
         "state_signals.parquet": 204,
     }
@@ -464,10 +464,10 @@ def test_parquet_and_duckdb_warehouse_tables_and_null_preservation(built_warehou
             """
         ).fetchone()
         assert total_h == 1839
-        assert funded_h == 687
-        assert unmatched_h == 1152
-        assert null_fac_usd == 1152
-        assert null_alias_usd == 1152
+        assert funded_h == 682
+        assert unmatched_h == 1157
+        assert null_fac_usd == 1157
+        assert null_alias_usd == 1157
         assert zero_unmatched == 0
 
         # Confirm slug and ehr_vendor columns exist and populate in rural_hospitals.parquet
@@ -477,19 +477,19 @@ def test_parquet_and_duckdb_warehouse_tables_and_null_preservation(built_warehou
         assert bart_slug == "bartlett-regional-hospital-ak"
         assert bart_ehr and "MEDITECH" in bart_ehr
 
-        # Confirm Filed Subawards matches CSV in rhtp_states.parquet (TX = 333) plus WI (21) and MO (13) funded counts
+        # Confirm Filed Subawards matches CSV in rhtp_states.parquet (TX = 333) plus post-audit state counts
         states_pq = (WAREHOUSE_DIR / "rhtp_states.parquet").resolve().as_posix().replace("'", "''")
         top_state, top_subawards = con.execute(
             f"SELECT state, filed_subawards FROM read_parquet('{states_pq}') ORDER BY filed_subawards DESC, state ASC LIMIT 1"
         ).fetchone()
         assert top_state == "TX"
         assert top_subawards == 333
-        wi_mo = dict(
+        audited_states = dict(
             con.execute(
-                f"SELECT state, awarded_hospitals_count FROM read_parquet('{states_pq}') WHERE state IN ('WI', 'MO')"
+                f"SELECT state, awarded_hospitals_count FROM read_parquet('{states_pq}') WHERE state IN ('WI', 'MO', 'WY', 'MI', 'SC')"
             ).fetchall()
         )
-        assert wi_mo == {"WI": 21, "MO": 13}
+        assert audited_states == {"WI": 21, "MO": 13, "WY": 17, "MI": 0, "SC": 3}
 
         # Confirm all 5 shipped analyst SQL queries also run cleanly inside native DuckDB
         for sql_file in sorted(QUERIES_DIR.glob("*.sql")):
@@ -622,15 +622,15 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 "",
                 {
                     "hospital_count": 1839,
-                    "funded_facility_count": 687,
-                    "unmatched_count": 1152,
-                    "states_with_funded_facilities": 36,
+                    "funded_facility_count": 682,
+                    "unmatched_count": 1157,
+                    "states_with_funded_facilities": 35,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 401246.0,
-                    "award_median_usd": 1015363.0,
-                    "award_p75_usd": 2190725.0,
+                    "award_p25_usd": 413410.0,
+                    "award_median_usd": 1064528.0,
+                    "award_p75_usd": 2229959.0,
                     "award_max_usd": 17122625.0,
-                    "award_total_usd": 1123554531.0,
+                    "award_total_usd": 1132721207.0,
                     "median_operating_margin_pct": -4.6,
                     "median_days_cash": 112.6,
                     "median_contract_labor_usd": 953720.0,
@@ -642,15 +642,15 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 " WHERE is_cah = TRUE",
                 {
                     "hospital_count": 1384,
-                    "funded_facility_count": 537,
-                    "unmatched_count": 847,
-                    "states_with_funded_facilities": 34,
+                    "funded_facility_count": 534,
+                    "unmatched_count": 850,
+                    "states_with_funded_facilities": 33,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 356853.0,
-                    "award_median_usd": 1010541.0,
-                    "award_p75_usd": 2108240.0,
+                    "award_p25_usd": 357640.0,
+                    "award_median_usd": 1035914.0,
+                    "award_p75_usd": 2173342.0,
                     "award_max_usd": 17122625.0,
-                    "award_total_usd": 844621140.0,
+                    "award_total_usd": 855950270.0,
                     "median_operating_margin_pct": -4.5,
                     "median_days_cash": 120.4,
                     "median_contract_labor_usd": 589423.0,
@@ -662,15 +662,15 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 " WHERE is_independent = TRUE",
                 {
                     "hospital_count": 860,
-                    "funded_facility_count": 430,
-                    "unmatched_count": 430,
-                    "states_with_funded_facilities": 33,
+                    "funded_facility_count": 427,
+                    "unmatched_count": 433,
+                    "states_with_funded_facilities": 32,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 503675.0,
+                    "award_p25_usd": 534588.0,
                     "award_median_usd": 1198848.0,
-                    "award_p75_usd": 2383297.0,
+                    "award_p75_usd": 2410322.0,
                     "award_max_usd": 13438749.0,
-                    "award_total_usd": 750070643.0,
+                    "award_total_usd": 765457310.0,
                     "median_operating_margin_pct": -8.3,
                     "median_days_cash": 125.7,
                     "median_contract_labor_usd": 1295001.0,
@@ -682,15 +682,15 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 " WHERE is_cah = TRUE AND is_independent = TRUE",
                 {
                     "hospital_count": 706,
-                    "funded_facility_count": 348,
-                    "unmatched_count": 358,
-                    "states_with_funded_facilities": 32,
+                    "funded_facility_count": 346,
+                    "unmatched_count": 360,
+                    "states_with_funded_facilities": 31,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 401811.0,
-                    "award_median_usd": 1198848.0,
-                    "award_p75_usd": 2288353.0,
+                    "award_p25_usd": 440011.0,
+                    "award_median_usd": 1267168.0,
+                    "award_p75_usd": 2394607.0,
                     "award_max_usd": 11657685.0,
-                    "award_total_usd": 601338171.0,
+                    "award_total_usd": 616024838.0,
                     "median_operating_margin_pct": -8.3,
                     "median_days_cash": 128.7,
                     "median_contract_labor_usd": None,
@@ -806,7 +806,7 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
     prev_dir.mkdir()
     prev_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
     prev_manifest["release_id"] = "2026-12-15"
-    prev_manifest["counts"]["verified_award_actions"] = 1286
+    prev_manifest["counts"]["verified_award_actions"] = 1280
     prev_manifest_path = prev_dir / "release-manifest.json"
     prev_manifest_path.write_text(json.dumps(prev_manifest, indent=2), encoding="utf-8")
 
