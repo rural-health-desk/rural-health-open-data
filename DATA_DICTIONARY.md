@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Release: `2026-12-22` | Toolkit / API Version: `1.4.0` | Data License: CC BY 4.0
+Release: `2026-12-22-v2` | Toolkit / API Version: `1.5.0` | Data License: CC BY 4.0
 
 Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed Apache Parquet, DuckDB, and SQLite) follows a strict missing-value convention: unreported public-filing fields and unmatched hospital award totals remain blank (SQL `NULL`), never coerced to `0`.
 
@@ -43,7 +43,7 @@ Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed 
 
 ## 2. `rhtp_award_actions` (`warehouse/rhtp_award_actions.parquet`, `data/rhtp-award-actions.csv`)
 
-1,277 rows | 20 Parquet columns | Primary key: `award_id`
+1,435 rows | 20 Parquet columns | Primary key: `award_id`
 
 | Column | Type | Nullable | Definition |
 | :--- | :--- | :---: | :--- |
@@ -63,7 +63,7 @@ Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed 
 | `spend_by_verified` | INT32 | No | `1` only when `spend_by` traces directly to a verified primary source; `0` otherwise. |
 | `verification_status` | VARCHAR | No | Provenance verification status code (for example, `verified_exact_ccn` or `verified_legal_entity_alias`). |
 | `match_basis` | VARCHAR | No | Plain-English explanation of how the award record matched the hospital CCN. |
-| `source_url` | VARCHAR | No | Direct HTTPS URL to the primary public `.gov` or official state portal record (`1,277 / 1,277` populated). |
+| `source_url` | VARCHAR | No | Direct HTTPS URL to the primary public `.gov` or official state portal record (`1,435 / 1,435` populated). |
 | `source_label` | VARCHAR | No | Short institutional label for the primary source document. |
 | `checked_date` | VARCHAR | No | ISO date when Rural Health Desk last verified the source URL. |
 | `profile_url` | VARCHAR | No | Canonical hospital profile URL on `ruralhealthdesk.com`. |
@@ -109,7 +109,7 @@ Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed 
 | `rule_id` | VARCHAR | No | Deterministic rule identifier that produced the signal. |
 | `source_url` | VARCHAR | No | Primary public source or state portal URL. |
 
-## 5. Additional Live API Datasets (v1.4.0)
+## 5. Additional Live API Datasets (v1.5.0)
 
 Two additional immutable, zero-PII reference datasets are served directly by the live Cloudflare Worker (`https://rhd-open-data.jbrilliant97.workers.dev`) and verified by SHA-256 digests in `/.well-known/mcp.json` and `mcp/server.json`:
 

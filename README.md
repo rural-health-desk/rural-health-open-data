@@ -4,7 +4,7 @@
 
 Native Apache Parquet tables, DuckDB and SQLite local warehouse builders,
 cryptographically verified release files, runnable Python and SQL toolkits, and
-drop-in MCP v1.4.0 client configurations for the **Rural Health Desk** public
+drop-in MCP v1.5.0 client configurations for the **Rural Health Desk** public
 rural hospital, Rural Health Transformation Program (RHTP), and `2 CFR Part 200`
 reference dataset.
 
@@ -13,40 +13,42 @@ Built for rural hospital CFOs, healthcare CPAs, State Offices of Rural Health
 assistants who require reproducible, cryptographically verified public figures
 with zero login and zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22`, API/MCP v1.4.0)
+## Dataset Coverage (Release `2026-12-22-v2`, API/MCP v1.5.0)
 
 - **50 US states** (`data/rhtp-50-state-summary.csv`,
   `warehouse/rhtp_states.parquet`): Year 1 and Year 2 RHTP allocations ($20.0B
   obligated), USAspending federal outlays, unspent share, filed subawards
-  (`TX: 333`, `AK: 239`), funded hospital counts across 35 states (including
-  Wave-2 Georgia GREAT Health Year 1 Annual Report `GA: 51`, `WI: 21`,
-  `WY: 17`, and `MO: 13`), lead agencies, portals, and spend windows.
+  (`TX: 333`, `AK: 239`), funded hospital counts across 37 states (including
+  `TX: 114`, `IA: 77`, `GA: 51`, `MN: 51`, `IL: 45`, `NE: 34`, `ND: 31`,
+  `WA: 25`, `MS: 24`, `WI: 21`, `WY: 17`, `MO: 13`, and `OR: 9`), lead
+  agencies, portals, and spend windows.
 - **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`,
   `warehouse/rural_hospitals.parquet`): CMS HCRIS Form 2552-10 fiscal-year
   metrics (operating margin, days cash, net patient revenue, contract labor),
   EHR vendor, URL slug, HRSA HPSA/MUA designations, Critical Access Hospital
-  and independence flags, and verified public facility award totals across 683
-  funded hospitals ($1,146,843,187 total verified facility awards, 368 at
-  $1M+, 427 independent funded; all 1,156 unmatched hospitals preserve strict
-  blank / SQL `NULL` for `total_verified_facility_awards_usd`, never `0`).
-- **1,277 verified public award actions** (`data/rhtp-award-actions.csv`,
+  and independence flags, and verified public facility award totals across 763
+  funded hospitals (738 disclosed USD totaling $1,216,367,842, 397 at $1M+,
+  471 independent funded, plus 25 Washington obligated pool participants with
+  strict `NULL` amounts; all 1,076 unmatched hospitals preserve strict blank /
+  SQL `NULL` for `total_verified_facility_awards_usd`, never `0`).
+- **1,435 verified public award actions** (`data/rhtp-award-actions.csv`,
   `warehouse/rhtp_award_actions.parquet`): 100% source-URL verified facility
-  and system awards (`1,277 / 1,277` direct source URLs, `0` Alaska Letters of
-  Interest, `0` Oregon pending notices, `0` Michigan CMS-review-contingent
-  entries, and `0` unverified spend-by assumptions), including 790 legal-entity
-  alias matches across 424 hospitals (county hospital districts, health service
-  districts, and hospital foundations).
+  and system awards (`1,435 / 1,435` direct HTTPS `.gov` source URLs, `0`
+  Alaska Letters of Interest, `0` Oregon pending notices, `0` California
+  recommended-only entries, `0` Michigan CMS-review-contingent entries, and `0`
+  unverified spend-by assumptions), including 924 legal-entity alias matches.
 - **204 state-level RHTP signals** (`data/state-signals.json`,
   `warehouse/state_signals.parquet`): State funding windows, outlay pace
   indicators, statutory cap summaries, and cohort sizing.
-- **Live v1.4.0 reference datasets:** 85-opportunity 2027 multi-grant funding
-  calendar (`GET /v1/grant-deadlines`) and canonical 6-folder, 23-item rural
-  CAH Single Audit PBC crosswalk across 7 CPA audit firms
-  (`GET /v1/compliance/pbc-crosswalk`).
+- **Live v1.5.0 reference datasets:** 85-opportunity 2027 multi-grant funding
+  calendar (`GET /v1/grant-deadlines`), canonical 6-folder, 23-item rural CAH
+  Single Audit PBC crosswalk across 7 CPA audit firms
+  (`GET /v1/compliance/pbc-crosswalk`), and interactive readiness scorer
+  (`GET /v1/compliance/pbc-readiness`, `no-store`, zero retention).
 - **Worker API snapshot and immutable manifest** (`data/rhd-worker-snapshot.json`,
   `data/release-manifest.json`): Exact byte counts and SHA-256 digests for every
   file in the release (`worker_snapshot_sha256`:
-  `cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba`).
+  `4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`).
 
 See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for every column definition and
 [METHODOLOGY.md](METHODOLOGY.md) for primary source lineage and `2 CFR Part 200`
@@ -61,7 +63,7 @@ Pandas without a build step:
 | Parquet Table | Rows | Columns | Size |
 | :--- | ---: | ---: | ---: |
 | `warehouse/rural_hospitals.parquet` | 1,839 | 30 | ~128 KB |
-| `warehouse/rhtp_award_actions.parquet` | 1,277 | 20 | ~60 KB |
+| `warehouse/rhtp_award_actions.parquet` | 1,435 | 20 | ~66 KB |
 | `warehouse/rhtp_states.parquet` | 50 | 17 | ~7 KB |
 | `warehouse/state_signals.parquet` | 204 | 10 | ~12 KB |
 
@@ -105,7 +107,7 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/07_year2_rfa_urgent_targets.sql` | Hospital Leaders, SORHs | Unfunded independent CAHs across MO, WY, MS, CO, and KS ranked by Year 2 pool, HPSA score, and operating margin. |
 | `queries/08_state_peer_benchmarks.sql` | Associations, Analysts | 50-state rural hospital peer benchmarks with funded vs. unmatched counts, award ranges, and CMS metric averages. |
 
-## Public Read-Only REST API and MCP v1.4.0 Server
+## Public Read-Only REST API and MCP v1.5.0 Server
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -119,21 +121,22 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
 
-### REST Endpoints (v1.4.0)
+### REST Endpoints (v1.5.0)
 
 - `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
 - `GET /v1/states`, `GET /v1/states/{code}`, `GET /v1/states/{code}/benchmark`
 - `GET /v1/hospitals`, `GET /v1/hospitals/{id}`, `GET /v1/compare?ccns=...` (2 to 5 hospitals, `no-store`)
 - `GET /v1/grant-deadlines` (filterable 85-opportunity 2027 funding calendar, `no-store`)
 - `GET /v1/compliance/pbc-crosswalk` (canonical 6-folder, 23-item CAH Single Audit PBC crosswalk, `no-store`)
+- `GET /v1/compliance/pbc-readiness` (6-folder readiness % and open gap scorer across 7 CPA firms, `no-store`)
 - `GET /v1/admin-cap-check` (exact integer-cent `2 CFR 200.414(f)` 15% de minimis vs. NICRA vs. 10% RHTP cap, `no-store`)
 - `GET /v1/budget-shift-check` (exact integer-cent `2 CFR 200.308(i)` 10% cumulative budget-shift evaluator, `no-store`)
 - `GET /v1/eligibility-check`, `GET /v1/procurement-check` (`no-store`)
 - `GET /v1/national-benchmarks`, `GET /v1/signals`, `GET /v1/supplements`
 
-### MCP v1.4.0 Read-Only Tools (13 Tools, All Annotated Read-Only)
+### MCP v1.5.0 Read-Only Tools (14 Tools, All Annotated Read-Only)
 
-All 13 tools declare `readOnlyHint: true`, `destructiveHint: false`,
+All 14 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 `idempotentHint: true`, and `openWorldHint: false`.
 
 | Tool | Purpose |
@@ -151,8 +154,9 @@ All 13 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 | `check_admin_cap` | Exact integer-cent MTDC (`$50,000` subaward threshold), 15% de minimis (`2 CFR 200.414(f)`), NICRA, and 10% RHTP admin cap check. |
 | `get_grant_deadlines` | Filterable 2027 RHTP, HRSA, USDA, FCC, and Grants.gov funding calendar by state, program, urgency, and status. |
 | `get_cpa_pbc_checklist` | Canonical 6-folder, 23-item rural CAH Single Audit PBC crosswalk reconciled across 7 rural CPA audit firms. |
+| `check_pbc_readiness` | Score folder-by-folder Single Audit readiness percentages and open gap lists (`no-store`, zero retention). |
 
-### MCP v1.4.0 Workflow Prompts (5 Prompts)
+### MCP v1.5.0 Workflow Prompts (5 Prompts)
 
 - `hospital_executive_brief`: Board-ready factual brief for one rural hospital (`ccn_or_slug`).
 - `single_audit_risk_assessment`: `2 CFR 200.501` readiness and PBC crosswalk assessment (`ccn_or_slug`, optional `fiscal_year_spend_usd`).
@@ -167,7 +171,7 @@ Read-only MCP resources: `rhd://summary`, `rhd://states`,
 
 | Client | File |
 | :--- | :--- |
-| **Official MCP Registry Descriptor (v1.4.0)** | `mcp/server.json` |
+| **Official MCP Registry Descriptor (v1.5.0)** | `mcp/server.json` |
 | **Claude Desktop** | `mcp/claude-desktop.json` |
 | **Claude Code CLI** | `bash mcp/claude-code.sh` |
 | **Cursor** | `mcp/cursor-mcp.json` |

@@ -32,7 +32,7 @@ from sync_release import RELEASE_FILES, sha256_file, verify_release_dir
 from weekly_release_check import compute_release_diff, render_markdown_report
 
 EXPECTED_WORKER_SNAPSHOT_SHA256 = (
-    "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba"
+    "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
 )
 LOCAL_WORKER_SNAPSHOT = DATA_DIR / "rhd-worker-snapshot.json"
 SOURCE_WORKER_SNAPSHOT = pathlib.Path(
@@ -55,7 +55,7 @@ def built_warehouse() -> dict:
 
 def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
     report = verify_release_dir(DATA_DIR)
-    assert report["release_id"] == "2026-12-22"
+    assert report["release_id"] == "2026-12-22-v2"
     assert report["license_data"] == "CC-BY-4.0"
     manifest_sha = report["worker_snapshot_sha256"]
     assert re.fullmatch(r"[a-f0-9]{64}", manifest_sha)
@@ -64,7 +64,7 @@ def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
     v = report["verified_files"]
     assert v["rhtp-50-state-summary.csv"]["rows"] == 50
     assert v["rural-hospitals-benchmark.csv"]["rows"] == 1839
-    assert v["rhtp-award-actions.csv"]["rows"] == 1277
+    assert v["rhtp-award-actions.csv"]["rows"] == 1435
     assert v["state-signals.json"]["rows"] == 204
     assert v["rhd-worker-snapshot.json"]["rows"] == 1839
     assert v["rhd-worker-snapshot.json"]["sha256"] == manifest_sha
@@ -113,7 +113,7 @@ def test_warehouse_manifest_and_hashes(built_warehouse: dict) -> None:
     assert manifest_path.is_file()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     rel_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
-    assert manifest["release_id"] == "2026-12-22"
+    assert manifest["release_id"] == "2026-12-22-v2"
     assert manifest["worker_snapshot_sha256"] == rel_manifest["worker_snapshot_sha256"]
     assert manifest["engines"]["sqlite3"] is True
     assert manifest["engines"]["duckdb_installed"] is True
@@ -121,7 +121,7 @@ def test_warehouse_manifest_and_hashes(built_warehouse: dict) -> None:
     assert manifest["table_counts"] == {
         "rhtp_states": 50,
         "rural_hospitals": 1839,
-        "rhtp_award_actions": 1277,
+        "rhtp_award_actions": 1435,
         "state_signals": 204,
     }
     expected_artifacts = {
@@ -159,10 +159,10 @@ def test_p0_p1_data_hygiene_and_null_conventions(built_warehouse: dict) -> None:
     )
     row = counts[0]
     assert row["total_hospitals"] == 1839
-    assert row["funded_hospitals"] == 683
-    assert row["unmatched_hospitals"] == 1156
-    assert row["unmatched_null_usd"] == 1156
-    assert row["unmatched_null_alias_usd"] == 1156
+    assert row["funded_hospitals"] == 763
+    assert row["unmatched_hospitals"] == 1076
+    assert row["unmatched_null_usd"] == 1076
+    assert row["unmatched_null_alias_usd"] == 1076
 
     # 2. Zero AK Letters of Interest, zero OR pending notices, zero unverified spend_by dates
     _, bad_actions = execute_local_sql(
@@ -178,8 +178,8 @@ def test_p0_p1_data_hygiene_and_null_conventions(built_warehouse: dict) -> None:
         db_path=db_path,
     )
     a = bad_actions[0]
-    assert a["total_actions"] == 1277
-    assert a["verified_urls"] == 1277
+    assert a["total_actions"] == 1435
+    assert a["verified_urls"] == 1435
     assert a["ak_lois"] == 0
     assert a["or_pending"] == 0
     assert a["unverified_spend_by"] == 0
@@ -214,9 +214,9 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
         results[sql_file.name] = rows
 
     assert len(results["01_state_rhtp_pools.sql"]) == 50
-    assert len(results["02_legal_entity_alias_awards.sql"]) >= 790
-    assert len(results["03_million_plus_single_audit_review.sql"]) == 368
-    assert len(results["06_cpa_single_audit_watch.sql"]) == 368
+    assert len(results["02_legal_entity_alias_awards.sql"]) >= 900
+    assert len(results["03_million_plus_single_audit_review.sql"]) == 397
+    assert len(results["06_cpa_single_audit_watch.sql"]) == 397
     assert len(results["07_year2_rfa_urgent_targets.sql"]) > 0
     assert len(results["08_state_peer_benchmarks.sql"]) == 50
 
@@ -237,7 +237,7 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
         r["total_verified_facility_awards_usd"] >= 1_000_000
         for r in results["03_million_plus_single_audit_review.sql"]
     )
-    assert len(results["04_unfunded_independent_cahs.sql"]) == 360
+    assert len(results["04_unfunded_independent_cahs.sql"]) == 319
     assert all(
         r["award_status_label"].startswith("No public award located")
         for r in results["04_unfunded_independent_cahs.sql"]
@@ -267,7 +267,7 @@ def test_receipt_replay_parity_against_worker_snapshot(built_warehouse: dict) ->
     assert sum_rows[0]["total_hospitals"] == snap["summary"]["total_hospitals"] == 1839
     assert sum_rows[0]["independent_hospitals"] == snap["summary"]["independent_hospitals"] == 860
     assert sum_rows[0]["cah_hospitals"] == snap["summary"]["cah_hospitals"] == 1384
-    assert sum_rows[0]["awarded_hospitals"] == snap["summary"]["awarded_hospitals"] == 683
+    assert sum_rows[0]["awarded_hospitals"] == snap["summary"]["awarded_hospitals"] == 763
 
     # 2. 50-state totals parity
     state_totals_sql = (
@@ -432,7 +432,7 @@ def test_parquet_and_duckdb_warehouse_tables_and_null_preservation(built_warehou
     """Verify all 4 Parquet files and DuckDB database load cleanly with strict NULL preservation."""
     expected_parquet = {
         "rural_hospitals.parquet": 1839,
-        "rhtp_award_actions.parquet": 1277,
+        "rhtp_award_actions.parquet": 1435,
         "rhtp_states.parquet": 50,
         "state_signals.parquet": 204,
     }
@@ -467,10 +467,10 @@ def test_parquet_and_duckdb_warehouse_tables_and_null_preservation(built_warehou
             """
         ).fetchone()
         assert total_h == 1839
-        assert funded_h == 683
-        assert unmatched_h == 1156
-        assert null_fac_usd == 1156
-        assert null_alias_usd == 1156
+        assert funded_h == 763
+        assert unmatched_h == 1076
+        assert null_fac_usd == 1076
+        assert null_alias_usd == 1076
         assert zero_unmatched == 0
 
         # Confirm slug and ehr_vendor columns exist and populate in rural_hospitals.parquet
@@ -625,15 +625,15 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 "",
                 {
                     "hospital_count": 1839,
-                    "funded_facility_count": 683,
-                    "unmatched_count": 1156,
-                    "states_with_funded_facilities": 35,
+                    "funded_facility_count": 763,
+                    "unmatched_count": 1076,
+                    "states_with_funded_facilities": 37,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 420080.0,
-                    "award_median_usd": 1106465.0,
-                    "award_p75_usd": 2278118.0,
+                    "award_p25_usd": 387711.0,
+                    "award_median_usd": 1110146.0,
+                    "award_p75_usd": 2225777.0,
                     "award_max_usd": 17122625.0,
-                    "award_total_usd": 1146843187.0,
+                    "award_total_usd": 1216367842.0,
                     "median_operating_margin_pct": -4.6,
                     "median_days_cash": 112.6,
                     "median_contract_labor_usd": 953720.0,
@@ -645,15 +645,15 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 " WHERE is_cah = TRUE",
                 {
                     "hospital_count": 1384,
-                    "funded_facility_count": 534,
-                    "unmatched_count": 850,
-                    "states_with_funded_facilities": 33,
+                    "funded_facility_count": 603,
+                    "unmatched_count": 781,
+                    "states_with_funded_facilities": 35,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 357640.0,
-                    "award_median_usd": 1054595.0,
-                    "award_p75_usd": 2178974.0,
+                    "award_p25_usd": 356853.0,
+                    "award_median_usd": 1043942.0,
+                    "award_p75_usd": 2175000.0,
                     "award_max_usd": 17122625.0,
-                    "award_total_usd": 860507250.0,
+                    "award_total_usd": 916947365.0,
                     "median_operating_margin_pct": -4.5,
                     "median_days_cash": 120.4,
                     "median_contract_labor_usd": 589423.0,
@@ -665,15 +665,15 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 " WHERE is_independent = TRUE",
                 {
                     "hospital_count": 860,
-                    "funded_facility_count": 427,
-                    "unmatched_count": 433,
-                    "states_with_funded_facilities": 32,
+                    "funded_facility_count": 471,
+                    "unmatched_count": 389,
+                    "states_with_funded_facilities": 34,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 536729.0,
-                    "award_median_usd": 1250000.0,
-                    "award_p75_usd": 2449424.0,
+                    "award_p25_usd": 533715.0,
+                    "award_median_usd": 1272647.0,
+                    "award_p75_usd": 2409781.0,
                     "award_max_usd": 13438749.0,
-                    "award_total_usd": 775269290.0,
+                    "award_total_usd": 807983058.0,
                     "median_operating_margin_pct": -8.3,
                     "median_days_cash": 125.7,
                     "median_contract_labor_usd": 1295001.0,
@@ -685,15 +685,15 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 " WHERE is_cah = TRUE AND is_independent = TRUE",
                 {
                     "hospital_count": 706,
-                    "funded_facility_count": 346,
-                    "unmatched_count": 360,
-                    "states_with_funded_facilities": 31,
+                    "funded_facility_count": 387,
+                    "unmatched_count": 319,
+                    "states_with_funded_facilities": 33,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 440011.0,
-                    "award_median_usd": 1294147.0,
-                    "award_p75_usd": 2397907.0,
+                    "award_p25_usd": 401246.0,
+                    "award_median_usd": 1301814.0,
+                    "award_p75_usd": 2385822.0,
                     "award_max_usd": 11657685.0,
-                    "award_total_usd": 620396818.0,
+                    "award_total_usd": 648674141.0,
                     "median_operating_margin_pct": -8.3,
                     "median_days_cash": 128.7,
                     "median_contract_labor_usd": None,
@@ -774,12 +774,12 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
     diff_baseline = compute_release_diff(
         current_manifest_path=DATA_DIR / "release-manifest.json",
     )
-    assert diff_baseline["current_release_id"] == "2026-12-22"
+    assert diff_baseline["current_release_id"] == "2026-12-22-v2"
     assert diff_baseline["previous_release_id"] is None
     assert diff_baseline["worker_snapshot_changed"] is None
     assert all(fd["status"] == "baseline" for fd in diff_baseline["file_diffs"])
     md_base = render_markdown_report(diff_baseline)
-    assert "# Weekly Release Check: 2026-12-22" in md_base
+    assert "# Weekly Release Check: 2026-12-22-v2" in md_base
     assert "Local Data Checksum Audit:** PASS" in md_base
 
     # 2. Verify --current verifies its own parent directory (fail-closed on tampered copy)
@@ -798,7 +798,7 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
         data_dir=DATA_DIR,
         previous_data_dir=DATA_DIR,
     )
-    assert diff_same["current_release_id"] == "2026-12-22"
+    assert diff_same["current_release_id"] == "2026-12-22-v2"
     assert diff_same["worker_snapshot_changed"] is False
     assert diff_same["awards_diff"]["added_count"] == 0
     assert diff_same["awards_diff"]["removed_count"] == 0
@@ -809,7 +809,7 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
     prev_dir.mkdir()
     prev_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
     prev_manifest["release_id"] = "2026-12-15"
-    prev_manifest["counts"]["verified_award_actions"] = 1276
+    prev_manifest["counts"]["verified_award_actions"] = 1434
     prev_manifest_path = prev_dir / "release-manifest.json"
     prev_manifest_path.write_text(json.dumps(prev_manifest, indent=2), encoding="utf-8")
 
@@ -820,7 +820,7 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
     # Modify AK Filed Subawards in prior CSV to simulate a state update
     states_text = (DATA_DIR / "rhtp-50-state-summary.csv").read_text(encoding="utf-8")
     (prev_dir / "rhtp-50-state-summary.csv").write_text(
-        states_text.replace(",8,239,", ",8,230,", 1),
+        states_text.replace(",9,239,", ",9,230,", 1),
         encoding="utf-8",
     )
 
@@ -865,7 +865,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "1.4.0"
+    assert server_cfg["version"] == "1.5.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url
@@ -892,6 +892,7 @@ def test_mcp_configs_valid() -> None:
         "check_admin_cap",
         "get_grant_deadlines",
         "get_cpa_pbc_checklist",
+        "check_pbc_readiness",
     ]
     assert len(meta["prompts"]) == 5
     assert len(meta["resources"]) == 5

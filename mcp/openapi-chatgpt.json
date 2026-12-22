@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Rural Health Desk Open Data API",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "summary": "Read-only public REST API and Streamable HTTP MCP server for US rural hospital, RHTP, and 2 CFR Part 200 reference datasets.",
     "description": "Serves immutable public-record snapshots compiled from CMS HCRIS Form 2552-10 cost reports, HRSA Data Warehouse shortage designations, USAspending.gov obligation and outlay records, state RHTP agency notices, and deterministic 2 CFR Part 200 / P.L. 119-21 compliance references. Strictly read-only, hospital-side, and free of executive PII. Informational public-record synthesis only. Not a CPA audit opinion or legal advice.",
     "license": {
@@ -1742,6 +1742,54 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v1/compliance/pbc-readiness": {
+      "get": {
+        "operationId": "checkPbcReadiness",
+        "summary": "Score 6-folder, 23-item rural CAH Single Audit PBC readiness and open gaps (no-store, zero retention)",
+        "parameters": [
+          {
+            "name": "cpa_firm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ready_codes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "in_progress_codes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "na_codes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Folder-by-folder readiness percentages and open gap summary"
+          },
+          "400": {
+            "description": "Validation error"
           }
         }
       }

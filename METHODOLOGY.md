@@ -1,6 +1,6 @@
 # Methodology and Regulatory Citation Standards
 
-Release: `2026-12-22` | API and Toolkit Version: `1.4.0`
+Release: `2026-12-22-v2` | API and Toolkit Version: `1.5.0`
 
 Rural Health Desk publishes this open-data toolkit to give rural hospital CFOs, external CPA firms, State Offices of Rural Health (SORHs), hospital associations, researchers, journalists, and AI assistants a single verifiable public-record reference for rural hospital finance, federal funding, and `2 CFR Part 200` operational compliance.
 
@@ -11,7 +11,7 @@ Every quantitative metric in this repository traces to an official public source
 - **Hospital Financials (`CMS HCRIS Form 2552-10`):** Net patient revenue, total operating expense, operating margin, days cash on hand, payer-mix shares, contract labor expense, FTEs, beds, and fiscal-year labels come from public CMS Medicare Cost Report filings. Unreported fields remain `NULL`.
 - **Shortage and Quality Context (`HRSA Data Warehouse` and CMS Care Compare):** Primary care and mental health HPSA scores, MUA/MUP designations, Birthing-Friendly status, and median ED transfer times come from public federal datasets.
 - **Federal Obligations and Outlays (`USAspending.gov`):** State-level Rural Health Transformation Program (RHTP) obligations, outlays, unspent percentages, and subaward counts reflect published USAspending.gov records. Note that federal outlay figures lag state reimbursement drawdown schedules.
-- **Executed State RHTP Awards (`Official State Notices`):** Every row in `data/rhtp-award-actions.csv` (`1,277` actions across `683` funded hospitals) links directly to an official HTTPS `.gov` or administering state portal URL. Letters of intent, pending recommendations, and CMS-review-contingent lists are excluded from executed award totals.
+- **Executed State RHTP Awards (`Official State Notices` and `USAspending.gov` FSRS):** Every row in `data/rhtp-award-actions.csv` (`1,435` actions across `763` funded hospitals, including `25` Washington obligated pool participants with honest `NULL` award amounts) links directly to an official HTTPS `.gov` or administering state portal URL. Letters of intent, pending recommendations, California recommended-only lists, and CMS-review-contingent lists are excluded from executed award totals.
 - **2027 Multi-Grant Funding Calendar (Live API v1.4.0):** Compiles active Grants.gov opportunities, verified state RHTP RFAs, standing federal programs (USDA Rural Development Community Facilities, FCC Rural Health Care, HRSA Flex/SHIP), and 50-state Year 2 RHTP cycles with all expired deadlines excluded fail-closed as of the release reference date (`2026-12-22`).
 
 ## 2. Legal-Entity Alias Reconciliation and Missing-Value Integrity
@@ -19,7 +19,7 @@ Every quantitative metric in this repository traces to an official public source
 Independent rural hospitals frequently receive public grants through affiliated legal entities such as county hospital service districts, public hospital authorities, or hospital foundations.
 
 - When an official award notice names a governing district or foundation rather than the operating hospital DBA, Rural Health Desk links the award to the operating CCN only after verifying public alignment, tags `is_alias_entity = 1`, preserves the exact `named_recipient` string, and attaches the direct `source_url`.
-- Unmatched hospitals (`1,156` of `1,839` tracked rural hospitals in Release `2026-12-22`) strictly store blank / SQL `NULL` for `total_verified_facility_awards_usd`, never `0`.
+- Unmatched hospitals (`1,076` of `1,839` tracked rural hospitals in Release `2026-12-22-v2`) strictly store blank / SQL `NULL` for `total_verified_facility_awards_usd`, never `0`. Washington obligated pool participants (`25` hospitals) also preserve strict `NULL` dollars rather than fabricating per-hospital splits.
 - Parent health-system awards (`is_system_award = 1`) are isolated from facility-level award totals so multi-hospital system awards are not double-counted onto individual rural campuses.
 - Zero invented win probabilities, zero synthetic narrative extrapolations, and zero personal contact information are published anywhere in this dataset.
 
@@ -28,7 +28,7 @@ Independent rural hospitals frequently receive public grants through affiliated 
 Every release bundle and live REST/MCP API response enforces deterministic reproducibility:
 
 1. **Manifest Integrity:** `data/release-manifest.json` records the exact byte size, row count, and SHA-256 digest of every file in the release. Git `.gitattributes` marks `data/* -text` and `warehouse/*.parquet binary` so checkouts on Windows, macOS, and Linux preserve byte-exact hashes.
-2. **Embedded Snapshot Digest:** The live Worker (`https://rhd-open-data.jbrilliant97.workers.dev`) bundles the immutable snapshot directly with zero database, KV, R2, or secret bindings, and exposes `worker_snapshot_sha256` (`cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba`) on `/v1/health`, `/.well-known/mcp.json`, and every response `receipt`.
+2. **Embedded Snapshot Digest:** The live Worker (`https://rhd-open-data.jbrilliant97.workers.dev`) bundles the immutable snapshot directly with zero database, KV, R2, or secret bindings, and exposes `worker_snapshot_sha256` (`4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`) on `/v1/health`, `/.well-known/mcp.json`, and every response `receipt`.
 3. **Executable SQL Receipts:** Every analytical REST and MCP call returns `receipt.equivalent_sql`, which replays natively in DuckDB inside `data/` with zero SQL translation (for example, `QUANTILE_CONT`, `COUNT(*) FILTER`, and `LIKE ... ESCAPE '\'`).
 4. **Exact Integer-Cent Math:** Compliance evaluators (`/v1/budget-shift-check` and `/v1/admin-cap-check`) perform all dollar and percentage comparisons in `BigInt` integer cents using half-up rounding, preventing IEEE 754 binary floating-point boundary errors.
 

@@ -1,6 +1,6 @@
 State,Code,Administering Agency,Year 1 Allocation ($M),Year 2 Allocation ($M),Federal Obligated ($M),Federal Outlaid ($M),Share Outlaid (%),Tracked Rural Hospitals,Independent Rural Hospitals,Hospitals with Verified Awards,Filed Subawards,Spend Window,Portal URL
-Alaska,AK,Alaska Department of Health,272.2,272.7,544.8,6.2,1.1,16,9,8,239,"June 30, 2027",https://health.alaska.gov/
-Alabama,AL,Alabama ADECA,203.4,199.3,402.7,0.2,0.1,29,10,14,171,"July 31, 2027",https://alabamarhtp.com/
+Alaska,AK,Alaska Department of Health,272.2,272.7,544.8,6.2,1.1,16,9,9,239,"June 30, 2027",https://health.alaska.gov/
+Alabama,AL,Alabama ADECA,203.4,199.3,402.7,0.2,0.1,29,10,15,171,"July 31, 2027",https://alabamarhtp.com/
 Arkansas,AR,Arkansas DFA,208.8,207.8,416.6,0.0,0.0,42,18,3,0,"September 30, 2027",https://arkansasrhtp.com/
 Arizona,AZ,Arizona AHCCCS,167.0,165.0,332.0,1.8,0.6,23,14,0,2,"September 30, 2027",https://www.azahcccs.gov/
 California,CA,California HCAI / DHCS,233.6,231.1,464.8,21.8,4.7,46,20,0,0,"September 30, 2027",https://hcai.ca.gov/rural-health/calrht/
@@ -10,9 +10,9 @@ Delaware,DE,Delaware DHSS,157.4,160.3,317.7,34.4,10.8,0,0,0,32,"September 30, 20
 Florida,FL,Florida AHCA,209.9,203.8,413.8,0.6,0.1,18,9,3,0,"September 30, 2027",https://ahca.myflorida.com/rural-health-transformation-program.html
 Georgia,GA,Georgia DCH,218.9,221.7,440.6,1.8,0.4,54,22,51,0,"September 30, 2027",https://greathealth.georgia.gov
 Hawaii,HI,Hawaii Office of the Governor and DOH,188.9,189.6,378.5,3.4,0.9,11,2,0,7,"September 30, 2027",https://health.hawaii.gov/
-Iowa,IA,Iowa HHS,209.0,216.0,425.1,21.5,5.1,89,36,76,200,"September 30, 2027",https://hhs.iowa.gov/initiatives/healthy-hometowns-iowas-rural-health-transformation-plan
+Iowa,IA,Iowa HHS,209.0,216.0,425.1,21.5,5.1,89,36,77,200,"September 30, 2027",https://hhs.iowa.gov/initiatives/healthy-hometowns-iowas-rural-health-transformation-plan
 Idaho,ID,Idaho DHW,186.0,182.7,368.7,0.2,0.1,28,18,15,59,"September 30, 2027",https://healthandwelfare.idaho.gov/
-Illinois,IL,Illinois HFS,193.4,190.5,383.9,0.5,0.1,60,30,36,93,"September 30, 2027",https://hfs.illinois.gov/
+Illinois,IL,Illinois HFS,193.4,190.5,383.9,0.5,0.1,60,30,45,93,"September 30, 2027",https://hfs.illinois.gov/
 Indiana,IN,Indiana FSSA & IDH,206.9,208.9,415.8,4.5,1.1,43,13,22,197,"September 30, 2027",https://www.in.gov/grow-rural-health/
 Kansas,KS,Kansas KDHE,221.9,225.9,447.8,14.7,3.3,97,59,26,76,"September 30, 2027",https://www.kdhe.ks.gov/
 Kentucky,KY,Kentucky CHFS,212.9,211.3,424.2,9.4,2.2,48,20,2,50,"September 30, 2027",https://ruralhealthplan.ky.gov/
@@ -21,13 +21,13 @@ Massachusetts,MA,Massachusetts EOHHS,162.0,158.4,320.4,0.2,0.1,5,0,0,0,"Septembe
 Maryland,MD,Maryland MDH,168.2,168.4,336.6,0.2,0.1,2,0,1,0,"September 30, 2027",https://health.maryland.gov/pophealth/Pages/Rural-Health-Transformation-Program.aspx
 Maine,ME,Maine DHHS,190.0,190.4,380.4,3.2,0.8,21,10,6,55,"September 30, 2027",https://www.maine.gov/dhhs/ruralhealth
 Michigan,MI,Michigan MDHHS,173.1,170.6,343.7,0.8,0.2,54,16,0,0,"September 30, 2027",https://www.michigan.gov/mdhhs/assistance-programs/medicaid/rural-health-transformation-program
-Minnesota,MN,Minnesota MDH,193.1,190.8,383.9,2.4,0.6,87,39,42,158,"September 30, 2027",https://www.health.state.mn.us/facilities/ruralhealth/ruraltrans/index.html
+Minnesota,MN,Minnesota MDH,193.1,190.8,383.9,2.4,0.6,87,39,51,158,"September 30, 2027",https://www.health.state.mn.us/facilities/ruralhealth/ruraltrans/index.html
 Missouri,MO,Missouri DSS,216.3,218.6,434.8,16.4,3.8,48,24,13,0,"September 30, 2027",https://dss.mo.gov/mhd/rural-health
 Mississippi,MS,Mississippi MSDH,205.4,203.9,410.6,1.6,0.4,54,23,24,0,"September 30, 2027",https://mississippirhtp.com/
 Montana,MT,Montana DPHHS,233.5,239.7,473.2,8.3,1.8,51,35,0,11,"September 30, 2027",https://dphhs.mt.gov
 North Carolina,NC,North Carolina DHHS,213.0,216.8,429.8,2.6,0.6,26,3,0,59,"October 30, 2027",https://www.ncdhhs.gov/about/department-initiatives/rural-health-transformation-program
-North Dakota,ND,North Dakota HHS,198.9,206.4,405.3,1.4,0.4,37,19,24,157,"September 30, 2027",https://www.hhs.nd.gov/
-Nebraska,NE,Nebraska DHHS,218.5,219.2,437.8,10.1,2.3,66,51,32,225,"September 30, 2027",https://dhhs.ne.gov/Pages/Rural-Health-Transformation.aspx
+North Dakota,ND,North Dakota HHS,198.9,206.4,405.3,1.4,0.4,37,19,31,157,"September 30, 2027",https://www.hhs.nd.gov/
+Nebraska,NE,Nebraska DHHS,218.5,219.2,437.8,10.1,2.3,66,51,34,225,"September 30, 2027",https://dhhs.ne.gov/Pages/Rural-Health-Transformation.aspx
 New Hampshire,NH,New Hampshire GO-NORTH and DHHS,204.0,204.3,408.3,1.3,0.3,13,7,0,0,"September 30, 2027",https://www.gonorth.nh.gov/
 New Jersey,NJ,New Jersey DHS & DOH,147.2,142.3,289.6,14.6,5.1,0,0,0,0,"October 30, 2026",https://www.nj.gov/rural-health-transformation
 New Mexico,NM,New Mexico HCA,211.5,211.0,422.5,0.5,0.1,25,13,3,9,"June 30, 2029",https://www.hca.nm.gov/rht
@@ -35,17 +35,17 @@ Nevada,NV,Nevada DHHS,179.9,182.4,362.3,2.3,0.6,14,8,13,80,"September 30, 2027",
 New York,NY,New York NYSDOH,212.1,207.8,419.8,0.0,0.0,28,17,10,0,"July 31, 2027",https://health.ny.gov/facilities/transforming_rural_healthcare/
 Ohio,OH,Ohio ODH / Medicaid,202.0,201.9,404.0,1.0,0.2,48,18,1,23,"June 30, 2027",https://odh.ohio.gov/know-our-programs/rural-health-transformation-program
 Oklahoma,OK,Oklahoma OSDH,223.5,227.1,450.6,9.2,2.0,62,29,19,180,"September 30, 2027",https://oklahoma.gov/health.html
-Oregon,OR,Oregon OHA,197.3,197.2,394.5,88.7,22.5,28,11,0,99,"September 30, 2027",https://www.oregon.gov/oha/HPA/HP/Pages/rural-health-transformation.aspx
+Oregon,OR,Oregon OHA,197.3,197.2,394.5,88.7,22.5,28,11,9,99,"September 30, 2027",https://www.oregon.gov/oha/HPA/HP/Pages/rural-health-transformation.aspx
 Pennsylvania,PA,Pennsylvania DHS,193.4,190.7,384.0,0.1,0.0,29,5,20,28,"July 31, 2027",https://www.pa.gov/agencies/dhs
 Rhode Island,RI,Rhode Island EOHHS,156.2,158.2,314.3,2.8,0.9,0,0,0,13,"September 30, 2031",https://eohhs.ri.gov/initiatives/rural-health-transformation-program
 South Carolina,SC,South Carolina SCDHHS,200.0,196.0,396.0,0.5,0.1,12,2,3,0,"September 30, 2027",https://www.scdhhs.gov/rural-health-transformation-program-rhtp
-South Dakota,SD,South Dakota DOH,189.5,187.7,377.1,0.7,0.2,47,21,16,121,"September 30, 2027",https://doh.sd.gov/
+South Dakota,SD,South Dakota DOH,189.5,187.7,377.1,0.7,0.2,47,21,18,121,"September 30, 2027",https://doh.sd.gov/
 Tennessee,TN,Tennessee Department of Health,206.9,210.3,417.2,9.4,2.3,33,7,4,172,"September 30, 2027",https://www.tn.gov/health.html
-Texas,TX,Texas HHSC / SORH,281.3,282.0,563.3,22.8,4.0,139,74,104,333,"September 30, 2027",https://pfd.hhs.texas.gov/rural-health-transformation-program
+Texas,TX,Texas HHSC / SORH,281.3,282.0,563.3,22.8,4.0,139,74,114,333,"September 30, 2027",https://pfd.hhs.texas.gov/rural-health-transformation-program
 Utah,UT,Utah DHHS,195.7,191.9,387.7,1.0,0.2,20,9,3,35,"September 30, 2027",https://dhhs.utah.gov/ruralhealth/
 Virginia,VA,Virginia VDH / VHHA,189.5,195.7,385.3,2.2,0.6,18,2,0,15,"September 30, 2027",https://www.vdh.virginia.gov/
 Vermont,VT,Vermont AHS,195.1,190.0,385.1,0.2,0.1,12,8,11,171,"September 30, 2027",https://healthcarereform.vermont.gov/
-Washington,WA,Washington HCA,181.3,177.1,358.3,2.5,0.7,41,33,0,40,"September 30, 2027",https://www.hca.wa.gov/about-hca/programs-and-initiatives/rural-health-transformation-program
+Washington,WA,Washington HCA,181.3,177.1,358.3,2.5,0.7,41,33,25,40,"September 30, 2027",https://www.hca.wa.gov/about-hca/programs-and-initiatives/rural-health-transformation-program
 Wisconsin,WI,Wisconsin DHS,203.7,203.7,407.4,1.6,0.4,72,20,21,0,"September 30, 2027",https://www.dhs.wisconsin.gov/rhtp/index.htm
-West Virginia,WV,West Virginia DHHR / ORH,199.5,202.1,401.6,7.8,1.9,27,7,10,140,"September 30, 2027",https://dhhr.wv.gov/
+West Virginia,WV,West Virginia DHHR / ORH,199.5,202.1,401.6,7.8,1.9,27,7,14,140,"September 30, 2027",https://dhhr.wv.gov/
 Wyoming,WY,Wyoming Department of Health,205.0,207.2,412.2,0.1,0.0,21,14,17,0,"September 30, 2027",https://health.wyo.gov/admin/rural-health-transformation-program/

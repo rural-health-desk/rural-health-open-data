@@ -3,6 +3,14 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [1.5.0] - Release `2026-12-22-v2`
+
+### Added
+- **Unified Release v2 (`data/`, `warehouse/*.parquet`):** Synced canonical snapshot `2026-12-22-v2` (`worker_snapshot_sha256`: `4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`) covering **763 verified funded rural hospitals across 37 states** (738 disclosed USD totaling `$1,216,367,842`, 397 at `$1M+`, 471 independent funded, plus 25 Washington obligated pool participants with honest `NULL` amounts and zero fabricated splits) and **1,435 verified HTTPS `.gov` award actions** (`+9` OR executed awards, `+25` WA obligated pool participants, `+46` USAspending CFDA 93.798 FSRS subaward hospitals, and 18 higher-dollar FSRS upgrades).
+- **MCP Tool #14 (`check_pbc_readiness`) and REST Endpoint (`/v1/compliance/pbc-readiness`):** Added folder-by-folder Single Audit readiness scoring and open gap lists across the canonical 6-folder, 23-item rural CAH PBC crosswalk and 7 CPA audit firms (`Cache-Control: no-store`, zero retention).
+- **Exact Boundary Display Parity (`/v1/budget-shift-check`):** Fixed cumulative transfer percentage display to return `>10.00%` (and `>X.XX%` for stricter state rules) whenever cumulative transfers strictly exceed the threshold yet round to the boundary percentage.
+- **Zero-Discrepancy State Count Fix (`get_national_benchmarks`):** Included funded pool-only states (WA) inside `states_with_funded_facilities` (`37`) matching DuckDB SQL `COUNT(DISTINCT state) FILTER (WHERE verified_facility_award_count > 0)`.
+
 ## [1.4.0] - Release `2026-12-22`
 
 ### Added

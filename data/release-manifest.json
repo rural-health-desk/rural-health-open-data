@@ -1,27 +1,30 @@
 {
-  "release_id": "2026-12-22",
-  "generated_at": "2026-12-22T19:26:12Z",
+  "release_id": "2026-12-22-v2",
+  "generated_at": "2026-12-22T22:45:00Z",
   "schema_version": "1.0.0",
   "license_data": "CC-BY-4.0",
   "license_code": "MIT",
-  "worker_snapshot_sha256": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba",
+  "worker_snapshot_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
   "notice": "Zero-PII public rural hospital benchmark and RHTP award evidence bundle compiled from CMS Medicare Cost Reports, HRSA Data Warehouse, USAspending, and public state RHTP notices. Operational reference only; not legal advice or a CPA audit opinion.",
   "counts": {
     "states": 50,
     "hospitals": 1839,
     "independent_hospitals": 860,
     "cah_hospitals": 1384,
-    "awarded_hospitals": 683,
+    "awarded_hospitals": 763,
     "parent_system_only_hospitals": 20,
     "indexable_profiles": 962,
-    "verified_award_actions": 1277,
-    "verified_facility_award_actions": 1257,
-    "verified_source_url_actions": 1277,
+    "verified_award_actions": 1435,
+    "verified_facility_award_actions": 1415,
+    "verified_source_url_actions": 1435,
     "pending_direct_url_actions": 0,
     "spend_by_verified_actions": 0,
     "seed_reconciled_system_awards": 20,
     "seed_pending_direct_url_awards": 0,
-    "state_signals": 204
+    "state_signals": 204,
+    "awarded_hospitals_disclosed_usd": 738,
+    "obligated_pool_participants_undisclosed": 25,
+    "states_with_funded_hospitals": 37
   },
   "corrections_applied": {
     "schema_version": "1.0.0",
@@ -31,34 +34,34 @@
   },
   "files": {
     "src/data/rhd-public-data.json": {
-      "bytes": 27649899,
+      "bytes": 27538007,
       "rows": 1839,
       "format": "json",
-      "sha256": "95057785c2dbf3b7f95b614a7c38d280372926e62c7633c4d7ac47cf40de08c0"
+      "sha256": "e04be1268596660f91cd7f6cee45049859980b126f479235b8d038f22f7e80b7"
     },
     "public/data/lookup-index.json": {
-      "bytes": 737721,
+      "bytes": 746264,
       "rows": 1839,
       "format": "json",
-      "sha256": "c23ec8ba0b769a7e5f53b52fdeb1b6fb5aea2cc5a9c81a31a6427f9be2b1ba2e"
+      "sha256": "61084c5b7fbb722d1122539fa2c68b8e2b48e0a22966b74126a4a79dc62c6b23"
     },
     "public/rhtp/rhtp-50-state-summary.csv": {
-      "bytes": 7010,
+      "bytes": 6960,
       "rows": 50,
       "format": "csv",
-      "sha256": "5d3d7afa4067ea09314ee945f39ceacfa0f42a5475566a1880353463cdb55755"
+      "sha256": "dcae496f006489d7e41268ca44b16e403485a62d95da62871e0feaef08b78266"
     },
     "public/data/rural-hospitals-benchmark.csv": {
-      "bytes": 597329,
+      "bytes": 595256,
       "rows": 1839,
       "format": "csv",
-      "sha256": "5fe6d34370618265be3b3989cf519ef76a473972b834c4deba44cae01ebe0594"
+      "sha256": "323e79d36192c5e478af236da3f048a398f97df3110d4ff8cab74019cc94ef1b"
     },
     "public/data/rhtp-award-actions.csv": {
-      "bytes": 581351,
-      "rows": 1277,
+      "bytes": 651140,
+      "rows": 1435,
       "format": "csv",
-      "sha256": "baaa6faff4474858076be3e1fe54d0eebb68a357ab33ec8d4a38c2817f0a1036"
+      "sha256": "dfaf1a0e9b17f9c6868beaa70e1b427d1bbafa5a01a278623b193e826dc020ed"
     },
     "public/data/state-signals.json": {
       "bytes": 189020,
@@ -67,10 +70,10 @@
       "sha256": "6f090d3e4c10d0064be68ffa7822a9d66c9265aaca63ac6be1bcf747f6fdf39b"
     },
     "public/data/rhd-worker-snapshot.json": {
-      "bytes": 2674624,
+      "bytes": 2856954,
       "rows": 1839,
       "format": "json",
-      "sha256": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba"
+      "sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
     },
     "src/data/corrections.json": {
       "bytes": 833,
