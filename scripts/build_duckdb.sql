@@ -104,7 +104,7 @@ signal_states AS (
         UPPER(TRIM(st.state)) AS state,
         st.slug AS slug,
         TRY_CAST(st.unspent_pct AS DOUBLE) AS unspent_pct,
-        COALESCE(st.spend_deadline, '') AS spend_deadline
+        TRY_CAST(st.spend_deadline AS DATE) AS spend_deadline
     FROM (
         SELECT unnest(states) AS st
         FROM read_json_auto('data/state-signals.json')
@@ -125,7 +125,7 @@ SELECT
     c.total_hospitals,
     c.independent_hospitals,
     c.awarded_hospitals_count,
-    COALESCE(s.spend_deadline, '') AS spend_deadline,
+    s.spend_deadline AS spend_deadline,
     c.spend_window,
     c.portal_url
 FROM state_csv c
@@ -170,7 +170,7 @@ SELECT
     COALESCE(sig.state, state) AS state,
     state_name,
     sig.category AS category,
-    sig.effective_date AS as_of_date,
+    TRY_CAST(sig.effective_date AS DATE) AS as_of_date,
     lead_agency,
     sig.headline AS headline,
     sig.detail AS summary,

@@ -102,12 +102,15 @@ def sync_from_source(source_dir: pathlib.Path, target_dir: pathlib.Path) -> None
         shutil.copyfile(src, dst)
 
 
-def verify_release_dir(data_dir: pathlib.Path) -> dict[str, Any]:
-    manifest_path = data_dir / "release-manifest.json"
-    if not manifest_path.is_file():
-        raise FileNotFoundError(f"Missing manifest: {manifest_path}")
+def verify_release_dir(
+    data_dir: pathlib.Path,
+    manifest_path: pathlib.Path | None = None,
+) -> dict[str, Any]:
+    manifest_file = manifest_path if manifest_path is not None else (data_dir / "release-manifest.json")
+    if not manifest_file.is_file():
+        raise FileNotFoundError(f"Missing manifest: {manifest_file}")
 
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
     files_meta = manifest.get("files")
     if not isinstance(files_meta, dict):
         raise ValueError("release-manifest.json is missing a valid 'files' mapping")
@@ -116,7 +119,7 @@ def verify_release_dir(data_dir: pathlib.Path) -> dict[str, Any]:
     errors: list[str] = []
 
     for local_name, _rel_src, manifest_key in RELEASE_FILES:
-        path = data_dir / local_name
+        path = manifest_file if local_name == "release-manifest.json" else (data_dir / local_name)
         if not path.is_file():
             errors.append(f"Missing file in data/: {local_name}")
             continue

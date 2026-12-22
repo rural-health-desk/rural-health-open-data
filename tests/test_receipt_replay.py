@@ -1,10 +1,13 @@
 """Automated verification and receipt replay parity test suite."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 import tokenize
 from io import StringIO
@@ -23,9 +26,9 @@ MCP_DIR = REPO_ROOT / "mcp"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from build_warehouse import build_warehouse
+from build_warehouse import _build_pyarrow_parquets, _load_source_rows, build_warehouse, main as build_warehouse_main
 from run_query import execute_local_sql
-from sync_release import sha256_file, verify_release_dir
+from sync_release import RELEASE_FILES, sha256_file, verify_release_dir
 from weekly_release_check import compute_release_diff, render_markdown_report
 
 EXPECTED_WORKER_SNAPSHOT_SHA256 = (
@@ -68,6 +71,41 @@ def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
 
     if SOURCE_WORKER_SNAPSHOT.is_file():
         assert sha256_file(SOURCE_WORKER_SNAPSHOT) == manifest_sha
+
+
+def test_git_head_data_blobs_match_release_manifest_byte_for_byte() -> None:
+    """Ensure Git blobs in HEAD:data/* match data/release-manifest.json byte-for-byte on Linux/Windows."""
+    if not (REPO_ROOT / ".git").exists():
+        pytest.skip(".git directory is absent")
+
+    manifest_raw = (DATA_DIR / "release-manifest.json").read_bytes()
+    manifest = json.loads(manifest_raw.decode("utf-8"))
+    files_meta = manifest["files"]
+
+    for local_name, _rel_src, manifest_key in RELEASE_FILES:
+        proc = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "show", f"HEAD:data/{local_name}"],
+            capture_output=True,
+            check=True,
+        )
+        blob = proc.stdout
+        blob_sha = hashlib.sha256(blob).hexdigest()
+        blob_len = len(blob)
+
+        if manifest_key is None:
+            assert blob == manifest_raw, f"Git blob HEAD:data/{local_name} differs from working tree manifest"
+        else:
+            expected = files_meta[manifest_key]
+            assert blob_len == expected["bytes"], (
+                f"Git blob byte length mismatch for HEAD:data/{local_name}: "
+                f"git={blob_len} expected={expected['bytes']}"
+            )
+            assert blob_sha == expected["sha256"], (
+                f"Git blob SHA-256 mismatch for HEAD:data/{local_name}: "
+                f"git={blob_sha} expected={expected['sha256']}"
+            )
+            if local_name == "rhd-worker-snapshot.json":
+                assert blob_sha == manifest["worker_snapshot_sha256"] == EXPECTED_WORKER_SNAPSHOT_SHA256
 
 
 def test_warehouse_manifest_and_hashes(built_warehouse: dict) -> None:
@@ -455,8 +493,136 @@ def test_parquet_and_duckdb_warehouse_tables_and_null_preservation(built_warehou
         con.close()
 
 
+def test_native_duckdb_replay_state_peer_benchmark_v1_1_1_receipts(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Execute untouched v1.1.1 Worker get_state_peer_benchmark SQL natively in DuckDB."""
+    monkeypatch.chdir(DATA_DIR)
+
+    def build_benchmark_sql(where_sql: str) -> str:
+        return (
+            "SELECT COUNT(*) AS hospital_count, "
+            "COUNT(*) FILTER (WHERE verified_facility_award_count > 0) AS funded_facility_count, "
+            "COUNT(*) FILTER (WHERE verified_facility_award_count IS NULL OR verified_facility_award_count = 0) AS unmatched_count, "
+            "MIN(total_verified_facility_awards_usd) FILTER (WHERE verified_facility_award_count > 0) AS award_min_usd, "
+            "ROUND(MEDIAN(total_verified_facility_awards_usd) FILTER (WHERE verified_facility_award_count > 0), 0) AS award_median_usd, "
+            "MAX(total_verified_facility_awards_usd) FILTER (WHERE verified_facility_award_count > 0) AS award_max_usd, "
+            "ROUND(MEDIAN(operating_margin_pct), 1) AS median_operating_margin_pct, "
+            "ROUND(MEDIAN(days_cash), 1) AS median_days_cash, "
+            "ROUND(MEDIAN(contract_labor_usd), 0) AS median_contract_labor_usd "
+            f"FROM read_csv_auto('rural-hospitals-benchmark.csv') WHERE {where_sql}"
+        )
+
+    con = duckdb.connect()
+    try:
+        # 1. KS independent Critical Access Hospitals
+        ks_rel = con.execute(build_benchmark_sql("state = 'KS' AND is_cah = TRUE AND is_independent = TRUE"))
+        ks_cols = [d[0] for d in ks_rel.description]
+        ks = dict(zip(ks_cols, ks_rel.fetchone()))
+        assert ks["hospital_count"] == 53
+        assert ks["funded_facility_count"] == 13
+        assert ks["unmatched_count"] == 40
+        assert float(ks["award_min_usd"]) == 141099.0
+        assert float(ks["award_median_usd"]) == 1555143.0
+        assert float(ks["award_max_usd"]) == 2978899.0
+        assert float(ks["median_operating_margin_pct"]) == -18.4
+        assert float(ks["median_days_cash"]) == 78.5
+        assert ks["median_contract_labor_usd"] is None
+
+        # 2. CT CAH-only empty cohort: counts MUST be 0 (not NULL), medians/min/max NULL
+        ct_rel = con.execute(build_benchmark_sql("state = 'CT' AND is_cah = TRUE"))
+        ct_cols = [d[0] for d in ct_rel.description]
+        ct = dict(zip(ct_cols, ct_rel.fetchone()))
+        assert ct["hospital_count"] == 0
+        assert ct["funded_facility_count"] == 0
+        assert ct["unmatched_count"] == 0
+        assert ct["funded_facility_count"] is not None
+        assert ct["unmatched_count"] is not None
+        assert ct["award_min_usd"] is None
+        assert ct["award_median_usd"] is None
+        assert ct["award_max_usd"] is None
+        assert ct["median_operating_margin_pct"] is None
+        assert ct["median_days_cash"] is None
+        assert ct["median_contract_labor_usd"] is None
+
+        # 3. AZ all rural hospitals: median days cash rounded to tenths = 220.2
+        az_rel = con.execute(build_benchmark_sql("state = 'AZ'"))
+        az_cols = [d[0] for d in az_rel.description]
+        az = dict(zip(az_cols, az_rel.fetchone()))
+        assert az["hospital_count"] == 23
+        assert az["funded_facility_count"] == 0
+        assert az["unmatched_count"] == 23
+        assert float(az["median_days_cash"]) == 220.2
+    finally:
+        con.close()
+
+
+def test_pyarrow_fallback_schemas_match_duckdb_parquet_identically(
+    tmp_path: pathlib.Path, built_warehouse: dict
+) -> None:
+    """Ensure PyArrow fallback writer produces exact identical Arrow schemas to DuckDB."""
+    rows_bundle = _load_source_rows(DATA_DIR)
+    pa_dir = tmp_path / "pyarrow_out"
+    written = _build_pyarrow_parquets(rows_bundle, pa_dir)
+    assert len(written) == 4
+
+    for fname in (
+        "rural_hospitals.parquet",
+        "rhtp_award_actions.parquet",
+        "rhtp_states.parquet",
+        "state_signals.parquet",
+    ):
+        duck_tbl = pq.read_table(WAREHOUSE_DIR / fname)
+        pa_tbl = pq.read_table(pa_dir / fname)
+        assert pa_tbl.num_rows == duck_tbl.num_rows
+        assert pa_tbl.column_names == duck_tbl.column_names
+        assert pa_tbl.schema.equals(duck_tbl.schema), (
+            f"Arrow schema mismatch for {fname}: PyArrow={pa_tbl.schema} vs DuckDB={duck_tbl.schema}"
+        )
+
+
+def test_build_warehouse_out_dir_cli_flag(tmp_path: pathlib.Path, built_warehouse: dict) -> None:
+    """Verify --out-dir builds complete warehouse into an isolated directory with exact schema parity."""
+    out_dir = tmp_path / "ci-warehouse"
+    rc = build_warehouse_main(["--out-dir", str(out_dir)])
+    assert rc == 0
+    assert (out_dir / "rural_health_desk.sqlite").is_file()
+    assert (out_dir / "rural_health_desk.duckdb").is_file()
+    assert (out_dir / "manifest.json").is_file()
+    for fname in (
+        "rural_hospitals.parquet",
+        "rhtp_award_actions.parquet",
+        "rhtp_states.parquet",
+        "state_signals.parquet",
+    ):
+        committed = pq.read_table(WAREHOUSE_DIR / fname)
+        rebuilt = pq.read_table(out_dir / fname)
+        assert committed.num_rows == rebuilt.num_rows
+        assert committed.column_names == rebuilt.column_names
+        assert committed.schema.equals(rebuilt.schema)
+
+
 def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
-    # 1. Identical baseline check against current release-manifest.json
+    # 1. Baseline report with --previous omitted (initial release mode)
+    diff_baseline = compute_release_diff(
+        current_manifest_path=DATA_DIR / "release-manifest.json",
+    )
+    assert diff_baseline["current_release_id"] == "2026-12-22"
+    assert diff_baseline["previous_release_id"] is None
+    assert diff_baseline["worker_snapshot_changed"] is None
+    assert all(fd["status"] == "baseline" for fd in diff_baseline["file_diffs"])
+    md_base = render_markdown_report(diff_baseline)
+    assert "# Weekly Release Check: 2026-12-22" in md_base
+    assert "Local Data Checksum Audit:** PASS" in md_base
+
+    # 2. Verify --current verifies its own parent directory (fail-closed on tampered copy)
+    tampered_dir = tmp_path / "tampered_release"
+    shutil.copytree(DATA_DIR, tampered_dir)
+    # Tamper a CSV in tampered_dir while REPO_ROOT/data remains valid
+    csv_path = tampered_dir / "rhtp-50-state-summary.csv"
+    csv_path.write_bytes(csv_path.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="Release verification failed"):
+        compute_release_diff(current_manifest_path=tampered_dir / "release-manifest.json")
+
+    # 3. Identical baseline check against current release-manifest.json
     diff_same = compute_release_diff(
         current_manifest_path=DATA_DIR / "release-manifest.json",
         previous_manifest_path=DATA_DIR / "release-manifest.json",
@@ -468,11 +634,8 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
     assert diff_same["awards_diff"]["added_count"] == 0
     assert diff_same["awards_diff"]["removed_count"] == 0
     assert diff_same["states_diff"] == []
-    md_same = render_markdown_report(diff_same)
-    assert "# Weekly Release Check: 2026-12-22" in md_same
-    assert "Local Data Checksum Audit:** PASS" in md_same
 
-    # 2. Simulated prior manifest + prior CSVs to verify added award and updated state diffing
+    # 4. Simulated prior manifest + prior CSVs to verify added award and updated state diffing
     prev_dir = tmp_path / "prev"
     prev_dir.mkdir()
     prev_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
@@ -518,14 +681,34 @@ def test_mcp_configs_valid() -> None:
     assert cursor_cfg["mcpServers"]["rural-health-desk"]["url"] == expected_url
     assert expected_url in sh_text
 
-    assert server_cfg["server_id"] == "rural-health-desk-open-data"
-    assert server_cfg["version"] == "1.1.0"
-    assert server_cfg["endpoint"] == expected_url
-    assert server_cfg["discovery_url"] == expected_well_known
-    assert server_cfg["authentication"]["required"] is False
-    assert server_cfg["read_only"] is True
-    assert server_cfg["dataset_sha256"] == EXPECTED_WORKER_SNAPSHOT_SHA256
-    tool_names = [t["name"] for t in server_cfg["tools"]]
+    # Top-level keys strictly conform to MCP Registry ServerDetail (2025-12-11)
+    allowed_top_keys = {
+        "$schema",
+        "_meta",
+        "description",
+        "icons",
+        "name",
+        "packages",
+        "remotes",
+        "repository",
+        "title",
+        "version",
+        "websiteUrl",
+    }
+    assert set(server_cfg.keys()).issubset(allowed_top_keys)
+    assert server_cfg["version"] == "1.1.1"
+    assert 1 <= len(server_cfg["description"]) <= 100
+    assert server_cfg["remotes"][0]["type"] == "streamable-http"
+    assert server_cfg["remotes"][0]["url"] == expected_url
+
+    meta = server_cfg["_meta"]["com.ruralhealthdesk/open-data"]
+    assert meta["server_id"] == "rural-health-desk-open-data"
+    assert meta["endpoint"] == expected_url
+    assert meta["discovery_url"] == expected_well_known
+    assert meta["authentication"]["required"] is False
+    assert meta["read_only"] is True
+    assert meta["dataset_sha256"] == EXPECTED_WORKER_SNAPSHOT_SHA256
+    tool_names = [t["name"] for t in meta["tools"]]
     assert tool_names == [
         "get_hospital",
         "search_hospitals",
@@ -535,7 +718,7 @@ def test_mcp_configs_valid() -> None:
         "check_procurement_rules",
         "get_state_peer_benchmark",
     ]
-    assert all(t["readOnlyHint"] is True for t in server_cfg["tools"])
+    assert all(t["readOnlyHint"] is True for t in meta["tools"])
 
 
 def test_zero_pii_prices_em_dashes_and_exclamations_repo_wide() -> None:

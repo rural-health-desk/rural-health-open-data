@@ -3,6 +3,38 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [1.1.1] - Release `2026-12-22`
+
+### Fixed
+- **Cross-Platform Byte-Exact Git Checkout (`.gitattributes`):** Marked
+  `data/* -text` and `warehouse/*.parquet binary` so Git preserves exact raw
+  manifest bytes across Windows and Ubuntu Linux CI checkouts, enforced by a
+  new `git show HEAD:data/<file>` SHA-256 parity test in
+  `tests/test_receipt_replay.py`.
+- **CI Verification Order and Pinned Dependencies:** Added pinned
+  `requirements.txt` (`duckdb==2.0.1`, `pyarrow==27.0.0`, `pytest==9.2.0`) and
+  updated `.github/workflows/verify-release.yml` to verify committed
+  `warehouse/*.parquet` files directly before rebuilding into `/tmp/ci-warehouse`
+  with `--out-dir` and asserting exact Arrow schema equality.
+- **PyArrow Fallback Schema Parity:** Defined explicit `pyarrow.Schema`
+  definitions in `scripts/build_warehouse.py` (`date32` for
+  `rhtp_states.spend_deadline` and `state_signals.as_of_date`, `string` for
+  nullable `rhtp_award_actions.spend_by`, matching nullability flags) so DuckDB
+  and PyArrow writers emit identical Arrow schemas.
+- **Weekly Release Checker Path Scoping:** Fixed `scripts/weekly_release_check.py`
+  so `--current <path>` verifies the selected manifest's parent directory
+  fail-closed and supports omitting `--previous` for initial baseline reports.
+- **MCP Registry Schema Compliance (`mcp/server.json`):** Updated descriptor to
+  v1.1.1 with spec-clean top-level fields (`ServerDetail` `2025-12-11` schema,
+  description under 100 chars) and nested publisher metadata cleanly under
+  `_meta["com.ruralhealthdesk/open-data"]`.
+
+### Added
+- **v1.1.1 Benchmark Native DuckDB Replay Tests:** Added native `duckdb.connect()`
+  tests verifying exact untouched `get_state_peer_benchmark` SQL receipts for
+  Kansas independent CAHs, Connecticut empty CAH cohort (`0` instead of `NULL`),
+  and Arizona median days cash rounded to `220.2`.
+
 ## [1.1.0] - Release `2026-12-22`
 
 ### Added

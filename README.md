@@ -12,7 +12,7 @@ Built for rural hospital CFOs, healthcare CPAs, State Offices of Rural Health
 reproducible, cryptographically verified public numbers with zero login and
 zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22`, API/MCP v1.1)
+## Dataset Coverage (Release `2026-12-22`, API/MCP v1.1.1)
 
 - **50 US states** (`data/rhtp-50-state-summary.csv`,
   `warehouse/rhtp_states.parquet`): Year 1 and Year 2 RHTP allocations ($20.0B
@@ -56,7 +56,7 @@ Pandas without a build step:
 ### Query Directly with DuckDB (Python or CLI)
 
 ```bash
-pip install duckdb pyarrow
+pip install -r requirements.txt
 ```
 
 ```python
@@ -107,7 +107,7 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/04_unfunded_independent_cahs.sql` | SORHs, Hospital Leaders | Independent Critical Access Hospitals with no public award located through 2026-12-22, ranked by state Year 2 pool and CMS financial indicators. |
 | `queries/05_replay_api_receipt.sql` | Engineers, Journalists | Template for replaying any `receipt.equivalent_sql` returned by the live public REST or MCP API. |
 
-## Public Read-Only REST API and MCP v1.1 Server
+## Public Read-Only REST API and MCP v1.1.1 Server
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -130,7 +130,7 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - `GET /v1/procurement-check?amount_usd=75000&state=KS&purchase_type=clinical_equipment`
 - `GET /v1/signals`
 
-### MCP v1.1 Read-Only Tools (7 Tools, Zero Auth)
+### MCP v1.1.1 Read-Only Tools (7 Tools, Zero Auth)
 
 | Tool | Read-Only | Purpose |
 | :--- | :---: | :--- |
@@ -175,12 +175,14 @@ python scripts/run_query.py queries/05_replay_api_receipt.sql
 ## CI, Weekly Release Diffs, and Test Suite
 
 GitHub Actions (`.github/workflows/verify-release.yml`) runs on every push and
-pull request to `main` using Python 3.12:
+pull request to `main` using Python 3.12 with pinned dependencies
+(`requirements.txt`) and byte-exact `.gitattributes` preservation for `data/`
+and `warehouse/*.parquet`:
 
 ```bash
 python scripts/sync_release.py --verify-only
-python scripts/build_warehouse.py
-python scripts/weekly_release_check.py --current data/release-manifest.json --previous data/release-manifest.json
+python scripts/build_warehouse.py --out-dir /tmp/ci-warehouse
+python scripts/weekly_release_check.py --current data/release-manifest.json
 pytest -v
 ```
 

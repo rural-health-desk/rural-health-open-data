@@ -387,6 +387,156 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
     os.replace(tmp_path, db_path)
 
 
+def _parse_iso_date_or_none(val: Any) -> datetime.date | None:
+    if isinstance(val, datetime.date):
+        return val
+    s = str(val or "").strip()
+    if not s:
+        return None
+    return datetime.date.fromisoformat(s)
+
+
+def _get_pyarrow_schemas() -> dict[str, Any]:
+    import pyarrow as pa  # type: ignore
+
+    return {
+        "rural_hospitals.parquet": pa.schema(
+            [
+                pa.field("ccn", pa.string(), nullable=False),
+                pa.field("slug", pa.string(), nullable=False),
+                pa.field("name", pa.string(), nullable=False),
+                pa.field("city", pa.string(), nullable=False),
+                pa.field("county", pa.string(), nullable=False),
+                pa.field("state", pa.string(), nullable=False),
+                pa.field("hospital_type", pa.string(), nullable=False),
+                pa.field("is_cah", pa.int32(), nullable=False),
+                pa.field("is_independent", pa.int32(), nullable=False),
+                pa.field("ownership", pa.string(), nullable=False),
+                pa.field("beds", pa.int32(), nullable=True),
+                pa.field("ftes", pa.float64(), nullable=True),
+                pa.field("cms_fy", pa.string(), nullable=True),
+                pa.field("fy_short", pa.string(), nullable=True),
+                pa.field("net_patient_rev_usd", pa.float64(), nullable=True),
+                pa.field("operating_margin_pct", pa.float64(), nullable=True),
+                pa.field("days_cash", pa.float64(), nullable=True),
+                pa.field("contract_labor_usd", pa.float64(), nullable=True),
+                pa.field("ed_transfer_min", pa.float64(), nullable=True),
+                pa.field("ehr_vendor", pa.string(), nullable=True),
+                pa.field("hpsa_pc_score", pa.float64(), nullable=True),
+                pa.field("hpsa_mh_score", pa.float64(), nullable=True),
+                pa.field("mua_designated", pa.int32(), nullable=False),
+                pa.field("birthing_friendly", pa.int32(), nullable=False),
+                pa.field("award_status_label", pa.string(), nullable=False),
+                pa.field("has_facility_award", pa.int32(), nullable=False),
+                pa.field("verified_facility_award_count", pa.int32(), nullable=False),
+                pa.field("total_verified_facility_awards_usd", pa.float64(), nullable=True),
+                pa.field("total_verified_awards_usd", pa.float64(), nullable=True),
+                pa.field("profile_url", pa.string(), nullable=False),
+            ]
+        ),
+        "rhtp_award_actions.parquet": pa.schema(
+            [
+                pa.field("award_id", pa.string(), nullable=False),
+                pa.field("ccn", pa.string(), nullable=False),
+                pa.field("hospital_name", pa.string(), nullable=False),
+                pa.field("state", pa.string(), nullable=False),
+                pa.field("is_independent", pa.int32(), nullable=False),
+                pa.field("named_recipient", pa.string(), nullable=False),
+                pa.field("is_alias_entity", pa.int32(), nullable=False),
+                pa.field("is_system_award", pa.int32(), nullable=False),
+                pa.field("program_label", pa.string(), nullable=False),
+                pa.field("record_type", pa.string(), nullable=False),
+                pa.field("amount_usd", pa.float64(), nullable=False),
+                pa.field("award_date", pa.string(), nullable=True),
+                pa.field("spend_by", pa.string(), nullable=True),
+                pa.field("spend_by_verified", pa.int32(), nullable=False),
+                pa.field("verification_status", pa.string(), nullable=False),
+                pa.field("match_basis", pa.string(), nullable=False),
+                pa.field("source_url", pa.string(), nullable=False),
+                pa.field("source_label", pa.string(), nullable=False),
+                pa.field("checked_date", pa.string(), nullable=False),
+                pa.field("profile_url", pa.string(), nullable=False),
+            ]
+        ),
+        "rhtp_states.parquet": pa.schema(
+            [
+                pa.field("state", pa.string(), nullable=False),
+                pa.field("state_name", pa.string(), nullable=False),
+                pa.field("slug", pa.string(), nullable=False),
+                pa.field("lead_agency", pa.string(), nullable=False),
+                pa.field("y1_alloc_m", pa.float64(), nullable=False),
+                pa.field("y2_alloc_m", pa.float64(), nullable=False),
+                pa.field("usa_oblig_m", pa.float64(), nullable=False),
+                pa.field("usa_outlay_m", pa.float64(), nullable=False),
+                pa.field("pct_outlaid", pa.float64(), nullable=False),
+                pa.field("unspent_pct", pa.float64(), nullable=False),
+                pa.field("filed_subawards", pa.int32(), nullable=False),
+                pa.field("total_hospitals", pa.int32(), nullable=False),
+                pa.field("independent_hospitals", pa.int32(), nullable=False),
+                pa.field("awarded_hospitals_count", pa.int32(), nullable=False),
+                pa.field("spend_deadline", pa.date32(), nullable=False),
+                pa.field("spend_window", pa.string(), nullable=False),
+                pa.field("portal_url", pa.string(), nullable=False),
+            ]
+        ),
+        "state_signals.parquet": pa.schema(
+            [
+                pa.field("signal_id", pa.string(), nullable=False),
+                pa.field("state", pa.string(), nullable=False),
+                pa.field("state_name", pa.string(), nullable=False),
+                pa.field("category", pa.string(), nullable=False),
+                pa.field("as_of_date", pa.date32(), nullable=False),
+                pa.field("lead_agency", pa.string(), nullable=False),
+                pa.field("headline", pa.string(), nullable=False),
+                pa.field("summary", pa.string(), nullable=False),
+                pa.field("rule_id", pa.string(), nullable=False),
+                pa.field("source_url", pa.string(), nullable=False),
+            ]
+        ),
+    }
+
+
+def _build_pyarrow_parquets(
+    rows_bundle: dict[str, Any],
+    warehouse_dir: pathlib.Path,
+) -> list[pathlib.Path]:
+    """Write all 4 Parquet files with explicit Arrow schemas matching DuckDB output."""
+    import pyarrow as pa  # type: ignore
+    import pyarrow.parquet as pq  # type: ignore
+
+    warehouse_dir.mkdir(parents=True, exist_ok=True)
+    schemas = _get_pyarrow_schemas()
+    date_columns = {
+        "rhtp_states.parquet": {"spend_deadline"},
+        "state_signals.parquet": {"as_of_date"},
+    }
+    mapping = {
+        "rural_hospitals.parquet": rows_bundle["rural_hospitals"],
+        "rhtp_award_actions.parquet": rows_bundle["rhtp_award_actions"],
+        "rhtp_states.parquet": rows_bundle["rhtp_states"],
+        "state_signals.parquet": rows_bundle["state_signals"],
+    }
+    generated: list[pathlib.Path] = []
+    for fname, raw_rows in mapping.items():
+        schema = schemas[fname]
+        dcols = date_columns.get(fname, set())
+        if dcols:
+            typed_rows = [
+                {
+                    k: (_parse_iso_date_or_none(v) if k in dcols else v)
+                    for k, v in row.items()
+                }
+                for row in raw_rows
+            ]
+        else:
+            typed_rows = raw_rows
+        out_p = warehouse_dir / fname
+        table = pa.Table.from_pylist(typed_rows, schema=schema)
+        pq.write_table(table, out_p, compression="zstd")
+        generated.append(out_p)
+    return generated
+
+
 def _build_optional_duckdb_or_parquet(
     rows_bundle: dict[str, Any],
     data_dir: pathlib.Path,
@@ -430,19 +580,7 @@ def _build_optional_duckdb_or_parquet(
             if p.is_file():
                 generated.append(p)
     elif has_pyarrow:
-        import pyarrow as pa  # type: ignore
-        import pyarrow.parquet as pq  # type: ignore
-
-        mapping = {
-            "rural_hospitals.parquet": rows_bundle["rural_hospitals"],
-            "rhtp_award_actions.parquet": rows_bundle["rhtp_award_actions"],
-            "rhtp_states.parquet": rows_bundle["rhtp_states"],
-            "state_signals.parquet": rows_bundle["state_signals"],
-        }
-        for fname, rows in mapping.items():
-            out_p = warehouse_dir / fname
-            pq.write_table(pa.Table.from_pylist(rows), out_p, compression="zstd")
-            generated.append(out_p)
+        generated.extend(_build_pyarrow_parquets(rows_bundle, warehouse_dir))
 
     return {"duckdb": has_duckdb, "pyarrow": has_pyarrow}, generated
 
@@ -497,7 +635,14 @@ def build_warehouse(
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Build local Rural Health Desk analytical warehouse")
     ap.add_argument("--data-dir", type=pathlib.Path, default=DATA_DIR)
-    ap.add_argument("--warehouse-dir", type=pathlib.Path, default=WAREHOUSE_DIR)
+    ap.add_argument(
+        "--out-dir",
+        "--warehouse-dir",
+        dest="warehouse_dir",
+        type=pathlib.Path,
+        default=WAREHOUSE_DIR,
+        help="Target output directory for generated warehouse artifacts",
+    )
     args = ap.parse_args(argv)
     summary = build_warehouse(args.data_dir, args.warehouse_dir)
     print(json.dumps(summary, indent=2))

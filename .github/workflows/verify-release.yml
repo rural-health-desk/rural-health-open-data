@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   verify-release:
-    name: Verify Release, Build Warehouse, and Replay Receipts
+    name: Verify Release, Committed Parquet, Fresh Rebuild, and Native Replay
     runs-on: ubuntu-latest
 
     steps:
@@ -26,19 +26,55 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install DuckDB, PyArrow, and pytest
+      - name: Install pinned dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install duckdb pyarrow pytest
+          python -m pip install -r requirements.txt
 
       - name: Verify release manifest hashes and zero-PII hygiene
         run: python scripts/sync_release.py --verify-only
 
-      - name: Build SQLite, DuckDB, and Apache Parquet warehouse
-        run: python scripts/build_warehouse.py
+      - name: Verify committed Parquet files before rebuilding
+        run: |
+          python -c "
+          import duckdb, pathlib, pyarrow.parquet as pq
+          expected = {
+              'rural_hospitals.parquet': 1839,
+              'rhtp_award_actions.parquet': 1229,
+              'rhtp_states.parquet': 50,
+              'state_signals.parquet': 204,
+          }
+          con = duckdb.connect()
+          for fname, exp_rows in expected.items():
+              p = pathlib.Path('warehouse', fname)
+              assert p.is_file() and p.stat().st_size > 0, f'Missing committed {fname}'
+              t = pq.read_table(p)
+              assert t.num_rows == exp_rows, f'{fname}: arrow rows {t.num_rows} vs {exp_rows}'
+              n = con.execute(f\"SELECT COUNT(*) FROM read_parquet('{p.as_posix()}')\").fetchone()[0]
+              assert n == exp_rows, f'{fname}: duckdb rows {n} vs {exp_rows}'
+          unmatched, nulls, zeros = con.execute(
+              \"SELECT COUNT(*), SUM(CASE WHEN total_verified_facility_awards_usd IS NULL THEN 1 ELSE 0 END), SUM(CASE WHEN total_verified_facility_awards_usd = 0 THEN 1 ELSE 0 END) FROM read_parquet('warehouse/rural_hospitals.parquet') WHERE has_facility_award = 0\"
+          ).fetchone()
+          assert (unmatched, nulls, zeros) == (1196, 1196, 0), (unmatched, nulls, zeros)
+          print('Committed warehouse/*.parquet verified before rebuild.')
+          "
 
-      - name: Run weekly release checksum report
-        run: python scripts/weekly_release_check.py --current data/release-manifest.json --previous data/release-manifest.json
+      - name: Rebuild warehouse into temporary directory and verify parity with committed Parquet
+        run: |
+          python scripts/build_warehouse.py --out-dir /tmp/ci-warehouse
+          python -c "
+          import pathlib, pyarrow.parquet as pq
+          for fname in ('rural_hospitals.parquet', 'rhtp_award_actions.parquet', 'rhtp_states.parquet', 'state_signals.parquet'):
+              committed = pq.read_table(pathlib.Path('warehouse', fname))
+              rebuilt = pq.read_table(pathlib.Path('/tmp/ci-warehouse', fname))
+              assert committed.num_rows == rebuilt.num_rows, f'Row count mismatch for {fname}'
+              assert committed.column_names == rebuilt.column_names, f'Column name mismatch for {fname}'
+              assert committed.schema.equals(rebuilt.schema), f'Arrow schema mismatch for {fname}: {committed.schema} vs {rebuilt.schema}'
+          print('Fresh rebuild in /tmp/ci-warehouse matches committed warehouse/*.parquet row counts, columns, and Arrow schemas.')
+          "
+
+      - name: Run initial baseline release checksum report
+        run: python scripts/weekly_release_check.py --current data/release-manifest.json
 
       - name: Run full verification and native DuckDB receipt replay suite
         run: pytest -v

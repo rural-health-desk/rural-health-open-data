@@ -133,16 +133,18 @@ def _diff_states(
 def compute_release_diff(
     current_manifest_path: pathlib.Path = DEFAULT_MANIFEST,
     previous_manifest_path: pathlib.Path | None = None,
-    data_dir: pathlib.Path = DATA_DIR,
+    data_dir: pathlib.Path | None = None,
     previous_data_dir: pathlib.Path | None = None,
     previous_git_ref: str | None = None,
 ) -> dict[str, Any]:
-    # Always verify current data/ files against current release-manifest.json (fail-closed)
-    verification = verify_release_dir(data_dir)
-    curr_manifest = json.loads(current_manifest_path.read_text(encoding="utf-8"))
+    resolved_manifest = current_manifest_path.resolve()
+    resolved_data_dir = data_dir.resolve() if data_dir is not None else resolved_manifest.parent
+    # Always verify the selected manifest's directory against --current (fail-closed)
+    verification = verify_release_dir(resolved_data_dir, manifest_path=resolved_manifest)
+    curr_manifest = json.loads(resolved_manifest.read_text(encoding="utf-8"))
 
     prev_manifest: dict[str, Any] | None = None
-    prev_label = "none"
+    prev_label = "none (initial baseline)"
     if previous_manifest_path is not None:
         if not previous_manifest_path.is_file():
             raise FileNotFoundError(f"Previous manifest not found: {previous_manifest_path}")
@@ -197,8 +199,8 @@ def compute_release_diff(
     awards_diff: dict[str, Any] | None = None
     states_diff: list[dict[str, Any]] | None = None
 
-    curr_awards_path = data_dir / "rhtp-award-actions.csv"
-    curr_states_path = data_dir / "rhtp-50-state-summary.csv"
+    curr_awards_path = resolved_data_dir / "rhtp-award-actions.csv"
+    curr_states_path = resolved_data_dir / "rhtp-50-state-summary.csv"
     prev_awards_rows: list[dict[str, str]] | None = None
     prev_states_rows: list[dict[str, str]] | None = None
 
@@ -226,6 +228,7 @@ def compute_release_diff(
         "current_release_id": curr_manifest.get("release_id"),
         "current_generated_at": curr_manifest.get("generated_at"),
         "current_worker_snapshot_sha256": curr_manifest.get("worker_snapshot_sha256"),
+        "verified_data_dir": str(resolved_data_dir),
         "previous_source": prev_label,
         "previous_release_id": prev_manifest.get("release_id") if prev_manifest else None,
         "previous_generated_at": prev_manifest.get("generated_at") if prev_manifest else None,
@@ -341,7 +344,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--current", type=pathlib.Path, default=DEFAULT_MANIFEST)
     ap.add_argument("--previous", type=pathlib.Path, default=None)
-    ap.add_argument("--data-dir", type=pathlib.Path, default=DATA_DIR)
+    ap.add_argument(
+        "--data-dir",
+        type=pathlib.Path,
+        default=None,
+        help="Optional data directory override (defaults to --current manifest's parent directory)",
+    )
     ap.add_argument("--previous-data-dir", type=pathlib.Path, default=None)
     ap.add_argument(
         "--previous-git-ref",
