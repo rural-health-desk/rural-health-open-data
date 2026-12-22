@@ -1,0 +1,109 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rural-health-desk/rural-health-desk-open-data",
+  "server_id": "rural-health-desk-open-data",
+  "title": "Rural Health Desk Open Data MCP Server",
+  "description": "Read-only public open-data MCP server for US rural hospitals, CMS HCRIS Form 2552-10 metrics, HRSA shortage designations, 50-state RHTP funding awards, state peer benchmarks, and 2 CFR Part 200 / P.L. 119-21 procurement rule checks. Strictly zero-PII, zero-PHI, and zero authentication required.",
+  "version": "1.1.0",
+  "release_id": "2026-12-22",
+  "dataset_sha256": "53c8f5a5f3d09a53d4ebb7cb59410c025982cca17ceefb8b833fff3aed4c4d78",
+  "websiteUrl": "https://ruralhealthdesk.com/open-data/",
+  "repository": {
+    "url": "https://github.com/rural-health-desk/rural-health-open-data",
+    "source": "github"
+  },
+  "license": {
+    "code": "MIT",
+    "data": "CC-BY-4.0"
+  },
+  "authentication": {
+    "required": false,
+    "type": "none",
+    "description": "Public read-only dataset. Zero API keys, zero OAuth, and zero user accounts required."
+  },
+  "read_only": true,
+  "endpoint": "https://rhd-open-data.jbrilliant97.workers.dev/mcp",
+  "discovery_url": "https://rhd-open-data.jbrilliant97.workers.dev/.well-known/mcp.json",
+  "openapi_url": "https://rhd-open-data.jbrilliant97.workers.dev/v1/openapi.json",
+  "protocol": "streamable-http",
+  "protocol_versions": [
+    "2025-06-18",
+    "2025-03-26"
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_hospital",
+      "readOnlyHint": true,
+      "description": "Retrieve a complete public dossier for one rural hospital by CMS Certification Number (CCN) or URL slug, including CMS HCRIS fiscal year metrics, HRSA shortage scores, verified public awards with source locators, peer award matches, and eligible grant tracks."
+    },
+    {
+      "name": "search_hospitals",
+      "readOnlyHint": true,
+      "description": "Search and filter US rural hospitals by state, independent status, Critical Access Hospital status, public award status, financial thresholds, or text query across name, city, county, CCN, slug, and EHR vendor. Maximum 50 rows per call."
+    },
+    {
+      "name": "get_state_rhtp",
+      "readOnlyHint": true,
+      "description": "Retrieve RHTP Year 1 and Year 2 allocations, USAspending obligations and outlays, lead agency portal, barred uses, peer award sizing, and top verified hospital awards for one US state."
+    },
+    {
+      "name": "compare_hospitals",
+      "readOnlyHint": true,
+      "description": "Compare 2 to 4 distinct rural hospitals side by side across CMS HCRIS metrics, HRSA shortage indicators, and verified public awards, with explicit missing-value labels."
+    },
+    {
+      "name": "list_state_signals",
+      "readOnlyHint": true,
+      "description": "List strictly state-level verified RHTP program updates, outlay pace indicators, state solicitation exclusions, and cohort peer benchmarks. Never targets or shames individual hospitals."
+    },
+    {
+      "name": "check_procurement_rules",
+      "readOnlyHint": true,
+      "description": "Evaluate a rural hospital federal grant purchase against 2 CFR Part 200 thresholds and controls, P.L. 119-21 Section 71401 RHTP statutory caps and prohibitions, state-specific solicitation exclusions, and the baseline 6-folder Single Audit documentation structure."
+    },
+    {
+      "name": "get_state_peer_benchmark",
+      "readOnlyHint": true,
+      "description": "Compute cohort peer benchmarks for rural hospitals in one US state, including funded and unmatched counts, verified facility award min/median/max, median CMS HCRIS financial metrics, top 5 verified awards, and replayable DuckDB CSV SQL."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "rhd://summary",
+      "name": "National RHTP and Rural Hospital Summary",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "rhd://states",
+      "name": "50-State RHTP Allocation and Outlay Table",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "rhd://statutory-rules",
+      "name": "RHTP Statutory Caps and Federal Compliance Reference",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "rhd://corrections",
+      "name": "Public Data Correction Register",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "rhd://changelog",
+      "name": "Open Data API and Dataset Release Changelog",
+      "mimeType": "application/json"
+    }
+  ],
+  "privacy": {
+    "zero_phi": true,
+    "zero_executive_pii": true,
+    "zero_credentials": true,
+    "notice": "Informational public-record synthesis only. Not a CPA audit opinion or legal advice."
+  }
+}

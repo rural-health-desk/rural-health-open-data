@@ -11,6 +11,5 @@ warehouse/*.sqlite-wal
 warehouse/*.sqlite-shm
 warehouse/*.duckdb
 warehouse/*.duckdb.wal
-warehouse/*.parquet
 warehouse/*.tmp
 warehouse/manifest.json

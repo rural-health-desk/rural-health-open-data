@@ -9,6 +9,8 @@ import sys
 import tokenize
 from io import StringIO
 
+import duckdb
+import pyarrow.parquet as pq
 import pytest
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -24,9 +26,10 @@ if str(SCRIPTS_DIR) not in sys.path:
 from build_warehouse import build_warehouse
 from run_query import execute_local_sql
 from sync_release import sha256_file, verify_release_dir
+from weekly_release_check import compute_release_diff, render_markdown_report
 
 EXPECTED_WORKER_SNAPSHOT_SHA256 = (
-    "5e9027f045e97ab22615e6530505ec236132e2341de4c2d5362774a8c94232bc"
+    "53c8f5a5f3d09a53d4ebb7cb59410c025982cca17ceefb8b833fff3aed4c4d78"
 )
 LOCAL_WORKER_SNAPSHOT = DATA_DIR / "rhd-worker-snapshot.json"
 SOURCE_WORKER_SNAPSHOT = pathlib.Path(
@@ -53,6 +56,7 @@ def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
     assert report["license_data"] == "CC-BY-4.0"
     manifest_sha = report["worker_snapshot_sha256"]
     assert re.fullmatch(r"[a-f0-9]{64}", manifest_sha)
+    assert manifest_sha == EXPECTED_WORKER_SNAPSHOT_SHA256
 
     v = report["verified_files"]
     assert v["rhtp-50-state-summary.csv"]["rows"] == 50
@@ -73,17 +77,29 @@ def test_warehouse_manifest_and_hashes(built_warehouse: dict) -> None:
     rel_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
     assert manifest["release_id"] == "2026-12-22"
     assert manifest["worker_snapshot_sha256"] == rel_manifest["worker_snapshot_sha256"]
+    assert manifest["engines"]["sqlite3"] is True
+    assert manifest["engines"]["duckdb_installed"] is True
+    assert manifest["engines"]["pyarrow_installed"] is True
     assert manifest["table_counts"] == {
         "rhtp_states": 50,
         "rural_hospitals": 1839,
         "rhtp_award_actions": 1229,
         "state_signals": 204,
     }
-    assert "rural_health_desk.sqlite" in manifest["files"]
+    expected_artifacts = {
+        "rural_health_desk.sqlite",
+        "rural_health_desk.duckdb",
+        "rural_hospitals.parquet",
+        "rhtp_award_actions.parquet",
+        "rhtp_states.parquet",
+        "state_signals.parquet",
+    }
+    assert expected_artifacts.issubset(set(manifest["files"].keys()))
     for fname, meta in manifest["files"].items():
         fpath = WAREHOUSE_DIR / fname
         assert fpath.is_file()
         assert fpath.stat().st_size == meta["bytes"]
+        assert meta["bytes"] > 0
         assert sha256_file(fpath) == meta["sha256"]
 
 
@@ -273,20 +289,258 @@ def test_receipt_replay_parity_against_worker_snapshot(built_warehouse: dict) ->
     assert kc_local["verified_facility_award_count"] == kc_snap["verified_facility_award_count"]
 
 
+def test_native_duckdb_replay_bartlett_receipt(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Execute untouched Worker receipt.equivalent_sql for q=Bartlett natively in DuckDB."""
+    monkeypatch.chdir(DATA_DIR)
+    exact_sql = (
+        "SELECT ccn, name, city, county, state, is_cah, is_independent, beds, cms_fy, "
+        "operating_margin_pct, days_cash, contract_labor_usd, hpsa_pc_score, "
+        "verified_facility_award_count, total_verified_facility_awards_usd "
+        "FROM read_csv_auto('rural-hospitals-benchmark.csv') "
+        "WHERE (LOWER(COALESCE(name, '')) LIKE '%bartlett%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(city, '')) LIKE '%bartlett%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(county, '')) LIKE '%bartlett%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(state, '')) LIKE '%bartlett%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(ccn, '')) LIKE '%bartlett%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(slug, '')) LIKE '%bartlett%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(ehr_vendor, '')) LIKE '%bartlett%' ESCAPE '\\') "
+        "ORDER BY total_verified_facility_awards_usd DESC NULLS LAST, name ASC LIMIT 25 OFFSET 0"
+    )
+    con = duckdb.connect()
+    try:
+        rel = con.execute(exact_sql)
+        cols = [d[0] for d in rel.description]
+        rows = [dict(zip(cols, r)) for r in rel.fetchall()]
+    finally:
+        con.close()
+
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["ccn"] == "020008"
+    assert row["name"] == "Bartlett Regional Hospital"
+    assert row["state"] == "AK"
+    assert int(row["verified_facility_award_count"]) == 1
+    assert float(row["total_verified_facility_awards_usd"]) == 341943.0
+
+
+def test_native_duckdb_replay_epic_ehr_receipt(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Execute untouched Worker receipt.equivalent_sql for q=epic natively in DuckDB."""
+    monkeypatch.chdir(DATA_DIR)
+    exact_sql = (
+        "SELECT ccn, name, city, county, state, is_cah, is_independent, beds, cms_fy, "
+        "operating_margin_pct, days_cash, contract_labor_usd, hpsa_pc_score, "
+        "verified_facility_award_count, total_verified_facility_awards_usd "
+        "FROM read_csv_auto('rural-hospitals-benchmark.csv') "
+        "WHERE (LOWER(COALESCE(name, '')) LIKE '%epic%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(city, '')) LIKE '%epic%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(county, '')) LIKE '%epic%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(state, '')) LIKE '%epic%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(ccn, '')) LIKE '%epic%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(slug, '')) LIKE '%epic%' ESCAPE '\\' "
+        "OR LOWER(COALESCE(ehr_vendor, '')) LIKE '%epic%' ESCAPE '\\') "
+        "ORDER BY total_verified_facility_awards_usd DESC NULLS LAST, name ASC LIMIT 25 OFFSET 0"
+    )
+    con = duckdb.connect()
+    try:
+        rel = con.execute(exact_sql)
+        cols = [d[0] for d in rel.description]
+        rows = [dict(zip(cols, r)) for r in rel.fetchall()]
+        total_epic = con.execute(
+            "SELECT COUNT(*) FROM read_csv_auto('rural-hospitals-benchmark.csv') "
+            "WHERE LOWER(COALESCE(ehr_vendor, '')) LIKE '%epic%' ESCAPE '\\'"
+        ).fetchone()[0]
+    finally:
+        con.close()
+
+    assert len(rows) == 25
+    assert total_epic >= 590
+    assert rows[0]["ccn"] == "061318"
+    assert float(rows[0]["total_verified_facility_awards_usd"]) == 7747490.0
+    amounts = [float(r["total_verified_facility_awards_usd"]) for r in rows if r["total_verified_facility_awards_usd"] is not None]
+    assert amounts == sorted(amounts, reverse=True)
+
+
+def test_native_duckdb_replay_subawards_desc_50_state_receipt(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Execute untouched Worker receipt.equivalent_sql for sort=subawards_desc natively in DuckDB."""
+    monkeypatch.chdir(DATA_DIR)
+    exact_sql = (
+        'SELECT "Code", "State", "Administering Agency", "Year 1 Allocation ($M)", '
+        '"Year 2 Allocation ($M)", "Federal Obligated ($M)", "Federal Outlaid ($M)", '
+        '"Share Outlaid (%)", "Tracked Rural Hospitals", "Independent Rural Hospitals", '
+        '"Hospitals with Verified Awards", "Filed Subawards", "Spend Window", "Portal URL" '
+        "FROM read_csv_auto('rhtp-50-state-summary.csv') "
+        'ORDER BY "Filed Subawards" DESC, "Code" ASC'
+    )
+    con = duckdb.connect()
+    try:
+        rel = con.execute(exact_sql)
+        cols = [d[0] for d in rel.description]
+        rows = [dict(zip(cols, r)) for r in rel.fetchall()]
+    finally:
+        con.close()
+
+    assert len(rows) == 50
+    assert rows[0]["Code"] == "TX"
+    assert rows[0]["State"] == "Texas"
+    assert int(rows[0]["Filed Subawards"]) == 333
+    subaward_counts = [int(r["Filed Subawards"]) for r in rows]
+    assert subaward_counts == sorted(subaward_counts, reverse=True)
+
+
+def test_parquet_and_duckdb_warehouse_tables_and_null_preservation(built_warehouse: dict) -> None:
+    """Verify all 4 Parquet files and DuckDB database load cleanly with strict NULL preservation."""
+    expected_parquet = {
+        "rural_hospitals.parquet": 1839,
+        "rhtp_award_actions.parquet": 1229,
+        "rhtp_states.parquet": 50,
+        "state_signals.parquet": 204,
+    }
+    duck_path = WAREHOUSE_DIR / "rural_health_desk.duckdb"
+    assert duck_path.is_file()
+
+    con = duckdb.connect(str(duck_path), read_only=True)
+    try:
+        for fname, exp_rows in expected_parquet.items():
+            fpath = WAREHOUSE_DIR / fname
+            assert fpath.is_file(), f"Missing Parquet output: {fname}"
+            # Verify PyArrow readability
+            arrow_tbl = pq.read_table(fpath)
+            assert arrow_tbl.num_rows == exp_rows
+            # Verify DuckDB native Parquet readability
+            pq_posix = fpath.resolve().as_posix().replace("'", "''")
+            duck_rows = con.execute(f"SELECT COUNT(*) FROM read_parquet('{pq_posix}')").fetchone()[0]
+            assert duck_rows == exp_rows
+
+        # Strict SQL NULL preservation for all 1,196 unmatched hospitals in Parquet
+        hosp_pq = (WAREHOUSE_DIR / "rural_hospitals.parquet").resolve().as_posix().replace("'", "''")
+        total_h, funded_h, unmatched_h, null_fac_usd, null_alias_usd, zero_unmatched = con.execute(
+            f"""
+            SELECT
+                COUNT(*) AS total_h,
+                SUM(CASE WHEN has_facility_award = 1 THEN 1 ELSE 0 END) AS funded_h,
+                SUM(CASE WHEN has_facility_award = 0 THEN 1 ELSE 0 END) AS unmatched_h,
+                SUM(CASE WHEN has_facility_award = 0 AND total_verified_facility_awards_usd IS NULL THEN 1 ELSE 0 END) AS null_fac_usd,
+                SUM(CASE WHEN has_facility_award = 0 AND total_verified_awards_usd IS NULL THEN 1 ELSE 0 END) AS null_alias_usd,
+                SUM(CASE WHEN has_facility_award = 0 AND total_verified_facility_awards_usd = 0 THEN 1 ELSE 0 END) AS zero_unmatched
+            FROM read_parquet('{hosp_pq}')
+            """
+        ).fetchone()
+        assert total_h == 1839
+        assert funded_h == 643
+        assert unmatched_h == 1196
+        assert null_fac_usd == 1196
+        assert null_alias_usd == 1196
+        assert zero_unmatched == 0
+
+        # Confirm slug and ehr_vendor columns exist and populate in rural_hospitals.parquet
+        bart_slug, bart_ehr = con.execute(
+            f"SELECT slug, ehr_vendor FROM read_parquet('{hosp_pq}') WHERE ccn = '020008'"
+        ).fetchone()
+        assert bart_slug == "bartlett-regional-hospital-ak"
+        assert bart_ehr and "MEDITECH" in bart_ehr
+
+        # Confirm Filed Subawards matches CSV in rhtp_states.parquet (TX = 333)
+        states_pq = (WAREHOUSE_DIR / "rhtp_states.parquet").resolve().as_posix().replace("'", "''")
+        top_state, top_subawards = con.execute(
+            f"SELECT state, filed_subawards FROM read_parquet('{states_pq}') ORDER BY filed_subawards DESC, state ASC LIMIT 1"
+        ).fetchone()
+        assert top_state == "TX"
+        assert top_subawards == 333
+
+        # Confirm all 5 shipped analyst SQL queries also run cleanly inside native DuckDB
+        for sql_file in sorted(QUERIES_DIR.glob("*.sql")):
+            duck_res = con.execute(sql_file.read_text(encoding="utf-8")).fetchall()
+            assert len(duck_res) > 0, f"DuckDB query returned zero rows: {sql_file.name}"
+    finally:
+        con.close()
+
+
+def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
+    # 1. Identical baseline check against current release-manifest.json
+    diff_same = compute_release_diff(
+        current_manifest_path=DATA_DIR / "release-manifest.json",
+        previous_manifest_path=DATA_DIR / "release-manifest.json",
+        data_dir=DATA_DIR,
+        previous_data_dir=DATA_DIR,
+    )
+    assert diff_same["current_release_id"] == "2026-12-22"
+    assert diff_same["worker_snapshot_changed"] is False
+    assert diff_same["awards_diff"]["added_count"] == 0
+    assert diff_same["awards_diff"]["removed_count"] == 0
+    assert diff_same["states_diff"] == []
+    md_same = render_markdown_report(diff_same)
+    assert "# Weekly Release Check: 2026-12-22" in md_same
+    assert "Local Data Checksum Audit:** PASS" in md_same
+
+    # 2. Simulated prior manifest + prior CSVs to verify added award and updated state diffing
+    prev_dir = tmp_path / "prev"
+    prev_dir.mkdir()
+    prev_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
+    prev_manifest["release_id"] = "2026-12-15"
+    prev_manifest["counts"]["verified_award_actions"] = 1228
+    prev_manifest_path = prev_dir / "release-manifest.json"
+    prev_manifest_path.write_text(json.dumps(prev_manifest, indent=2), encoding="utf-8")
+
+    # Drop the last award row to simulate 1 newly added award in current release
+    awards_lines = (DATA_DIR / "rhtp-award-actions.csv").read_text(encoding="utf-8").splitlines()
+    (prev_dir / "rhtp-award-actions.csv").write_text("\n".join(awards_lines[:-1]) + "\n", encoding="utf-8")
+
+    # Modify AK Filed Subawards in prior CSV to simulate a state update
+    states_text = (DATA_DIR / "rhtp-50-state-summary.csv").read_text(encoding="utf-8")
+    (prev_dir / "rhtp-50-state-summary.csv").write_text(
+        states_text.replace(",8,239,", ",8,230,", 1),
+        encoding="utf-8",
+    )
+
+    diff_changed = compute_release_diff(
+        current_manifest_path=DATA_DIR / "release-manifest.json",
+        previous_manifest_path=prev_manifest_path,
+        data_dir=DATA_DIR,
+        previous_data_dir=prev_dir,
+    )
+    assert diff_changed["count_deltas"]["verified_award_actions"]["delta"] == 1
+    assert diff_changed["awards_diff"]["added_count"] == 1
+    assert any(s["state"] == "AK" for s in diff_changed["states_diff"])
+    md_changed = render_markdown_report(diff_changed)
+    assert "Added: **1**" in md_changed
+    assert "**AK (Alaska):**" in md_changed
+
+
 def test_mcp_configs_valid() -> None:
     expected_url = "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+    expected_well_known = "https://rhd-open-data.jbrilliant97.workers.dev/.well-known/mcp.json"
     claude_cfg = json.loads((MCP_DIR / "claude-desktop.json").read_text(encoding="utf-8"))
     cursor_cfg = json.loads((MCP_DIR / "cursor-mcp.json").read_text(encoding="utf-8"))
+    server_cfg = json.loads((MCP_DIR / "server.json").read_text(encoding="utf-8"))
     sh_text = (MCP_DIR / "claude-code.sh").read_text(encoding="utf-8")
 
     assert expected_url in json.dumps(claude_cfg)
     assert cursor_cfg["mcpServers"]["rural-health-desk"]["url"] == expected_url
     assert expected_url in sh_text
 
+    assert server_cfg["server_id"] == "rural-health-desk-open-data"
+    assert server_cfg["version"] == "1.1.0"
+    assert server_cfg["endpoint"] == expected_url
+    assert server_cfg["discovery_url"] == expected_well_known
+    assert server_cfg["authentication"]["required"] is False
+    assert server_cfg["read_only"] is True
+    assert server_cfg["dataset_sha256"] == EXPECTED_WORKER_SNAPSHOT_SHA256
+    tool_names = [t["name"] for t in server_cfg["tools"]]
+    assert tool_names == [
+        "get_hospital",
+        "search_hospitals",
+        "get_state_rhtp",
+        "compare_hospitals",
+        "list_state_signals",
+        "check_procurement_rules",
+        "get_state_peer_benchmark",
+    ]
+    assert all(t["readOnlyHint"] is True for t in server_cfg["tools"])
+
 
 def test_zero_pii_prices_em_dashes_and_exclamations_repo_wide() -> None:
     skip_dirs = {".git", "__pycache__", ".pytest_cache", "warehouse"}
-    text_exts = {".md", ".sql", ".json", ".csv", ".sh", ".py", ".txt", ""}
+    text_exts = {".md", ".sql", ".json", ".csv", ".sh", ".py", ".txt", ".yml", ".yaml", ""}
 
     for path in sorted(REPO_ROOT.rglob("*")):
         if not path.is_file():

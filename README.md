@@ -1,57 +1,97 @@
 # Rural Health Open Data Toolkit
 
-Local SQLite and DuckDB analytics toolkit, verified release files, and drop-in
-MCP client configurations for the **Rural Health Desk** public rural hospital
-and Rural Health Transformation Program (RHTP) dataset.
+<a href="https://github.com/rural-health-desk/rural-health-open-data/actions/workflows/verify-release.yml"><img src="https://github.com/rural-health-desk/rural-health-open-data/actions/workflows/verify-release.yml/badge.svg" alt="Verify Open Data Release" /></a>
+
+Native Apache Parquet tables, DuckDB and SQLite local warehouse builders,
+cryptographically verified release files, and drop-in MCP v1.1 client
+configurations for the **Rural Health Desk** public rural hospital and Rural
+Health Transformation Program (RHTP) dataset.
 
 Built for rural hospital CFOs, healthcare CPAs, State Offices of Rural Health
-(SORHs), state hospital associations, and journalists who want reproducible,
-cryptographically verified public numbers with zero login and zero vendor lock-in.
+(SORHs), state hospital associations, researchers, and journalists who want
+reproducible, cryptographically verified public numbers with zero login and
+zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22`)
+## Dataset Coverage (Release `2026-12-22`, API/MCP v1.1)
 
-- **50 US states** (`data/rhtp-50-state-summary.csv`): Year 1 and Year 2 RHTP
-  allocations ($20.0B obligated), USAspending federal outlays, unspent share,
-  lead agencies, portals, and spend windows.
-- **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`): CMS HCRIS
-  Form 2552-10 fiscal-year metrics (operating margin, days cash, net patient
-  revenue, contract labor), HRSA HPSA/MUA designations, Critical Access Hospital
+- **50 US states** (`data/rhtp-50-state-summary.csv`,
+  `warehouse/rhtp_states.parquet`): Year 1 and Year 2 RHTP allocations ($20.0B
+  obligated), USAspending federal outlays, unspent share, filed subawards
+  (`TX: 333`, `AK: 239`), lead agencies, portals, and spend windows.
+- **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`,
+  `warehouse/rural_hospitals.parquet`): CMS HCRIS Form 2552-10 fiscal-year
+  metrics (operating margin, days cash, net patient revenue, contract labor),
+  EHR vendor, URL slug, HRSA HPSA/MUA designations, Critical Access Hospital
   and independence flags, and verified public facility award totals across 643
-  funded hospitals (unmatched hospitals leave `total_verified_facility_awards_usd`
-  blank / `NULL`, never zero).
-- **1,229 verified public award actions** (`data/rhtp-award-actions.csv`):
-  100% source-URL verified facility and system awards (`1,229 / 1,229` direct
-  source URLs, `0` Alaska Letters of Interest, `0` Oregon pending notices, and
-  `0` unverified spend-by assumptions), including 740 legal-entity alias matches
-  across 388 hospitals (county hospital districts, health service districts, and
-  hospital foundations).
-- **204 state-level RHTP signals** (`data/state-signals.json`): State funding
-  windows, outlay pace indicators, statutory cap summaries, and cohort sizing.
+  funded hospitals (all 1,196 unmatched hospitals preserve strict blank / SQL
+  `NULL` for `total_verified_facility_awards_usd`, never `0`).
+- **1,229 verified public award actions** (`data/rhtp-award-actions.csv`,
+  `warehouse/rhtp_award_actions.parquet`): 100% source-URL verified facility
+  and system awards (`1,229 / 1,229` direct source URLs, `0` Alaska Letters of
+  Interest, `0` Oregon pending notices, and `0` unverified spend-by
+  assumptions), including 740 legal-entity alias matches across 388 hospitals
+  (county hospital districts, health service districts, and hospital
+  foundations).
+- **204 state-level RHTP signals** (`data/state-signals.json`,
+  `warehouse/state_signals.parquet`): State funding windows, outlay pace
+  indicators, statutory cap summaries, and cohort sizing.
 - **Worker API snapshot and immutable manifest** (`data/rhd-worker-snapshot.json`,
   `data/release-manifest.json`): Exact byte counts and SHA-256 digests for every
   file in the release (`worker_snapshot_sha256`:
-  `5e9027f045e97ab22615e6530505ec236132e2341de4c2d5362774a8c94232bc`).
+  `53c8f5a5f3d09a53d4ebb7cb59410c025982cca17ceefb8b833fff3aed4c4d78`).
 
-## Quickstart (3 Commands)
+## Apache Parquet and DuckDB Quickstart
 
-Requires Python 3.10 or newer. Zero third-party Python packages are required to
-verify the release and query the local SQLite warehouse. If `duckdb` or
-`pyarrow` is installed, the build script also generates Parquet files and a
-local DuckDB database automatically.
+Four ZSTD-compressed Apache Parquet tables (~203 KB total) are shipped directly
+in `warehouse/` for instant columnar queries in DuckDB, PyArrow, Polars, or
+Pandas without a build step:
+
+| Parquet Table | Rows | Columns | Size |
+| :--- | ---: | ---: | ---: |
+| `warehouse/rural_hospitals.parquet` | 1,839 | 30 | ~128 KB |
+| `warehouse/rhtp_award_actions.parquet` | 1,229 | 20 | ~57 KB |
+| `warehouse/rhtp_states.parquet` | 50 | 17 | ~7 KB |
+| `warehouse/state_signals.parquet` | 204 | 10 | ~12 KB |
+
+### Query Directly with DuckDB (Python or CLI)
 
 ```bash
-# 1. Verify SHA-256 hashes and zero-PII hygiene of the release files in data/
+pip install duckdb pyarrow
+```
+
+```python
+import duckdb
+
+con = duckdb.connect()
+print(
+    con.execute(
+        """
+        SELECT state, COUNT(*) AS hospitals,
+               SUM(CASE WHEN total_verified_facility_awards_usd IS NOT NULL THEN 1 ELSE 0 END) AS funded
+        FROM read_parquet('warehouse/rural_hospitals.parquet')
+        GROUP BY state
+        ORDER BY funded DESC, state ASC
+        LIMIT 10
+        """
+    ).fetchall()
+)
+```
+
+Or rebuild the complete local SQLite, DuckDB, and Parquet warehouse from the
+verified source files in `data/`:
+
+```bash
+# 1. Verify SHA-256 hashes and zero-PII hygiene of data/
 python scripts/sync_release.py --verify-only
 
-# 2. Build the local warehouse (SQLite always; Parquet + DuckDB if installed)
+# 2. Build warehouse/rural_health_desk.sqlite, rural_health_desk.duckdb, 4 .parquet files, and warehouse/manifest.json
 python scripts/build_warehouse.py
 
-# 3. Run any ready-made CFO, CPA, SORH, or journalist SQL query
+# 3. Run any ready-made CFO, CPA, SORH, or journalist SQL query (zero third-party deps via SQLite)
 python scripts/run_query.py queries/01_state_rhtp_pools.sql
 ```
 
-If you have the DuckDB CLI installed, you can also build the DuckDB database
-and Parquet tables directly from the verified CSV and JSON files:
+You can also execute `scripts/build_duckdb.sql` directly with the DuckDB CLI:
 
 ```bash
 duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
@@ -67,57 +107,99 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/04_unfunded_independent_cahs.sql` | SORHs, Hospital Leaders | Independent Critical Access Hospitals with no public award located through 2026-12-22, ranked by state Year 2 pool and CMS financial indicators. |
 | `queries/05_replay_api_receipt.sql` | Engineers, Journalists | Template for replaying any `receipt.equivalent_sql` returned by the live public REST or MCP API. |
 
-## Public Read-Only REST API and MCP Server
+## Public Read-Only REST API and MCP v1.1 Server
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
 `equivalent_sql` so any chart, table, or newsroom fact check can be replayed
-locally against the immutable files in this repository.
+natively in DuckDB against the immutable CSVs in `data/`.
 
 - **Open Data Portal:** `https://ruralhealthdesk.com/open-data/`
 - **REST API Base URL:** `https://rhd-open-data.jbrilliant97.workers.dev`
+- **API Docs Redirect:** `https://rhd-open-data.jbrilliant97.workers.dev/docs`
 - **OpenAPI Spec:** `https://rhd-open-data.jbrilliant97.workers.dev/v1/openapi.json`
+- **MCP Discovery Card:** `https://rhd-open-data.jbrilliant97.workers.dev/.well-known/mcp.json`
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
 
-### Replaying an API Receipt Locally
+### Key REST Endpoints (v1.1)
 
-```bash
-# Fetch a live query and inspect receipt.equivalent_sql
-curl -s "https://rhd-open-data.jbrilliant97.workers.dev/v1/hospitals?state=KS&independent=true&limit=25"
+- `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
+- `GET /v1/states`, `GET /v1/states/{code}`, `GET /v1/states/{code}/benchmark`
+- `GET /v1/hospitals`, `GET /v1/hospitals/{id}`, `GET /v1/compare?ccns=061313,171362`
+- `GET /v1/procurement-check?amount_usd=75000&state=KS&purchase_type=clinical_equipment`
+- `GET /v1/signals`
 
-# Replay against the shipped rural_hospitals schema (NULL preserved for unmatched rows)
-python scripts/run_query.py queries/05_replay_api_receipt.sql
+### MCP v1.1 Read-Only Tools (7 Tools, Zero Auth)
 
-# Or replay receipt.equivalent_sql directly from any API response
-python scripts/run_query.py --replay-sql "SELECT ccn, slug, name, city, state, is_cah, is_independent, beds, cms_fy, operating_margin_pct, days_cash, contract_labor_usd, hpsa_pc_score, total_verified_facility_awards_usd FROM rural_hospitals WHERE state = 'KS' AND is_independent = 1 ORDER BY total_verified_facility_awards_usd DESC NULLS LAST, name ASC LIMIT 25 OFFSET 0"
-```
+| Tool | Read-Only | Purpose |
+| :--- | :---: | :--- |
+| `get_hospital` | Yes | Complete public dossier for one rural hospital by 6-character CCN or URL slug, including CMS HCRIS metrics, HRSA scores, verified awards, and eligible grant tracks. |
+| `search_hospitals` | Yes | Filter and search rural hospitals by state, independence, CAH status, award status, financial thresholds, or text query across name, city, county, CCN, slug, and EHR vendor. |
+| `get_state_rhtp` | Yes | State RHTP Year 1 and Year 2 allocations, USAspending obligations and outlays, administering agency portal, barred uses, peer award sizing, and top verified hospital awards. |
+| `compare_hospitals` | Yes | Side-by-side comparison of 2 to 4 distinct rural hospitals across CMS HCRIS metrics, HRSA shortage indicators, and verified public awards with explicit missing-value labels. |
+| `list_state_signals` | Yes | Strictly state-level RHTP updates, outlay pace indicators, solicitation exclusions, and cohort benchmarks. |
+| `check_procurement_rules` | Yes | Evaluate a rural hospital grant purchase against 2 CFR Part 200 thresholds and controls, P.L. 119-21 Section 71401 statutory caps and prohibitions, state exclusions, and a 6-folder Single Audit structure. |
+| `get_state_peer_benchmark` | Yes | State cohort peer benchmarks (funded/unmatched counts, award min/median/max, median CMS operating margin, days cash, contract labor, top 5 awards) with replayable DuckDB CSV SQL. |
+
+Read-only MCP resources: `rhd://summary`, `rhd://states`,
+`rhd://statutory-rules`, `rhd://corrections`, and `rhd://changelog`.
 
 ### Drop-In MCP Client Configurations (`mcp/`)
 
+- **MCP Registry Descriptor:** `mcp/server.json`
 - **Claude Desktop:** `mcp/claude-desktop.json`
 - **Cursor:** `mcp/cursor-mcp.json`
 - **Claude Code CLI:** `bash mcp/claude-code.sh`
 
-Available read-only MCP tools: `get_hospital`, `search_hospitals`,
-`get_state_rhtp`, `compare_hospitals`, and `list_state_signals`.
+### Replaying an Untouched API Receipt Natively in DuckDB
 
-## Verification and Test Suite
+Run any `receipt.equivalent_sql` returned by the live Worker directly inside
+`data/` with zero SQL translation:
 
 ```bash
+cd data
+python -c "
+import duckdb
+sql = '''SELECT \"Code\", \"State\", \"Filed Subawards\" FROM read_csv_auto('rhtp-50-state-summary.csv') ORDER BY \"Filed Subawards\" DESC, \"Code\" ASC LIMIT 5'''
+print(duckdb.connect().execute(sql).fetchall())
+"
+```
+
+Or replay via the zero-dependency SQLite runner from the repository root:
+
+```bash
+python scripts/run_query.py queries/05_replay_api_receipt.sql
+```
+
+## CI, Weekly Release Diffs, and Test Suite
+
+GitHub Actions (`.github/workflows/verify-release.yml`) runs on every push and
+pull request to `main` using Python 3.12:
+
+```bash
+python scripts/sync_release.py --verify-only
+python scripts/build_warehouse.py
+python scripts/weekly_release_check.py --current data/release-manifest.json --previous data/release-manifest.json
 pytest -v
 ```
 
-The automated test suite verifies SHA-256 parity against
-`data/release-manifest.json`, builds the local warehouse, executes all five
-queries in `queries/`, verifies zero PII and hygiene constraints across the
-repository, and checks 100% receipt replay parity.
+For weekly Friday data refreshes, compare a newly synced release against the
+prior baseline commit or manifest and emit a Markdown diff report:
 
-## Licensing and Scope Notice
+```bash
+python scripts/weekly_release_check.py --previous-git-ref HEAD~1
+```
 
-- **Code, scripts, SQL queries, and configs:** MIT License (`LICENSE`).
-- **Curated Rural Health Desk datasets (`data/`):** CC BY 4.0 (`DATA_LICENSE.md`).
-  Upstream CMS, HRSA, and USAspending federal files are U.S. public domain.
+## Contributing, Security, and Licensing
+
+- **Documentary Corrections and Contributions:** See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Security and Zero-PII / Zero-PHI Policy:** See [SECURITY.md](SECURITY.md).
+- **Release History:** See [CHANGELOG.md](CHANGELOG.md).
+- **Code, scripts, SQL queries, and configs:** MIT License ([LICENSE](LICENSE)).
+- **Curated Rural Health Desk datasets (`data/` and `warehouse/*.parquet`):**
+  CC BY 4.0 ([DATA_LICENSE.md](DATA_LICENSE.md)). Upstream CMS, HRSA, and
+  USAspending federal files are U.S. public domain.
 - **Scope notice:** Informational public-record synthesis only. Rural Health
   Desk is not a CPA firm or law firm. The pass-through agency makes the
   case-by-case subrecipient versus contractor determination (`2 CFR 200.331`),

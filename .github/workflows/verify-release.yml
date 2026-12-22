@@ -1,0 +1,44 @@
+name: Verify Open Data Release
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release:
+    name: Verify Release, Build Warehouse, and Replay Receipts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install DuckDB, PyArrow, and pytest
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install duckdb pyarrow pytest
+
+      - name: Verify release manifest hashes and zero-PII hygiene
+        run: python scripts/sync_release.py --verify-only
+
+      - name: Build SQLite, DuckDB, and Apache Parquet warehouse
+        run: python scripts/build_warehouse.py
+
+      - name: Run weekly release checksum report
+        run: python scripts/weekly_release_check.py --current data/release-manifest.json --previous data/release-manifest.json
+
+      - name: Run full verification and native DuckDB receipt replay suite
+        run: pytest -v

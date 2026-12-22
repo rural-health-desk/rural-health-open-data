@@ -388,11 +388,14 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
 
 
 def _build_optional_duckdb_or_parquet(
-    rows_bundle: dict[str, Any], warehouse_dir: pathlib.Path
+    rows_bundle: dict[str, Any],
+    data_dir: pathlib.Path,
+    warehouse_dir: pathlib.Path,
 ) -> tuple[dict[str, bool], list[pathlib.Path]]:
     has_duckdb = importlib.util.find_spec("duckdb") is not None
     has_pyarrow = importlib.util.find_spec("pyarrow") is not None
     generated: list[pathlib.Path] = []
+    warehouse_dir.mkdir(parents=True, exist_ok=True)
 
     if has_duckdb:
         import duckdb  # type: ignore
@@ -400,21 +403,27 @@ def _build_optional_duckdb_or_parquet(
         duck_path = warehouse_dir / "rural_health_desk.duckdb"
         if duck_path.exists():
             duck_path.unlink()
+        wal_path = warehouse_dir / "rural_health_desk.duckdb.wal"
+        if wal_path.exists():
+            wal_path.unlink()
+
         sql_script = DUCKDB_SQL_PATH.read_text(encoding="utf-8")
-        cwd = os.getcwd()
+        data_prefix = data_dir.resolve().as_posix().replace("'", "''")
+        wh_prefix = warehouse_dir.resolve().as_posix().replace("'", "''")
+        sql_script = sql_script.replace("'data/", f"'{data_prefix}/")
+        sql_script = sql_script.replace("'warehouse/", f"'{wh_prefix}/")
+
+        con = duckdb.connect(str(duck_path))
         try:
-            os.chdir(REPO_ROOT)
-            con = duckdb.connect(str(duck_path))
             con.execute(sql_script)
-            con.close()
         finally:
-            os.chdir(cwd)
+            con.close()
+
         for name in (
             "rural_health_desk.duckdb",
             "rural_hospitals.parquet",
             "rhtp_award_actions.parquet",
             "rhtp_states.parquet",
-            "states_rhtp.parquet",
             "state_signals.parquet",
         ):
             p = warehouse_dir / name
@@ -428,12 +437,11 @@ def _build_optional_duckdb_or_parquet(
             "rural_hospitals.parquet": rows_bundle["rural_hospitals"],
             "rhtp_award_actions.parquet": rows_bundle["rhtp_award_actions"],
             "rhtp_states.parquet": rows_bundle["rhtp_states"],
-            "states_rhtp.parquet": rows_bundle["rhtp_states"],
             "state_signals.parquet": rows_bundle["state_signals"],
         }
         for fname, rows in mapping.items():
             out_p = warehouse_dir / fname
-            pq.write_table(pa.Table.from_pylist(rows), out_p)
+            pq.write_table(pa.Table.from_pylist(rows), out_p, compression="zstd")
             generated.append(out_p)
 
     return {"duckdb": has_duckdb, "pyarrow": has_pyarrow}, generated
@@ -450,7 +458,9 @@ def build_warehouse(
     sqlite_path = warehouse_dir / "rural_health_desk.sqlite"
     _build_sqlite(rows_bundle, manifest_sha, sqlite_path)
 
-    engines, optional_files = _build_optional_duckdb_or_parquet(rows_bundle, warehouse_dir)
+    engines, optional_files = _build_optional_duckdb_or_parquet(
+        rows_bundle, data_dir, warehouse_dir
+    )
     all_outputs = [sqlite_path, *optional_files]
 
     file_hashes: dict[str, dict[str, Any]] = {}
