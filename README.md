@@ -16,15 +16,21 @@ cryptographically verified public numbers with zero login and zero vendor lock-i
 - **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`): CMS HCRIS
   Form 2552-10 fiscal-year metrics (operating margin, days cash, net patient
   revenue, contract labor), HRSA HPSA/MUA designations, Critical Access Hospital
-  and independence flags, and verified public facility award totals.
-- **1,304 verified public award actions** (`data/rhtp-award-actions.csv`):
-  100% source-URL verified facility and system awards, including legal-entity
-  alias matches (county hospital districts, health service districts, and
+  and independence flags, and verified public facility award totals across 643
+  funded hospitals (unmatched hospitals leave `total_verified_facility_awards_usd`
+  blank / `NULL`, never zero).
+- **1,229 verified public award actions** (`data/rhtp-award-actions.csv`):
+  100% source-URL verified facility and system awards (`1,229 / 1,229` direct
+  source URLs, `0` Alaska Letters of Interest, `0` Oregon pending notices, and
+  `0` unverified spend-by assumptions), including 740 legal-entity alias matches
+  across 388 hospitals (county hospital districts, health service districts, and
   hospital foundations).
 - **204 state-level RHTP signals** (`data/state-signals.json`): State funding
   windows, outlay pace indicators, statutory cap summaries, and cohort sizing.
-- **Immutable manifest** (`data/release-manifest.json`): Exact byte counts and
-  SHA-256 digests for every file in the release.
+- **Worker API snapshot and immutable manifest** (`data/rhd-worker-snapshot.json`,
+  `data/release-manifest.json`): Exact byte counts and SHA-256 digests for every
+  file in the release (`worker_snapshot_sha256`:
+  `5e9027f045e97ab22615e6530505ec236132e2341de4c2d5362774a8c94232bc`).
 
 ## Quickstart (3 Commands)
 
@@ -80,8 +86,11 @@ locally against the immutable files in this repository.
 # Fetch a live query and inspect receipt.equivalent_sql
 curl -s "https://rhd-open-data.jbrilliant97.workers.dev/v1/hospitals?state=KS&independent=true&limit=25"
 
-# Replay the exact receipt SQL against your local warehouse
-python scripts/run_query.py --replay-sql "SELECT ccn, slug, name, city, state, is_cah, is_independent, beds, fy_short, operating_margin_pct, days_cash, contract_labor_usd, hpsa_pc_score, total_verified_awards_usd FROM 'rural_hospitals.parquet' WHERE state = 'KS' AND is_independent = TRUE ORDER BY total_verified_awards_usd DESC, name ASC LIMIT 25 OFFSET 0"
+# Replay against the shipped rural_hospitals schema (NULL preserved for unmatched rows)
+python scripts/run_query.py queries/05_replay_api_receipt.sql
+
+# Or replay receipt.equivalent_sql directly from any API response
+python scripts/run_query.py --replay-sql "SELECT ccn, slug, name, city, state, is_cah, is_independent, beds, cms_fy, operating_margin_pct, days_cash, contract_labor_usd, hpsa_pc_score, total_verified_facility_awards_usd FROM rural_hospitals WHERE state = 'KS' AND is_independent = 1 ORDER BY total_verified_facility_awards_usd DESC NULLS LAST, name ASC LIMIT 25 OFFSET 0"
 ```
 
 ### Drop-In MCP Client Configurations (`mcp/`)
@@ -110,6 +119,7 @@ repository, and checks 100% receipt replay parity.
 - **Curated Rural Health Desk datasets (`data/`):** CC BY 4.0 (`DATA_LICENSE.md`).
   Upstream CMS, HRSA, and USAspending federal files are U.S. public domain.
 - **Scope notice:** Informational public-record synthesis only. Rural Health
-  Desk is not a CPA firm or law firm. Hospital management and the hospital's
-  external CPA make all formal Single Audit (`2 CFR 200.501`), SEFA, and
-  subrecipient classification (`2 CFR 200.331`) determinations.
+  Desk is not a CPA firm or law firm. The pass-through agency makes the
+  case-by-case subrecipient versus contractor determination (`2 CFR 200.331`),
+  while hospital management and the hospital's external CPA determine Single
+  Audit applicability (`2 CFR 200.501`) and verify SEFA reporting.

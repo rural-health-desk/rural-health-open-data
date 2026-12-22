@@ -24,15 +24,15 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 10,
+      "published_hospital_awards_count": 8,
       "total_hospitals_count": 16,
       "independent_hospitals_count": 9,
-      "independent_unfunded_count": 3,
+      "independent_unfunded_count": 4,
       "rhtp_peer_sizing": {
         "cohort_label": "Alaska Critical Access Hospital RHTP awards",
-        "count": 3,
-        "min_usd": 446453,
-        "median_usd": 625840,
+        "count": 5,
+        "min_usd": 625840,
+        "median_usd": 1350027,
         "max_usd": 7234650
       },
       "signals": [
@@ -70,8 +70,8 @@
           "signal_id": "sig-ak-subaward-cadence",
           "state": "AK",
           "category": "subaward_publication",
-          "headline": "10 of 16 tracked Alaska rural hospitals hold published facility awards",
-          "detail": "Public notices document 10 funded rural hospitals across Alaska; 3 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "8 of 16 tracked Alaska rural hospitals hold published facility awards",
+          "detail": "Public notices document 8 funded rural hospitals across Alaska; 4 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
           "source_url": "https://health.alaska.gov/",
           "rule_id": "STATE-SUBAWARD-CADENCE"
@@ -1058,9 +1058,9 @@
       "independent_unfunded_count": 0,
       "rhtp_peer_sizing": {
         "cohort_label": "Indiana Critical Access Hospital RHTP awards",
-        "count": 7,
-        "min_usd": 119967,
-        "median_usd": 3220750,
+        "count": 10,
+        "min_usd": 181885,
+        "median_usd": 1927085,
         "max_usd": 5133927
       },
       "signals": [
@@ -1130,9 +1130,9 @@
       "independent_unfunded_count": 44,
       "rhtp_peer_sizing": {
         "cohort_label": "Kansas Critical Access Hospital RHTP awards",
-        "count": 5,
-        "min_usd": 110716,
-        "median_usd": 150000,
+        "count": 3,
+        "min_usd": 150000,
+        "median_usd": 239683,
         "max_usd": 1095000
       },
       "signals": [
@@ -1500,10 +1500,10 @@
       "independent_unfunded_count": 5,
       "rhtp_peer_sizing": {
         "cohort_label": "Maine Critical Access Hospital RHTP awards",
-        "count": 6,
-        "min_usd": 530115,
-        "median_usd": 563307,
-        "max_usd": 4395256
+        "count": 2,
+        "min_usd": 601147,
+        "median_usd": 2198916,
+        "max_usd": 3796684
       },
       "signals": [
         {
@@ -1571,11 +1571,11 @@
       "independent_hospitals_count": 16,
       "independent_unfunded_count": 10,
       "rhtp_peer_sizing": {
-        "cohort_label": "Michigan Critical Access Hospital RHTP awards",
-        "count": 4,
+        "cohort_label": "Michigan public rural hospital awards",
+        "count": 7,
         "min_usd": 83333,
-        "median_usd": 215000,
-        "max_usd": 500000
+        "median_usd": 330000,
+        "max_usd": 1000000
       },
       "signals": [
         {
@@ -2004,10 +2004,10 @@
       "independent_unfunded_count": 5,
       "rhtp_peer_sizing": {
         "cohort_label": "North Dakota Critical Access Hospital RHTP awards",
-        "count": 19,
+        "count": 12,
         "min_usd": 82000,
-        "median_usd": 276344,
-        "max_usd": 1539625
+        "median_usd": 92022,
+        "max_usd": 386614
       },
       "signals": [
         {
@@ -2364,10 +2364,10 @@
       "independent_unfunded_count": 1,
       "rhtp_peer_sizing": {
         "cohort_label": "Nevada Critical Access Hospital RHTP awards",
-        "count": 8,
-        "min_usd": 486996,
-        "median_usd": 1797966,
-        "max_usd": 4825305
+        "count": 5,
+        "min_usd": 110150,
+        "median_usd": 486996,
+        "max_usd": 1066344
       },
       "signals": [
         {
@@ -2646,16 +2646,16 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 9,
+      "published_hospital_awards_count": 0,
       "total_hospitals_count": 28,
       "independent_hospitals_count": 11,
-      "independent_unfunded_count": 6,
+      "independent_unfunded_count": 11,
       "rhtp_peer_sizing": {
-        "cohort_label": "Oregon Critical Access Hospital RHTP awards",
-        "count": 9,
-        "min_usd": 229084,
-        "median_usd": 1850000,
-        "max_usd": 3208988
+        "cohort_label": "No verified in-state hospital subawards published yet in Oregon",
+        "count": 0,
+        "min_usd": null,
+        "median_usd": null,
+        "max_usd": null
       },
       "signals": [
         {
@@ -2692,8 +2692,8 @@
           "signal_id": "sig-or-subaward-cadence",
           "state": "OR",
           "category": "subaward_publication",
-          "headline": "9 of 28 tracked Oregon rural hospitals hold published facility awards",
-          "detail": "Public notices document 9 funded rural hospitals across Oregon; 6 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "No facility-level rural hospital RHTP subawards published yet in Oregon",
+          "detail": "Public notices document 0 funded rural hospitals across Oregon; 11 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
           "source_url": "https://www.oregon.gov/oha/HPA/HP/Pages/rural-health-transformation.aspx",
           "rule_id": "STATE-SUBAWARD-CADENCE"
@@ -2940,10 +2940,10 @@
       "independent_unfunded_count": 6,
       "rhtp_peer_sizing": {
         "cohort_label": "South Dakota Critical Access Hospital RHTP awards",
-        "count": 14,
-        "min_usd": 145500,
-        "median_usd": 1394882,
-        "max_usd": 6204989
+        "count": 13,
+        "min_usd": 177636,
+        "median_usd": 1146838,
+        "max_usd": 4228379
       },
       "signals": [
         {
@@ -3012,9 +3012,9 @@
       "independent_unfunded_count": 6,
       "rhtp_peer_sizing": {
         "cohort_label": "Tennessee rural hospital RHTP awards",
-        "count": 3,
-        "min_usd": 72727,
-        "median_usd": 818403,
+        "count": 2,
+        "min_usd": 818403,
+        "median_usd": 1187136,
         "max_usd": 1555869
       },
       "signals": [
@@ -3310,10 +3310,10 @@
       "independent_unfunded_count": 0,
       "rhtp_peer_sizing": {
         "cohort_label": "Vermont Critical Access Hospital RHTP awards",
-        "count": 5,
+        "count": 4,
         "min_usd": 348594,
-        "median_usd": 2737824,
-        "max_usd": 3468499
+        "median_usd": 1570426,
+        "max_usd": 2737824
       },
       "signals": [
         {

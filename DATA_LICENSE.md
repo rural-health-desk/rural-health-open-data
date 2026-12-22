@@ -53,6 +53,7 @@ synthesis and operational reference only. They do not constitute a Certified
 Public Accountant (CPA) audit opinion, Single Audit determination, or legal
 advice. Under 2 CFR 200.501, federal Single Audit applicability depends on
 federal awards expended during a hospital's fiscal year, not simply awards
-announced or obligated. Hospital management and the hospital's external CPA
-make all formal Single Audit, SEFA, and subrecipient classification (2 CFR
-200.331) determinations.
+announced or obligated. The pass-through agency makes the case-by-case subrecipient versus contractor
+determination under 2 CFR 200.331. Hospital management and the hospital's
+external CPA determine Single Audit applicability under 2 CFR 200.501 and verify
+all formal SEFA reporting.

@@ -109,7 +109,7 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
     hospital_rows: list[dict[str, Any]] = []
     for row in hospitals_csv:
         award_cnt = _parse_int_or_none(row["verified_facility_award_count"]) or 0
-        total_awd = _parse_float_or_none(row["total_verified_facility_awards_usd"]) or 0.0
+        total_awd = _parse_float_or_none(row["total_verified_facility_awards_usd"])
         cms_fy = (row.get("cms_fy") or "").strip()
         hospital_rows.append(
             {
@@ -220,6 +220,7 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
                 license_data TEXT NOT NULL,
                 license_code TEXT NOT NULL,
                 manifest_sha256 TEXT NOT NULL,
+                worker_snapshot_sha256 TEXT NOT NULL,
                 notice TEXT NOT NULL
             );
 
@@ -272,8 +273,8 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
                 award_status_label TEXT NOT NULL,
                 has_facility_award INTEGER NOT NULL,
                 verified_facility_award_count INTEGER NOT NULL,
-                total_verified_facility_awards_usd REAL NOT NULL,
-                total_verified_awards_usd REAL NOT NULL,
+                total_verified_facility_awards_usd REAL,
+                total_verified_awards_usd REAL,
                 profile_url TEXT NOT NULL
             );
 
@@ -320,8 +321,9 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
             """
             INSERT INTO release_meta (
                 release_id, generated_at, schema_version,
-                license_data, license_code, manifest_sha256, notice
-            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                license_data, license_code, manifest_sha256,
+                worker_snapshot_sha256, notice
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 m.get("release_id", ""),
@@ -330,6 +332,7 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
                 m.get("license_data", ""),
                 m.get("license_code", ""),
                 manifest_sha,
+                m.get("worker_snapshot_sha256", ""),
                 m.get("notice", ""),
             ),
         )
@@ -441,6 +444,7 @@ def build_warehouse(
         "release_id": rows_bundle["manifest"].get("release_id"),
         "built_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_manifest_sha256": manifest_sha,
+        "worker_snapshot_sha256": rows_bundle["manifest"].get("worker_snapshot_sha256"),
         "engines": {
             "sqlite3": True,
             "duckdb_installed": engines["duckdb"],

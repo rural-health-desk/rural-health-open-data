@@ -37,8 +37,8 @@ SELECT
     CAST(award_status_label AS VARCHAR) AS award_status_label,
     CASE WHEN COALESCE(TRY_CAST(verified_facility_award_count AS INTEGER), 0) > 0 THEN 1 ELSE 0 END AS has_facility_award,
     COALESCE(TRY_CAST(verified_facility_award_count AS INTEGER), 0) AS verified_facility_award_count,
-    COALESCE(TRY_CAST(total_verified_facility_awards_usd AS DOUBLE), 0.0) AS total_verified_facility_awards_usd,
-    COALESCE(TRY_CAST(total_verified_facility_awards_usd AS DOUBLE), 0.0) AS total_verified_awards_usd,
+    TRY_CAST(NULLIF(TRIM(CAST(total_verified_facility_awards_usd AS VARCHAR)), '') AS DOUBLE) AS total_verified_facility_awards_usd,
+    TRY_CAST(NULLIF(TRIM(CAST(total_verified_facility_awards_usd AS VARCHAR)), '') AS DOUBLE) AS total_verified_awards_usd,
     CAST(profile_url AS VARCHAR) AS profile_url
 FROM read_csv_auto('data/rural-hospitals-benchmark.csv', ALL_VARCHAR = TRUE);
 

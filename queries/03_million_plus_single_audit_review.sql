@@ -6,9 +6,10 @@
 -- Single Audit applicability is an expenditure-based test ($1,000,000 in federal
 -- awards expended during the hospital's fiscal year for fiscal years beginning
 -- on or after October 1, 2024), NOT an award-announcement test. Multi-year
--- awards may spread expenditures across fiscal years. Hospital management and
--- the hospital's external CPA make all formal Single Audit applicability
--- (2 CFR 200.501) and subrecipient classification (2 CFR 200.331) determinations.
+-- awards may spread expenditures across fiscal years. The pass-through agency
+-- makes the case-by-case subrecipient vs. contractor determination under
+-- 2 CFR 200.331, while hospital management and the hospital's external CPA
+-- determine Single Audit applicability (2 CFR 200.501) and verify SEFA reporting.
 
 SELECT
     h.state,
@@ -36,5 +37,6 @@ LEFT JOIN (
     GROUP BY ccn
 ) al
     ON al.ccn = h.ccn
-WHERE h.total_verified_facility_awards_usd >= 1000000
+WHERE h.total_verified_facility_awards_usd IS NOT NULL
+  AND h.total_verified_facility_awards_usd >= 1000000
 ORDER BY h.total_verified_facility_awards_usd DESC, h.state ASC, h.name ASC;

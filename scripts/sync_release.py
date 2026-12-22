@@ -54,6 +54,11 @@ RELEASE_FILES: tuple[tuple[str, str, str | None], ...] = (
         "data/state-signals.json",
         "public/data/state-signals.json",
     ),
+    (
+        "rhd-worker-snapshot.json",
+        "data/rhd-worker-snapshot.json",
+        "public/data/rhd-worker-snapshot.json",
+    ),
 )
 
 BANNED_PII_COLUMNS = {
@@ -163,6 +168,14 @@ def verify_release_dir(data_dir: pathlib.Path) -> dict[str, Any]:
         elif local_name == "state-signals.json":
             sig_obj = json.loads(text)
             row_count = int(sig_obj.get("total_signals", 0))
+        elif local_name == "rhd-worker-snapshot.json":
+            snap_obj = json.loads(text)
+            row_count = len(snap_obj.get("hospitals", []))
+            expected_ws_sha = manifest.get("worker_snapshot_sha256")
+            if expected_ws_sha and actual_sha != expected_ws_sha:
+                errors.append(
+                    f"worker_snapshot_sha256 mismatch: actual={actual_sha} expected={expected_ws_sha}"
+                )
 
         verified[local_name] = {
             "bytes": actual_len,
@@ -177,6 +190,7 @@ def verify_release_dir(data_dir: pathlib.Path) -> dict[str, Any]:
         "release_id": manifest.get("release_id"),
         "generated_at": manifest.get("generated_at"),
         "license_data": manifest.get("license_data"),
+        "worker_snapshot_sha256": manifest.get("worker_snapshot_sha256"),
         "verified_files": verified,
     }
 
