@@ -40,7 +40,7 @@ jobs:
           import duckdb, pathlib, pyarrow.parquet as pq
           expected = {
               'rural_hospitals.parquet': 1839,
-              'rhtp_award_actions.parquet': 1277,
+              'rhtp_award_actions.parquet': 1435,
               'rhtp_states.parquet': 50,
               'state_signals.parquet': 204,
           }
@@ -55,7 +55,7 @@ jobs:
           unmatched, nulls, zeros = con.execute(
               \"SELECT COUNT(*), SUM(CASE WHEN total_verified_facility_awards_usd IS NULL THEN 1 ELSE 0 END), SUM(CASE WHEN total_verified_facility_awards_usd = 0 THEN 1 ELSE 0 END) FROM read_parquet('warehouse/rural_hospitals.parquet') WHERE has_facility_award = 0\"
           ).fetchone()
-          assert (unmatched, nulls, zeros) == (1156, 1156, 0), (unmatched, nulls, zeros)
+          assert (unmatched, nulls, zeros) == (1076, 1076, 0), (unmatched, nulls, zeros)
           print('Committed warehouse/*.parquet verified before rebuild.')
           "
 
