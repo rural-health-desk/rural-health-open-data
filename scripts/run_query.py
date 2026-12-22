@@ -12,6 +12,12 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_SQLITE = REPO_ROOT / "warehouse" / "rural_health_desk.sqlite"
 
 PARQUET_TO_TABLE = {
+    "read_csv_auto('rural-hospitals-benchmark.csv')": "rural_hospitals",
+    "read_csv_auto('rhtp-50-state-summary.csv')": "rhtp_states_csv",
+    "read_csv_auto('rhtp-award-actions.csv')": "rhtp_award_actions",
+    "'rural-hospitals-benchmark.csv'": "rural_hospitals",
+    "'rhtp-50-state-summary.csv'": "rhtp_states_csv",
+    "'rhtp-award-actions.csv'": "rhtp_award_actions",
     "'rural_hospitals.parquet'": "rural_hospitals",
     "'states_rhtp.parquet'": "states_rhtp",
     "'rhtp_states.parquet'": "rhtp_states",
@@ -21,10 +27,10 @@ PARQUET_TO_TABLE = {
 
 
 def translate_equivalent_sql(sql: str) -> str:
-    """Translate Worker receipt.equivalent_sql Parquet references to local table names."""
+    """Translate Worker receipt.equivalent_sql DuckDB CSV/Parquet references to local SQLite table/view names."""
     out = sql
-    for parquet_ref, table_name in PARQUET_TO_TABLE.items():
-        out = re.sub(re.escape(parquet_ref), table_name, out, flags=re.IGNORECASE)
+    for src_ref, table_name in PARQUET_TO_TABLE.items():
+        out = re.sub(re.escape(src_ref), table_name, out, flags=re.IGNORECASE)
     return out
 
 

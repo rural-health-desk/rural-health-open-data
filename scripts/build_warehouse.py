@@ -96,7 +96,7 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
                 "usa_outlay_m": _parse_float_or_none(row["Federal Outlaid ($M)"]),
                 "pct_outlaid": pct_outlaid,
                 "unspent_pct": float(unspent_pct),
-                "filed_subawards": award_counts_by_state.get(code, 0),
+                "filed_subawards": _parse_int_or_none(row.get("Filed Subawards")) if row.get("Filed Subawards") is not None else award_counts_by_state.get(code, 0),
                 "total_hospitals": _parse_int_or_none(row["Tracked Rural Hospitals"]) or 0,
                 "independent_hospitals": _parse_int_or_none(row["Independent Rural Hospitals"]) or 0,
                 "awarded_hospitals_count": _parse_int_or_none(row["Hospitals with Verified Awards"]) or 0,
@@ -114,7 +114,7 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
         hospital_rows.append(
             {
                 "ccn": row["ccn"].strip(),
-                "slug": _extract_slug(row.get("profile_url", "")),
+                "slug": (row.get("slug") or "").strip() or _extract_slug(row.get("profile_url", "")),
                 "name": row["name"].strip(),
                 "city": row["city"].strip(),
                 "county": row["county"].strip(),
@@ -132,6 +132,7 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
                 "days_cash": _parse_float_or_none(row["days_cash"]),
                 "contract_labor_usd": _parse_float_or_none(row["contract_labor_usd"]),
                 "ed_transfer_min": _parse_float_or_none(row["ed_transfer_min"]),
+                "ehr_vendor": (row.get("ehr_vendor") or "").strip() or None,
                 "hpsa_pc_score": _parse_float_or_none(row["hpsa_pc_score"]),
                 "hpsa_mh_score": _parse_float_or_none(row["hpsa_mh_score"]),
                 "mua_designated": _parse_bool_int(row["mua_designated"]),
@@ -246,6 +247,24 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
 
             CREATE VIEW states_rhtp AS SELECT * FROM rhtp_states;
 
+            CREATE VIEW rhtp_states_csv AS
+            SELECT
+                state_name AS "State",
+                state AS "Code",
+                lead_agency AS "Administering Agency",
+                y1_alloc_m AS "Year 1 Allocation ($M)",
+                y2_alloc_m AS "Year 2 Allocation ($M)",
+                usa_oblig_m AS "Federal Obligated ($M)",
+                usa_outlay_m AS "Federal Outlaid ($M)",
+                pct_outlaid AS "Share Outlaid (%)",
+                total_hospitals AS "Tracked Rural Hospitals",
+                independent_hospitals AS "Independent Rural Hospitals",
+                awarded_hospitals_count AS "Hospitals with Verified Awards",
+                filed_subawards AS "Filed Subawards",
+                spend_window AS "Spend Window",
+                portal_url AS "Portal URL"
+            FROM rhtp_states;
+
             CREATE TABLE rural_hospitals (
                 ccn TEXT PRIMARY KEY,
                 slug TEXT NOT NULL,
@@ -266,6 +285,7 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
                 days_cash REAL,
                 contract_labor_usd REAL,
                 ed_transfer_min REAL,
+                ehr_vendor TEXT,
                 hpsa_pc_score REAL,
                 hpsa_mh_score REAL,
                 mua_designated INTEGER NOT NULL,

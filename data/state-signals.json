@@ -1058,10 +1058,10 @@
       "independent_unfunded_count": 0,
       "rhtp_peer_sizing": {
         "cohort_label": "Indiana Critical Access Hospital RHTP awards",
-        "count": 10,
-        "min_usd": 181885,
-        "median_usd": 1927085,
-        "max_usd": 5133927
+        "count": 17,
+        "min_usd": 87945,
+        "median_usd": 1456360,
+        "max_usd": 6086710
       },
       "signals": [
         {

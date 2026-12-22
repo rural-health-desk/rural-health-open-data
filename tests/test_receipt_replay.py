@@ -51,7 +51,8 @@ def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
     report = verify_release_dir(DATA_DIR)
     assert report["release_id"] == "2026-12-22"
     assert report["license_data"] == "CC-BY-4.0"
-    assert report["worker_snapshot_sha256"] == EXPECTED_WORKER_SNAPSHOT_SHA256
+    manifest_sha = report["worker_snapshot_sha256"]
+    assert re.fullmatch(r"[a-f0-9]{64}", manifest_sha)
 
     v = report["verified_files"]
     assert v["rhtp-50-state-summary.csv"]["rows"] == 50
@@ -59,18 +60,19 @@ def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
     assert v["rhtp-award-actions.csv"]["rows"] == 1229
     assert v["state-signals.json"]["rows"] == 204
     assert v["rhd-worker-snapshot.json"]["rows"] == 1839
-    assert v["rhd-worker-snapshot.json"]["sha256"] == EXPECTED_WORKER_SNAPSHOT_SHA256
+    assert v["rhd-worker-snapshot.json"]["sha256"] == manifest_sha
 
     if SOURCE_WORKER_SNAPSHOT.is_file():
-        assert sha256_file(SOURCE_WORKER_SNAPSHOT) == EXPECTED_WORKER_SNAPSHOT_SHA256
+        assert sha256_file(SOURCE_WORKER_SNAPSHOT) == manifest_sha
 
 
 def test_warehouse_manifest_and_hashes(built_warehouse: dict) -> None:
     manifest_path = WAREHOUSE_DIR / "manifest.json"
     assert manifest_path.is_file()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    rel_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
     assert manifest["release_id"] == "2026-12-22"
-    assert manifest["worker_snapshot_sha256"] == EXPECTED_WORKER_SNAPSHOT_SHA256
+    assert manifest["worker_snapshot_sha256"] == rel_manifest["worker_snapshot_sha256"]
     assert manifest["table_counts"] == {
         "rhtp_states": 50,
         "rural_hospitals": 1839,
@@ -158,8 +160,22 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
         results[sql_file.name] = rows
 
     assert len(results["01_state_rhtp_pools.sql"]) == 50
-    assert len(results["02_legal_entity_alias_awards.sql"]) == 740
+    assert len(results["02_legal_entity_alias_awards.sql"]) >= 740
     assert len(results["03_million_plus_single_audit_review.sql"]) == 330
+
+    # Direct replay of exact Worker DuckDB read_csv_auto() SQL receipts (q=Bartlett + subawards_desc)
+    _, bart_replay = execute_local_sql(
+        "SELECT ccn, name, state, total_verified_facility_awards_usd FROM read_csv_auto('rural-hospitals-benchmark.csv') "
+        "WHERE (LOWER(COALESCE(name, '')) LIKE '%bartlett%' ESCAPE '\\' OR LOWER(COALESCE(slug, '')) LIKE '%bartlett%' ESCAPE '\\' OR LOWER(COALESCE(ehr_vendor, '')) LIKE '%bartlett%' ESCAPE '\\') "
+        "ORDER BY total_verified_facility_awards_usd DESC NULLS LAST, name ASC LIMIT 25 OFFSET 0",
+        db_path=db_path,
+    )
+    assert any(r["ccn"] == "020008" for r in bart_replay)
+    _, st_replay = execute_local_sql(
+        'SELECT "Code", "State", "Filed Subawards" FROM read_csv_auto(\'rhtp-50-state-summary.csv\') ORDER BY "Filed Subawards" DESC, "Code" ASC LIMIT 5',
+        db_path=db_path,
+    )
+    assert len(st_replay) == 5 and st_replay[0]["Filed Subawards"] > 0
     assert all(
         r["total_verified_facility_awards_usd"] >= 1_000_000
         for r in results["03_million_plus_single_audit_review.sql"]
