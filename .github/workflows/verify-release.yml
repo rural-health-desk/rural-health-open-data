@@ -76,5 +76,10 @@ jobs:
       - name: Run initial baseline release checksum report
         run: python scripts/weekly_release_check.py --current data/release-manifest.json
 
+      - name: Run Python quickstart selftest and DuckDB Parquet analysis example
+        run: |
+          python examples/python_api_quickstart.py --selftest
+          python examples/duckdb_rhtp_analysis.py
+
       - name: Run full verification and native DuckDB receipt replay suite
         run: pytest -v

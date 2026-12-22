@@ -1,0 +1,121 @@
+# Data Dictionary
+
+Release: `2026-12-22` | Toolkit / API Version: `1.4.0` | Data License: CC BY 4.0
+
+Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed Apache Parquet, DuckDB, and SQLite) follows a strict missing-value convention: unreported public-filing fields and unmatched hospital award totals remain blank (SQL `NULL`), never coerced to `0`.
+
+## 1. `rural_hospitals` (`warehouse/rural_hospitals.parquet`, `data/rural-hospitals-benchmark.csv`)
+
+1,839 rows | 30 Parquet columns | Primary key: `ccn`
+
+| Column | Type | Nullable | Definition |
+| :--- | :--- | :---: | :--- |
+| `ccn` | VARCHAR | No | 6-character CMS Certification Number. |
+| `slug` | VARCHAR | No | Canonical lowercase URL slug on `ruralhealthdesk.com/hospital/{slug}/`. |
+| `name` | VARCHAR | No | Official hospital name from CMS public records. |
+| `city` | VARCHAR | No | City from CMS facility roster. |
+| `county` | VARCHAR | No | County or parish name. |
+| `state` | VARCHAR | No | 2-letter US state postal code. |
+| `hospital_type` | VARCHAR | No | Rural hospital classification (for example, CAH or PPS). |
+| `is_cah` | INT32 | No | `1` if designated Critical Access Hospital, `0` otherwise. |
+| `is_independent` | INT32 | No | `1` if independent rural hospital, `0` if health-system affiliated. |
+| `ownership` | VARCHAR | No | Institutional ownership category from CMS public filings. |
+| `beds` | INT32 | Yes | Certified or staffed bed count; `NULL` if unreported. |
+| `ftes` | DOUBLE | Yes | Reported full-time equivalents from CMS HCRIS; `NULL` if unreported. |
+| `cms_fy` | VARCHAR | Yes | CMS Medicare Cost Report fiscal year label (for example, `FY24`); `NULL` if unreported. |
+| `fy_short` | VARCHAR | Yes | Short alias of `cms_fy` for SQL receipt compatibility. |
+| `net_patient_rev_usd` | DOUBLE | Yes | Net patient revenue in USD from CMS HCRIS Form 2552-10; `NULL` if unreported. |
+| `operating_margin_pct` | DOUBLE | Yes | Reported operating margin percentage; `NULL` if unreported. |
+| `days_cash` | DOUBLE | Yes | Reported days cash on hand; `NULL` if unreported. |
+| `contract_labor_usd` | DOUBLE | Yes | Reported contract labor expense in USD; `NULL` if unreported. |
+| `ed_transfer_min` | DOUBLE | Yes | Median ED transfer time in minutes from CMS quality files; `NULL` if unreported. |
+| `ehr_vendor` | VARCHAR | Yes | Publicly reported EHR vendor name; `NULL` if unreported. |
+| `hpsa_pc_score` | DOUBLE | Yes | HRSA Primary Care Health Professional Shortage Area score (0 to 25); `NULL` if none. |
+| `hpsa_mh_score` | DOUBLE | Yes | HRSA Mental Health HPSA score (0 to 25); `NULL` if none. |
+| `mua_designated` | INT32 | No | `1` if located in a HRSA Medically Underserved Area/Population, `0` otherwise. |
+| `birthing_friendly` | INT32 | No | `1` if designated CMS Birthing-Friendly hospital, `0` otherwise. |
+| `award_status_label` | VARCHAR | No | Plain-English verified award status label as of release date. |
+| `has_facility_award` | INT32 | No | `1` if at least one verified facility-level public award is recorded, `0` otherwise. |
+| `verified_facility_award_count` | INT32 | No | Count of verified facility-level award actions matched to this hospital. |
+| `total_verified_facility_awards_usd` | DOUBLE | Yes | Sum of verified facility-level awards in USD; strictly `NULL` when `has_facility_award = 0`. |
+| `total_verified_awards_usd` | DOUBLE | Yes | Mirror of `total_verified_facility_awards_usd` for query convenience. |
+| `profile_url` | VARCHAR | No | Canonical public hospital profile URL on `ruralhealthdesk.com`. |
+
+## 2. `rhtp_award_actions` (`warehouse/rhtp_award_actions.parquet`, `data/rhtp-award-actions.csv`)
+
+1,277 rows | 20 Parquet columns | Primary key: `award_id`
+
+| Column | Type | Nullable | Definition |
+| :--- | :--- | :---: | :--- |
+| `award_id` | VARCHAR | No | Deterministic unique award action identifier. |
+| `ccn` | VARCHAR | No | Matched 6-character CMS Certification Number. |
+| `hospital_name` | VARCHAR | No | Canonical hospital name matching `rural_hospitals.name`. |
+| `state` | VARCHAR | No | 2-letter US state postal code. |
+| `is_independent` | INT32 | No | `1` if matched hospital is independent, `0` otherwise. |
+| `named_recipient` | VARCHAR | No | Exact recipient entity name printed in the official public award record. |
+| `is_alias_entity` | INT32 | No | `1` if awardee is a governing district, county authority, or foundation alias linked to the hospital. |
+| `is_system_award` | INT32 | No | `1` if award is a parent health-system award rather than facility-specific. |
+| `program_label` | VARCHAR | No | Official funding program or state RHTP track name. |
+| `record_type` | VARCHAR | No | Award action type from the source publication. |
+| `amount_usd` | DOUBLE | No | Published award amount in USD. |
+| `award_date` | VARCHAR | Yes | Award publication or execution date (`YYYY-MM-DD`); `NULL` if unstated. |
+| `spend_by` | VARCHAR | Yes | Verified spend-by deadline (`YYYY-MM-DD`); `NULL` if not explicitly verified on source. |
+| `spend_by_verified` | INT32 | No | `1` only when `spend_by` traces directly to a verified primary source; `0` otherwise. |
+| `verification_status` | VARCHAR | No | Provenance verification status code (for example, `verified_exact_ccn` or `verified_legal_entity_alias`). |
+| `match_basis` | VARCHAR | No | Plain-English explanation of how the award record matched the hospital CCN. |
+| `source_url` | VARCHAR | No | Direct HTTPS URL to the primary public `.gov` or official state portal record (`1,277 / 1,277` populated). |
+| `source_label` | VARCHAR | No | Short institutional label for the primary source document. |
+| `checked_date` | VARCHAR | No | ISO date when Rural Health Desk last verified the source URL. |
+| `profile_url` | VARCHAR | No | Canonical hospital profile URL on `ruralhealthdesk.com`. |
+
+## 3. `rhtp_states` (`warehouse/rhtp_states.parquet`, `data/rhtp-50-state-summary.csv`)
+
+50 rows | 17 Parquet columns | Primary key: `state`
+
+| Column | Type | Nullable | Definition |
+| :--- | :--- | :---: | :--- |
+| `state` | VARCHAR | No | 2-letter US state postal code. |
+| `state_name` | VARCHAR | No | Full US state name. |
+| `slug` | VARCHAR | No | Lowercase URL slug on `ruralhealthdesk.com/rhtp-guide/{slug}/`. |
+| `lead_agency` | VARCHAR | No | State agency administering RHTP funds. |
+| `y1_alloc_m` | DOUBLE | No | Year 1 RHTP allocation in millions of USD. |
+| `y2_alloc_m` | DOUBLE | No | Year 2 RHTP allocation in millions of USD. |
+| `usa_oblig_m` | DOUBLE | No | Cumulative federal obligated amount in millions of USD from USAspending.gov. |
+| `usa_outlay_m` | DOUBLE | No | Cumulative federal outlaid amount in millions of USD from USAspending.gov. |
+| `pct_outlaid` | DOUBLE | No | Percentage of obligated federal dollars reported as outlaid. |
+| `unspent_pct` | DOUBLE | No | Remaining undrawn percentage (`100.0 - pct_outlaid`). |
+| `filed_subawards` | INT32 | No | Count of public subaward filings recorded for the state. |
+| `total_hospitals` | INT32 | No | Count of tracked rural hospitals in the state. |
+| `independent_hospitals` | INT32 | No | Count of tracked independent rural hospitals in the state. |
+| `awarded_hospitals_count` | INT32 | No | Count of rural hospitals in the state with verified public awards. |
+| `spend_deadline` | DATE | No | Programmatic spend-window end date (`date32` in Parquet). |
+| `spend_window` | VARCHAR | No | Human-readable spend window description. |
+| `portal_url` | VARCHAR | No | Official administering state RHTP portal URL. |
+
+## 4. `state_signals` (`warehouse/state_signals.parquet`, `data/state-signals.json`)
+
+204 rows | 10 Parquet columns | Primary key: `signal_id`
+
+| Column | Type | Nullable | Definition |
+| :--- | :--- | :---: | :--- |
+| `signal_id` | VARCHAR | No | Unique state-level signal identifier. |
+| `state` | VARCHAR | No | 2-letter US state postal code. |
+| `state_name` | VARCHAR | No | Full US state name. |
+| `category` | VARCHAR | No | Signal category (`pool_allocation`, `outlay_pace`, `cost_exclusion`, `subaward_publication`). |
+| `as_of_date` | DATE | No | Effective or verified date (`date32` in Parquet). |
+| `lead_agency` | VARCHAR | No | State agency administering RHTP funds. |
+| `headline` | VARCHAR | No | Short factual summary headline (strictly state-level). |
+| `summary` | VARCHAR | No | Supporting factual context paragraph. |
+| `rule_id` | VARCHAR | No | Deterministic rule identifier that produced the signal. |
+| `source_url` | VARCHAR | No | Primary public source or state portal URL. |
+
+## 5. Additional Live API Datasets (v1.4.0)
+
+Two additional immutable, zero-PII reference datasets are served directly by the live Cloudflare Worker (`https://rhd-open-data.jbrilliant97.workers.dev`) and verified by SHA-256 digests in `/.well-known/mcp.json` and `mcp/server.json`:
+
+- **2027 Multi-Grant Funding Calendar** (`GET /v1/grant-deadlines`, MCP `get_grant_deadlines`): 85 active and upcoming opportunities spanning state RHTP RFAs, 50-state Year 2 RHTP cycles, HRSA FORHP, HHS-HRSA, USDA Rural Development, FCC RHC, and live Grants.gov postings (`grant_calendar_sha256`: `e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f`).
+- **Rural CAH Single Audit PBC Crosswalk** (`GET /v1/compliance/pbc-crosswalk`, MCP `get_cpa_pbc_checklist`): Canonical 6-folder, 23-item Prepared By Client crosswalk reconciled across 7 rural CPA audit firms (`pbc_crosswalk_sha256`: `f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2`).
+
+## Scope and Boundary Notice
+
+Informational public-record synthesis only. Rural Health Desk is not a CPA firm or law firm and does not issue CPA audit opinions or legal advice. Pass-through agencies make case-by-case `2 CFR 200.331` subrecipient determinations, and hospital management with its external CPA determines `2 CFR 200.501` Single Audit applicability based on aggregate federal expenditures in each fiscal year.

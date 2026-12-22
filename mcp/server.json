@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
-  "description": "Read-only US rural hospital, CMS HCRIS, HRSA, and 50-state RHTP funding public data MCP server.",
-  "version": "1.3.0",
+  "description": "Read-only US rural hospital, CMS HCRIS, HRSA, RHTP, and 2 CFR 200 public data MCP server.",
+  "version": "1.4.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -20,6 +20,8 @@
       "server_id": "rural-health-desk-open-data",
       "release_id": "2026-12-22",
       "dataset_sha256": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba",
+      "grant_calendar_sha256": "e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f",
+      "pbc_crosswalk_sha256": "f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2",
       "read_only": true,
       "authentication": {
         "required": false,
@@ -28,7 +30,8 @@
       },
       "endpoint": "https://rhd-open-data.jbrilliant97.workers.dev/mcp",
       "discovery_url": "https://rhd-open-data.jbrilliant97.workers.dev/.well-known/mcp.json",
-      "openapi_url": "https://rhd-open-data.jbrilliant97.workers.dev/v1/openapi.json",
+      "docs_url": "https://rhd-open-data.jbrilliant97.workers.dev/docs",
+      "openapi_url": "https://rhd-open-data.jbrilliant97.workers.dev/openapi.json",
       "protocol": "streamable-http",
       "protocol_versions": [
         "2025-06-18",
@@ -42,52 +45,128 @@
         {
           "name": "get_hospital",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "Retrieve a complete public dossier for one rural hospital by CMS Certification Number (CCN) or URL slug, including CMS HCRIS fiscal year metrics, HRSA shortage scores, verified public awards with source locators, peer award matches, and eligible grant tracks."
         },
         {
           "name": "search_hospitals",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "Search and filter US rural hospitals by state, independent status, Critical Access Hospital status, public award status, financial thresholds, or text query across name, city, county, CCN, slug, and EHR vendor. Maximum 50 rows per call."
         },
         {
           "name": "get_state_rhtp",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "Retrieve RHTP Year 1 and Year 2 allocations, USAspending obligations and outlays, lead agency portal, barred uses, peer award sizing, and top verified hospital awards for one US state."
         },
         {
           "name": "compare_hospitals",
           "readOnlyHint": true,
-          "description": "Compare 2 to 4 distinct rural hospitals side by side across CMS HCRIS metrics, HRSA shortage indicators, and verified public awards, with explicit missing-value labels."
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Compare 2 to 5 distinct rural hospitals side by side across CMS HCRIS fiscal metrics, HRSA shortage indicators, verified public awards, Single Audit exposure (2 CFR 200.501 $1,000,000 threshold), and state RHTP context, with explicit missing-value labels."
         },
         {
           "name": "list_state_signals",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "List strictly state-level verified RHTP program updates, outlay pace indicators, state solicitation exclusions, and cohort peer benchmarks. Never targets or shames individual hospitals."
         },
         {
           "name": "check_procurement_rules",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "Evaluate a rural hospital federal grant purchase against 2 CFR Part 200 thresholds and controls, the P.L. 119-21 Section 71401 10% state administrative limit, CMS RHTP Program Guidance budget-period caps and prohibitions, state-specific solicitation exclusions, and the baseline 6-folder Single Audit documentation structure."
         },
         {
           "name": "get_state_peer_benchmark",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "Compute cohort peer benchmarks for rural hospitals in one US state, including funded and unmatched counts, verified facility award min/median/max, median CMS HCRIS financial metrics, top 5 verified awards, and replayable DuckDB CSV SQL."
         },
         {
           "name": "check_grant_eligibility",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "Evaluate rural hospital funding track eligibility across CMS RHTP State Subawards, HRSA Flex / SHIP, HRSA Rural Health Network / RCORP, and USDA Rural Development Community Facilities Direct Loans and Grants, with P.L. 119-21 Section 71401 and CMS RHTP Program Guidance cap flags, top 5 verified in-state facility peer winners, and replayable DuckDB CSV SQL."
         },
         {
           "name": "get_national_benchmarks",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "Compute national 50-state rural hospital cohort benchmarks with optional CAH and independent filters, including hospital/funded/unmatched counts, states with funded facilities, verified facility award min/p25/median/p75/max/total, CMS HCRIS medians, and replayable DuckDB CSV SQL using QUANTILE_CONT and COUNT(*) FILTER."
         },
         {
           "name": "check_budget_shift",
           "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
           "description": "Evaluate cumulative direct-cost budget transfers on an individual executed award using exact integer-cent arithmetic against 2 CFR 200.308(i) (10.00% threshold above the $350,000.00 SAT) and stricter state pass-through limits, plus optional line-item screening for $15,000 MPT, $25,000 SAM.gov exclusions, $10,000 2 CFR 200.313 equipment tagging, state food disallowance rules, and barred CMS RHTP Category J scope keywords."
+        },
+        {
+          "name": "check_admin_cap",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Compare Modified Total Direct Costs (2 CFR 200.1 Oct 1, 2024 $50,000 subaward threshold and $10,000 equipment threshold), the 15 percent de minimis indirect rate (2 CFR 200.414(f)), a negotiated NICRA or custom rate, and the P.L. 119-21 10 percent RHTP administrative cap in exact integer cents."
+        },
+        {
+          "name": "get_grant_deadlines",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Query the verified 2027 rural hospital multi-grant funding calendar across CMS RHTP Year 2 State RFAs, HRSA FORHP, HHS-HRSA, USDA Rural Development, FCC Rural Health Care, and live Grants.gov federal opportunities."
+        },
+        {
+          "name": "get_cpa_pbc_checklist",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Retrieve the canonical 6-folder, 23-item rural Critical Access Hospital Single Audit Prepared By Client (PBC) crosswalk reconciled across 7 rural CPA audit firms with October 1, 2025 $15,000 MPT and $350,000 SAT procurement thresholds and 2 CFR 180.220(b) references."
+        }
+      ],
+      "prompts": [
+        {
+          "name": "hospital_executive_brief",
+          "description": "Generate a factual, board-ready executive brief for one rural hospital combining CMS HCRIS metrics, HRSA shortage scores, verified awards, state RHTP context, and eligible tracks."
+        },
+        {
+          "name": "single_audit_risk_assessment",
+          "description": "Prepare an operational 2 CFR 200.501 Single Audit readiness and procurement-threshold assessment for a rural hospital using verified awards and the 6-folder, 23-item PBC crosswalk."
+        },
+        {
+          "name": "state_rhtp_landscape_brief",
+          "description": "Build a state-level RHTP funding landscape briefing covering allocations, outlays, barred uses, peer benchmarks, state signals, and urgent 2027 deadlines."
+        },
+        {
+          "name": "year2_grant_readiness_review",
+          "description": "Run a Year 2 rural hospital grant readiness review matching state RHTP allocations, upcoming 2027 deadlines, eligibility rules, and indirect/admin cap considerations."
+        },
+        {
+          "name": "cpa_rural_client_scan",
+          "description": "Scan funded rural hospitals in one state for external CPA audit teams, surfacing $1M+ Single Audit exposure candidates, peer benchmarks, and prioritized PBC binder requests."
         }
       ],
       "resources": [

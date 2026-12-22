@@ -3,6 +3,33 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [1.4.0] - Release `2026-12-22`
+
+### Added
+- **Full MCP v1.4.0 Server and AI Client Distribution (`mcp/`):** Upgraded
+  `mcp/server.json` to v1.4.0 aligned with Official MCP Registry schema
+  `2025-12-11` (all 13 read-only annotated tools adding `check_admin_cap`,
+  `get_grant_deadlines`, and `get_cpa_pbc_checklist`; 5 workflow prompts; 5
+  resources; `grant_calendar_sha256` and `pbc_crosswalk_sha256` digests).
+  Added 1-click starter configs for VS Code (`mcp/vscode-mcp.json`), Windsurf
+  (`mcp/windsurf-mcp.json`), Antigravity (`mcp/antigravity-mcp.json`), and
+  ChatGPT Custom GPT Actions OpenAPI 3.1.0 (`mcp/openapi-chatgpt.json`).
+- **Runnable Examples (`examples/`):** Added zero-dependency
+  `examples/python_api_quickstart.py` (with `--selftest` offline mode) and
+  `examples/duckdb_rhtp_analysis.py` operating directly over committed Apache
+  Parquet tables with SHA-256 verification.
+- **Additional Curated SQL Queries (`queries/`):** Added
+  `06_cpa_single_audit_watch.sql`, `07_year2_rfa_urgent_targets.sql`, and
+  `08_state_peer_benchmarks.sql` (compatible with both SQLite 3 and DuckDB).
+- **Institutional Documentation:** Added [DATA_DICTIONARY.md](DATA_DICTIONARY.md)
+  and [METHODOLOGY.md](METHODOLOGY.md) covering every table column, `.gov`
+  data lineage, SHA-256 receipt replay, and `2 CFR Part 200` / `P.L. 119-21`
+  citation standards.
+- **Expanded Verification Suite and CI:** Added `tests/test_v140_toolkit.py`
+  verifying all 7 MCP client configs, `mcp/openapi-chatgpt.json`, all 8 SQL
+  queries in both SQLite and DuckDB, both Python examples, and institutional
+  docs hygiene. Updated `.github/workflows/verify-release.yml`.
+
 ## [1.3.0] - Release `2026-12-22`
 
 ### Added

@@ -204,7 +204,7 @@ def test_p0_p1_data_hygiene_and_null_conventions(built_warehouse: dict) -> None:
 def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
     db_path = WAREHOUSE_DIR / "rural_health_desk.sqlite"
     expected_sqls = sorted(QUERIES_DIR.glob("*.sql"))
-    assert len(expected_sqls) == 5
+    assert len(expected_sqls) == 8
 
     results: dict[str, list[dict]] = {}
     for sql_file in expected_sqls:
@@ -216,6 +216,9 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
     assert len(results["01_state_rhtp_pools.sql"]) == 50
     assert len(results["02_legal_entity_alias_awards.sql"]) >= 790
     assert len(results["03_million_plus_single_audit_review.sql"]) == 368
+    assert len(results["06_cpa_single_audit_watch.sql"]) == 368
+    assert len(results["07_year2_rfa_urgent_targets.sql"]) > 0
+    assert len(results["08_state_peer_benchmarks.sql"]) == 50
 
     # Direct replay of exact Worker DuckDB read_csv_auto() SQL receipts (q=Bartlett + subawards_desc)
     _, bart_replay = execute_local_sql(
@@ -862,7 +865,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "1.3.0"
+    assert server_cfg["version"] == "1.4.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url
@@ -886,12 +889,22 @@ def test_mcp_configs_valid() -> None:
         "check_grant_eligibility",
         "get_national_benchmarks",
         "check_budget_shift",
+        "check_admin_cap",
+        "get_grant_deadlines",
+        "get_cpa_pbc_checklist",
     ]
+    assert len(meta["prompts"]) == 5
     assert len(meta["resources"]) == 5
     stat_res = next(r for r in meta["resources"] if r["uri"] == "rhd://statutory-rules")
     assert "10%" in stat_res["description"]
     assert "CMS RHTP Program Guidance" in stat_res["description"]
-    assert all(t["readOnlyHint"] is True for t in meta["tools"])
+    assert all(
+        t["readOnlyHint"] is True
+        and t["destructiveHint"] is False
+        and t["idempotentHint"] is True
+        and t["openWorldHint"] is False
+        for t in meta["tools"]
+    )
 
 
 def test_zero_pii_prices_em_dashes_and_exclamations_repo_wide() -> None:

@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "rural-health-desk": {
+      "type": "http",
+      "url": "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+    }
+  }
+}

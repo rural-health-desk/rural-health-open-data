@@ -1,0 +1,2465 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Rural Health Desk Open Data API",
+    "version": "1.4.0",
+    "summary": "Read-only public REST API and Streamable HTTP MCP server for US rural hospital, RHTP, and 2 CFR Part 200 reference datasets.",
+    "description": "Serves immutable public-record snapshots compiled from CMS HCRIS Form 2552-10 cost reports, HRSA Data Warehouse shortage designations, USAspending.gov obligation and outlay records, state RHTP agency notices, and deterministic 2 CFR Part 200 / P.L. 119-21 compliance references. Strictly read-only, hospital-side, and free of executive PII. Informational public-record synthesis only. Not a CPA audit opinion or legal advice.",
+    "license": {
+      "name": "CC-BY-4.0 (curated tables); upstream federal files public domain",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "contact": {
+      "name": "Rural Health Desk Open Data Portal",
+      "url": "https://ruralhealthdesk.com/open-data/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://rhd-open-data.jbrilliant97.workers.dev",
+      "description": "Rural Health Desk Open Data Worker"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getDiscovery",
+        "summary": "Service discovery card",
+        "responses": {
+          "200": {
+            "description": "Service discovery metadata and links to OpenAPI and MCP endpoints.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/docs": {
+      "get": {
+        "operationId": "getDocsHtml",
+        "summary": "Self-contained HTML documentation for REST API v1 and Streamable HTTP MCP",
+        "responses": {
+          "200": {
+            "description": "Semantic HTML documentation page served with strict CSP (zero unsafe-inline, zero innerHTML) and external /docs/style.css.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/docs/style.css": {
+      "get": {
+        "operationId": "getDocsCss",
+        "summary": "External stylesheet for /docs documentation page",
+        "responses": {
+          "200": {
+            "description": "CSS stylesheet for /docs.",
+            "content": {
+              "text/css": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/mcp.json": {
+      "get": {
+        "operationId": "getMcpDiscoveryCard",
+        "summary": "MCP auto-discovery metadata card",
+        "responses": {
+          "200": {
+            "description": "Streamable HTTP MCP server discovery metadata, tools, resources, and snapshot SHA-256.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpDiscoveryCard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Read-only health and dataset snapshot integrity check",
+        "responses": {
+          "200": {
+            "description": "Worker health, version, and current snapshot SHA-256.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "version",
+                    "read_only",
+                    "release_id",
+                    "dataset_sha256",
+                    "hospitals",
+                    "states"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string",
+                      "example": "1.4.0"
+                    },
+                    "read_only": {
+                      "type": "boolean"
+                    },
+                    "release_id": {
+                      "type": "string"
+                    },
+                    "dataset_sha256": {
+                      "type": "string"
+                    },
+                    "hospitals": {
+                      "type": "integer"
+                    },
+                    "states": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "summary": "National RHTP totals, release metadata, statutory state admin ceiling, CMS RHTP guidance caps, and endpoint directory",
+        "responses": {
+          "200": {
+            "description": "National summary payload with cryptographic receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "National totals, statutory state admin ceiling, and CMS RHTP guidance caps",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/states": {
+      "get": {
+        "operationId": "listStates",
+        "summary": "List all 50 states with RHTP allocations, outlays, hospital counts, and peer sizing",
+        "parameters": [
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "state",
+                "y1_alloc_desc",
+                "y2_alloc_desc",
+                "unspent_desc",
+                "outlaid_desc",
+                "hospitals_desc",
+                "independent_desc",
+                "awarded_desc",
+                "subawards_desc"
+              ],
+              "default": "state"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "50-state RHTP dataset with cryptographic receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "List of 50 states",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid sort parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/states/{code}": {
+      "get": {
+        "operationId": "getState",
+        "summary": "Full RHTP dossier for one US state by 2-letter code or slug",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "KS"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "State RHTP profile, barred rules, peer sizing, and top verified awards.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Single state RHTP dossier",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid state identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "State not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/states/{code}/benchmark": {
+      "get": {
+        "operationId": "getStatePeerBenchmark",
+        "summary": "State rural hospital cohort peer benchmark with optional CAH and independent filters",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "KS"
+            }
+          },
+          {
+            "name": "cah_only",
+            "in": "query",
+            "required": false,
+            "description": "When true, restrict the cohort to Critical Access Hospitals only.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "independent_only",
+            "in": "query",
+            "required": false,
+            "description": "When true, restrict the cohort to independent rural hospitals only.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cohort counts, honest null award statistics, CMS HCRIS medians, top 5 awards, state RHTP context, and DuckDB CSV SQL receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/StatePeerBenchmarkData"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid state identifier or boolean filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "State not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/national-benchmarks": {
+      "get": {
+        "operationId": "getNationalBenchmarks",
+        "summary": "National 50-state rural hospital cohort benchmark with optional CAH and independent filters",
+        "parameters": [
+          {
+            "name": "cah_only",
+            "in": "query",
+            "required": false,
+            "description": "When true, restrict the national cohort to Critical Access Hospitals only.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "independent_only",
+            "in": "query",
+            "required": false,
+            "description": "When true, restrict the national cohort to independent rural hospitals only.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "National 50-state cohort metrics, verified facility award quantiles (p25, median, p75), CMS HCRIS medians, top-10 state leaderboards, and replayable DuckDB CSV SQL receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/NationalBenchmarksData"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid boolean filter parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/hospitals": {
+      "get": {
+        "operationId": "searchHospitals",
+        "summary": "Search and filter verified US rural hospitals (strict limit up to 50)",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          },
+          {
+            "name": "independent",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "cah",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "award_status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "funded",
+                "unfunded"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "min_award",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_days_cash",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "minimum": -3650,
+              "maximum": 10000
+            }
+          },
+          {
+            "name": "min_contract_labor",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "award_desc",
+                "name_asc",
+                "beds_desc",
+                "days_cash_asc",
+                "days_cash_desc",
+                "margin_asc",
+                "contract_labor_desc",
+                "hpsa_desc"
+              ],
+              "default": "award_desc"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated hospital records with cryptographic receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Filtered rural hospitals",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/hospitals/{id}": {
+      "get": {
+        "operationId": "getHospital",
+        "summary": "Retrieve a complete public hospital dossier by CMS CCN or URL slug",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "061313"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified hospital dossier with awards, peers, tracks, and CMS fiscal year labels.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Full hospital dossier",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid hospital identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Hospital not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/compare": {
+      "get": {
+        "operationId": "compareHospitals",
+        "summary": "Compare 2 to 5 distinct rural hospitals side by side by CMS CCN with Single Audit exposure and state context",
+        "parameters": [
+          {
+            "name": "ccns",
+            "in": "query",
+            "required": true,
+            "description": "Comma-separated list of 2 to 5 distinct CMS Certification Numbers (CCNs).",
+            "schema": {
+              "type": "string",
+              "example": "061313,171362,261322"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Side-by-side CMS HCRIS, HRSA, verified public awards, Single Audit exposure, and state RHTP context. Returned with Cache-Control: no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Side-by-side hospital comparison",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fewer than 2 or more than 5 distinct CCNs provided, or malformed CCN.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "One or more requested CCNs were not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/grant-deadlines": {
+      "get": {
+        "operationId": "getGrantDeadlines",
+        "summary": "Filterable 2027 Year-2 RHTP RFA, HRSA, USDA, and FCC rural hospital funding calendar",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "example": "WY"
+            }
+          },
+          {
+            "name": "program",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "rhtp_state_rfa",
+                "rhtp_year2_state",
+                "hrsa_forhp",
+                "hhs_hrsa",
+                "usda_rural_dev",
+                "fcc_rhc",
+                "grants_gov_federal"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "urgency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "urgent_30d",
+                "near_90d",
+                "upcoming_2027",
+                "rolling"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "open",
+                "forecasted",
+                "rolling_open",
+                "upcoming_cycle"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered 2027 rural hospital grant calendar with SHA-256 receipt. Returned with Cache-Control: no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/GrantDeadlinesData"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid grant calendar filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/compliance/pbc-crosswalk": {
+      "get": {
+        "operationId": "getCpaPbcChecklist",
+        "summary": "Canonical 6-folder, 23-item rural CAH Single Audit PBC crosswalk and Oct 1, 2025 procurement thresholds",
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01_Award_and_Amendments",
+                "02_Budget_and_10pct_Shift_Tracker_200_308",
+                "03_Procurement_Shield_200_320_214_216",
+                "04_Reimbursement_Packets_and_GL_TieOut",
+                "05_Equipment_Inventory_200_313",
+                "06_Progress_Reports_and_Board_Minutes"
+              ]
+            }
+          },
+          {
+            "name": "cpa_firm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "dza",
+                "forvis_mazars",
+                "wipfli",
+                "eide_bailly",
+                "blue_co",
+                "lutz",
+                "cla"
+              ]
+            }
+          },
+          {
+            "name": "cfo_signoff_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Canonical 6-folder, 23-item rural CAH Single Audit PBC crosswalk with SHA-256 receipt. Returned with Cache-Control: no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PbcCrosswalkData"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid PBC filter parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/eligibility-check": {
+      "get": {
+        "operationId": "checkGrantEligibility",
+        "summary": "Deterministic rural hospital grant eligibility check across CMS RHTP, HRSA Flex / SHIP, HRSA Network / RCORP, and USDA Community Facilities",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "description": "2-letter US state code (for example, KS) or lowercase state slug (for example, kansas).",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 32,
+              "example": "KS"
+            }
+          },
+          {
+            "name": "is_cah",
+            "in": "query",
+            "required": false,
+            "description": "Whether the facility holds Critical Access Hospital designation (default true).",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "is_independent",
+            "in": "query",
+            "required": false,
+            "description": "Whether the facility is independent rather than system-affiliated (default true).",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "ownership",
+            "in": "query",
+            "required": false,
+            "description": "Hospital ownership model (nonprofit_public or proprietary).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "nonprofit_public",
+                "proprietary"
+              ],
+              "default": "nonprofit_public"
+            }
+          },
+          {
+            "name": "project_need",
+            "in": "query",
+            "required": false,
+            "description": "Primary capital, IT, workforce, or post-award operational project need.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "clinical_equipment",
+                "telehealth_it",
+                "ehr_replacement",
+                "facility_renovation",
+                "new_construction",
+                "workforce",
+                "post_award_ops",
+                "general"
+              ],
+              "default": "general"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "State RHTP context, ranked eligible funding tracks, ineligible_tracks exclusions (such as USDA Community Facilities for proprietary facilities or RHTP on new construction), P.L. 119-21 Sec. 71401 state admin ceiling and CMS RHTP Program Guidance cap/prohibition flags, top 5 verified in-state facility peer winners with /compare/#ccns=... URL, disclaimer, and replayable DuckDB CSV SQL receipt. Returned with Cache-Control: no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EligibilityCheckData"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid eligibility check parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "State not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/budget-shift-check": {
+      "get": {
+        "operationId": "checkBudgetShift",
+        "summary": "Exact integer-cent 2 CFR 200.308(i) budget-shift prior-approval check and optional voucher line-item compliance screen",
+        "parameters": [
+          {
+            "name": "award_federal_share_usd",
+            "in": "query",
+            "required": true,
+            "description": "Individual executed award Federal share in USD (> 0 and <= 500000000, parsed to exact integer cents).",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 500000000,
+              "example": 500000
+            }
+          },
+          {
+            "name": "last_approved_total_budget_usd",
+            "in": "query",
+            "required": true,
+            "description": "Last approved total award budget in USD including cost share (> 0, >= award_federal_share_usd, <= 500000000).",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 500000000,
+              "example": 500000
+            }
+          },
+          {
+            "name": "prior_cumulative_transfers_usd",
+            "in": "query",
+            "required": false,
+            "description": "Prior cumulative direct-cost transfers on this award in USD (default 0).",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "current_period_transfers_usd",
+            "in": "query",
+            "required": false,
+            "description": "Current-period direct-cost transfers on this award in USD (default 0).",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter US state code (for example, KS) to evaluate live state RHTP food disallowance rules.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "example": "KS"
+            }
+          },
+          {
+            "name": "state_prior_approval_threshold_pct",
+            "in": "query",
+            "required": false,
+            "description": "Controlling state pass-through budget-shift threshold percentage (0 to 100, default 10; values below 10 enforce the stricter state rule).",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 10
+            }
+          },
+          {
+            "name": "line_category",
+            "in": "query",
+            "required": false,
+            "description": "Optional voucher line-item category for CMS RHTP allowability and cap screening.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "clinical_equipment",
+                "minor_alteration",
+                "telehealth_it",
+                "ehr_replacement",
+                "workforce_recruitment",
+                "healthcare_services",
+                "food_meals",
+                "new_construction",
+                "major_renovation",
+                "broadband_infrastructure",
+                "supplies",
+                "other"
+              ]
+            }
+          },
+          {
+            "name": "line_amount_usd",
+            "in": "query",
+            "required": false,
+            "description": "Optional voucher line-item amount in USD for October 1, 2025 $15,000 MPT, $25,000 SAM.gov exclusion, and $10,000 2 CFR 200.313 equipment tagging screening.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000
+            }
+          },
+          {
+            "name": "line_description",
+            "in": "query",
+            "required": false,
+            "description": "Optional short line-item description (max 200 characters, never logged or echoed) screened for barred CMS RHTP Category J scope and state food keywords.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exact integer-cent 2 CFR 200.308(i) budget-shift evaluation, optional line-item screening, hard blockers, review flags, live state context, disclaimer, and cryptographic receipt. Returned with Cache-Control: no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BudgetShiftCheckData"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid budget-shift check parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin-cap-check": {
+      "get": {
+        "operationId": "checkAdminCap",
+        "summary": "Exact integer-cent 2 CFR 200.414(f) 15% de minimis indirect, MTDC ($50,000 subaward threshold), NICRA, and 10% RHTP admin cap check",
+        "parameters": [
+          {
+            "name": "total_award_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 500000000,
+              "example": 1250000
+            }
+          },
+          {
+            "name": "total_direct_costs_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "example": 1050000
+            }
+          },
+          {
+            "name": "excluded_equipment_capital_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "excluded_patient_care_rental_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "excluded_subaward_excess_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "excluded_other_mtdc_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "direct_admin_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "program_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "rhtp",
+                "hrsa",
+                "usda"
+              ],
+              "default": "rhtp"
+            }
+          },
+          {
+            "name": "rate_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "de_minimis_15",
+                "nicra",
+                "custom",
+                "none"
+              ],
+              "default": "de_minimis_15"
+            }
+          },
+          {
+            "name": "custom_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "admin_cap_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "example": "TX"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exact integer-cent MTDC, 15% de minimis vs NICRA, and admin cap comparison. Returned with Cache-Control: no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AdminCapCheckData"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid admin-cap check parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/procurement-check": {
+      "get": {
+        "operationId": "checkProcurementRules",
+        "summary": "Deterministic 2 CFR Part 200, P.L. 119-21 Sec. 71401, and CMS RHTP Program Guidance procurement compliance check",
+        "parameters": [
+          {
+            "name": "amount_usd",
+            "in": "query",
+            "required": true,
+            "description": "Estimated or actual procurement amount in USD (> 0 and <= 500000000).",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 500000000,
+              "example": 75000
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter US state code to evaluate state-specific RHTP solicitation exclusions.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "example": "KS"
+            }
+          },
+          {
+            "name": "purchase_type",
+            "in": "query",
+            "required": false,
+            "description": "Category of purchase evaluated against P.L. 119-21 Sec. 71401 state admin ceiling, CMS RHTP Program Guidance budget-period caps and prohibitions, and state rules.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "clinical_equipment",
+                "telehealth_it",
+                "ehr_replacement",
+                "consulting_services",
+                "facility_renovation",
+                "new_construction",
+                "food_meals",
+                "general"
+              ],
+              "default": "general"
+            }
+          },
+          {
+            "name": "micro_purchase_threshold_usd",
+            "in": "query",
+            "required": false,
+            "description": "Hospital micro-purchase threshold in USD (15000 federal default effective October 1, 2025 under FAR 2.101 / 2 CFR 200.1; lower values down to 1 apply stricter local thresholds under 2 CFR 200.318(a); up to 50000 with documented annual self-certification under 2 CFR 200.320(a)(1)(iv)).",
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 50000,
+              "default": 15000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Procurement tier classification, 2 CFR Part 200 controls, P.L. 119-21 Sec. 71401 and CMS RHTP Program Guidance warnings, state context, and baseline 6-folder audit items.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProcurementCheckData"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid procurement check parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/signals": {
+      "get": {
+        "operationId": "listStateSignals",
+        "summary": "List strictly state-level RHTP program updates and funding signals",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "cost_exclusion",
+                "outlay_pace",
+                "pool_allocation",
+                "spend_window",
+                "subaward_publication"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified state-level funding signals with cryptographic receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "State-level RHTP signals",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/corrections": {
+      "get": {
+        "operationId": "listCorrections",
+        "summary": "Public data correction register and verification policy",
+        "responses": {
+          "200": {
+            "description": "Transparent public correction log with cryptographic receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Public correction register",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/changelog": {
+      "get": {
+        "operationId": "getChangelog",
+        "summary": "Structured release changelog with dataset counts, SHA-256 hash, and architecture guarantees",
+        "responses": {
+          "200": {
+            "description": "Structured API and dataset changelog with cryptographic receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ChangelogData"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpecRoot",
+        "summary": "OpenAPI 3.1.0 specification document (alias of /v1/openapi.json)",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1.0 JSON specification.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "OpenAPI 3.1.0 specification document",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1.0 JSON specification.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "invokeMcpJsonRpc",
+        "summary": "Streamable HTTP MCP JSON-RPC 2.0 endpoint (read-only tools and resources)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Notification accepted."
+          },
+          "413": {
+            "description": "Request body exceeded the 16 KB safety cap.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Receipt": {
+        "type": "object",
+        "required": [
+          "release_id",
+          "dataset_sha256",
+          "query_id",
+          "params",
+          "equivalent_sql",
+          "row_count",
+          "sources",
+          "license",
+          "download_url",
+          "notice"
+        ],
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "dataset_sha256": {
+            "type": "string",
+            "example": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba"
+          },
+          "query_id": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "equivalent_sql": {
+            "type": "string"
+          },
+          "row_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "license": {
+            "type": "string"
+          },
+          "download_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "notice": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "ok",
+          "error"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "McpDiscoveryCard": {
+        "type": "object",
+        "required": [
+          "name",
+          "version",
+          "endpoint",
+          "protocol",
+          "auth",
+          "tools",
+          "prompts",
+          "resources",
+          "release_id",
+          "dataset_sha256",
+          "docs_url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "rural-health-desk-open-data"
+          },
+          "service": {
+            "type": "string",
+            "example": "rhd-open-data"
+          },
+          "version": {
+            "type": "string",
+            "example": "1.4.0"
+          },
+          "endpoint": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+          },
+          "protocol": {
+            "type": "string",
+            "example": "streamable-http"
+          },
+          "protocol_versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "auth": {
+            "type": "string",
+            "example": "none (read-only public data)"
+          },
+          "read_only": {
+            "type": "boolean",
+            "const": true
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prompts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "release_id": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "dataset_sha256": {
+            "type": "string",
+            "example": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba"
+          },
+          "docs_url": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://ruralhealthdesk.com/open-data/"
+          },
+          "documentation_url": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://ruralhealthdesk.com/open-data/"
+          },
+          "openapi_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "notice": {
+            "type": "string"
+          }
+        }
+      },
+      "ProcurementCheckData": {
+        "type": "object",
+        "required": [
+          "inputs",
+          "thresholds_effective_date",
+          "thresholds_authority",
+          "procurement_method",
+          "exclusion_verification_required",
+          "exclusion_verification_status",
+          "rhtp_eligibility_status",
+          "rhtp_program_caps",
+          "required_compliance_controls",
+          "statutory_and_state_warnings",
+          "audit_documentation_folders",
+          "disclaimer"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "thresholds_effective_date": {
+            "type": "string",
+            "example": "2025-10-01"
+          },
+          "thresholds_authority": {
+            "type": "string"
+          },
+          "procurement_method": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "exclusion_verification_required": {
+            "type": "boolean"
+          },
+          "exclusion_verification_status": {
+            "type": "string",
+            "enum": [
+              "required",
+              "conditional_verify_covered_exceptions"
+            ]
+          },
+          "exclusion_verification_threshold_usd": {
+            "type": "number",
+            "example": 25000
+          },
+          "rhtp_eligibility_status": {
+            "type": "string"
+          },
+          "rhtp_program_caps": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "prohibited_uses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_compliance_controls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "statutory_and_state_warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "state_context": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "audit_documentation_folders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      },
+      "StatePeerBenchmarkData": {
+        "type": "object",
+        "required": [
+          "state",
+          "state_name",
+          "cohort_label",
+          "filters",
+          "cohort_metrics",
+          "top_verified_facility_awards",
+          "state_rhtp_context"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "example": "KS"
+          },
+          "state_name": {
+            "type": "string",
+            "example": "Kansas"
+          },
+          "cohort_label": {
+            "type": "string"
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "cohort_metrics": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "missing_value_convention": {
+            "type": "string"
+          },
+          "top_verified_facility_awards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "state_rhtp_context": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "EligibilityCheckData": {
+        "type": "object",
+        "required": [
+          "inputs",
+          "state_rhtp_context",
+          "eligible_tracks",
+          "ineligible_tracks",
+          "statutory_and_guidance_flags",
+          "rhtp_program_caps",
+          "audit_documentation_folder_ids",
+          "in_state_verified_peer_winners",
+          "compare_url",
+          "disclaimer"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "state_rhtp_context": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "eligible_tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "ineligible_tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "statutory_and_guidance_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "rhtp_program_caps": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "audit_documentation_folder_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "in_state_verified_peer_winners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "compare_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      },
+      "NationalBenchmarksData": {
+        "type": "object",
+        "required": [
+          "scope",
+          "cohort_label",
+          "filters",
+          "cohort_metrics",
+          "national_rhtp_summary",
+          "top_10_states_by_y2_pool",
+          "top_10_states_by_funded_hospitals"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string",
+            "example": "national_50_states"
+          },
+          "cohort_label": {
+            "type": "string"
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "cohort_metrics": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "missing_value_convention": {
+            "type": "string"
+          },
+          "national_rhtp_summary": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "top_10_states_by_y2_pool": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "top_10_states_by_funded_hospitals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      },
+      "BudgetShiftCheckData": {
+        "type": "object",
+        "required": [
+          "inputs",
+          "overall_status",
+          "budget_shift_evaluation",
+          "line_item_evaluation",
+          "hard_blockers",
+          "review_flags",
+          "state_context",
+          "rhtp_program_caps",
+          "audit_documentation_folder_ids",
+          "disclaimer"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "overall_status": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "review_flags",
+              "policy_hold_prior_approval_required",
+              "blocked"
+            ]
+          },
+          "budget_shift_evaluation": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "line_item_evaluation": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "hard_blockers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "review_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "state_context": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "rhtp_program_caps": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "audit_documentation_folder_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      },
+      "AdminCapCheckData": {
+        "type": "object",
+        "required": [
+          "inputs",
+          "overall_status",
+          "mtdc_calculation",
+          "indirect_comparison",
+          "admin_cap_evaluation",
+          "hard_blockers",
+          "review_flags",
+          "allowable_cost_guardrails",
+          "state_context",
+          "disclaimer"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "overall_status": {
+            "type": "string",
+            "enum": [
+              "within_cap",
+              "review_flags",
+              "cap_exceeded",
+              "budget_exceeded"
+            ]
+          },
+          "mtdc_calculation": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "indirect_comparison": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "admin_cap_evaluation": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "hard_blockers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "review_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "allowable_cost_guardrails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "state_context": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      },
+      "GrantDeadlinesData": {
+        "type": "object",
+        "required": [
+          "reference_date",
+          "calendar_sha256",
+          "total_catalog_opportunities",
+          "total_matches",
+          "returned_count",
+          "limit",
+          "urgency_summary",
+          "statutory_citations",
+          "opportunities",
+          "disclaimer"
+        ],
+        "properties": {
+          "reference_date": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "calendar_sha256": {
+            "type": "string"
+          },
+          "total_catalog_opportunities": {
+            "type": "integer"
+          },
+          "total_matches": {
+            "type": "integer"
+          },
+          "returned_count": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "urgency_summary": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "statutory_citations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "opportunities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      },
+      "PbcCrosswalkData": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "pbc_crosswalk_sha256",
+          "purpose",
+          "thresholds",
+          "cpa_firms_covered",
+          "total_folders",
+          "total_pbc_items",
+          "returned_items",
+          "folders",
+          "pbc_items",
+          "boundary_notice"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "example": "1.0.0"
+          },
+          "pbc_crosswalk_sha256": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "thresholds": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "cpa_firms_covered": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "total_folders": {
+            "type": "integer",
+            "example": 6
+          },
+          "total_pbc_items": {
+            "type": "integer",
+            "example": 23
+          },
+          "returned_items": {
+            "type": "integer"
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "pbc_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "boundary_notice": {
+            "type": "string"
+          }
+        }
+      },
+      "ChangelogData": {
+        "type": "object",
+        "required": [
+          "current_version",
+          "current_release_id",
+          "dataset_sha256",
+          "architecture",
+          "dataset_counts",
+          "releases"
+        ],
+        "properties": {
+          "current_version": {
+            "type": "string",
+            "example": "1.4.0"
+          },
+          "current_release_id": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "dataset_sha256": {
+            "type": "string",
+            "example": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba"
+          },
+          "architecture": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "dataset_counts": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
