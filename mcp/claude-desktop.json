@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "rural-health-desk": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+      ]
+    }
+  }
+}

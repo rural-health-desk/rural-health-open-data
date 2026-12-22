@@ -1,0 +1,474 @@
+"""Build local SQLite (and optional DuckDB / Parquet) warehouse from verified data/.
+
+Always builds warehouse/rural_health_desk.sqlite using the Python standard
+library so the toolkit runs cleanly with zero third-party dependencies.
+When duckdb or pyarrow is installed, also builds Parquet tables and a native
+DuckDB database file (warehouse/rural_health_desk.duckdb).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime
+import hashlib
+import importlib.util
+import json
+import os
+import pathlib
+import sqlite3
+import sys
+from typing import Any
+
+SCRIPTS_DIR = pathlib.Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from sync_release import sha256_file, verify_release_dir
+
+REPO_ROOT = SCRIPTS_DIR.parent
+DATA_DIR = REPO_ROOT / "data"
+WAREHOUSE_DIR = REPO_ROOT / "warehouse"
+DUCKDB_SQL_PATH = SCRIPTS_DIR / "build_duckdb.sql"
+
+
+def _parse_bool_int(val: Any) -> int:
+    if isinstance(val, bool):
+        return 1 if val else 0
+    s = str(val or "").strip().lower()
+    return 1 if s in ("true", "1", "yes", "t") else 0
+
+
+def _parse_int_or_none(val: Any) -> int | None:
+    s = str(val or "").strip()
+    if not s:
+        return None
+    return int(round(float(s)))
+
+
+def _parse_float_or_none(val: Any) -> float | None:
+    s = str(val or "").strip()
+    if not s:
+        return None
+    return float(s)
+
+
+def _extract_slug(profile_url: str) -> str:
+    cleaned = (profile_url or "").strip().rstrip("/")
+    if not cleaned:
+        return ""
+    return cleaned.split("/")[-1]
+
+
+def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
+    manifest = json.loads((data_dir / "release-manifest.json").read_text(encoding="utf-8"))
+    signals_doc = json.loads((data_dir / "state-signals.json").read_text(encoding="utf-8"))
+
+    with (data_dir / "rhtp-50-state-summary.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        states_csv = list(csv.DictReader(f))
+    with (data_dir / "rural-hospitals-benchmark.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        hospitals_csv = list(csv.DictReader(f))
+    with (data_dir / "rhtp-award-actions.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        awards_csv = list(csv.DictReader(f))
+
+    sig_by_state = {s["state"]: s for s in signals_doc.get("states", [])}
+    award_counts_by_state: dict[str, int] = {}
+    for row in awards_csv:
+        st = (row.get("state") or "").strip().upper()
+        award_counts_by_state[st] = award_counts_by_state.get(st, 0) + 1
+
+    state_rows: list[dict[str, Any]] = []
+    for row in states_csv:
+        code = row["Code"].strip().upper()
+        sig_state = sig_by_state.get(code, {})
+        pct_outlaid = _parse_float_or_none(row["Share Outlaid (%)"]) or 0.0
+        unspent_pct = sig_state.get("unspent_pct")
+        if unspent_pct is None:
+            unspent_pct = round(100.0 - pct_outlaid, 1)
+        state_rows.append(
+            {
+                "state": code,
+                "state_name": row["State"].strip(),
+                "slug": (sig_state.get("slug") or row["State"].strip().lower().replace(" ", "-")),
+                "lead_agency": row["Administering Agency"].strip(),
+                "y1_alloc_m": _parse_float_or_none(row["Year 1 Allocation ($M)"]),
+                "y2_alloc_m": _parse_float_or_none(row["Year 2 Allocation ($M)"]),
+                "usa_oblig_m": _parse_float_or_none(row["Federal Obligated ($M)"]),
+                "usa_outlay_m": _parse_float_or_none(row["Federal Outlaid ($M)"]),
+                "pct_outlaid": pct_outlaid,
+                "unspent_pct": float(unspent_pct),
+                "filed_subawards": award_counts_by_state.get(code, 0),
+                "total_hospitals": _parse_int_or_none(row["Tracked Rural Hospitals"]) or 0,
+                "independent_hospitals": _parse_int_or_none(row["Independent Rural Hospitals"]) or 0,
+                "awarded_hospitals_count": _parse_int_or_none(row["Hospitals with Verified Awards"]) or 0,
+                "spend_deadline": sig_state.get("spend_deadline") or "",
+                "spend_window": row["Spend Window"].strip(),
+                "portal_url": row["Portal URL"].strip(),
+            }
+        )
+
+    hospital_rows: list[dict[str, Any]] = []
+    for row in hospitals_csv:
+        award_cnt = _parse_int_or_none(row["verified_facility_award_count"]) or 0
+        total_awd = _parse_float_or_none(row["total_verified_facility_awards_usd"]) or 0.0
+        cms_fy = (row.get("cms_fy") or "").strip()
+        hospital_rows.append(
+            {
+                "ccn": row["ccn"].strip(),
+                "slug": _extract_slug(row.get("profile_url", "")),
+                "name": row["name"].strip(),
+                "city": row["city"].strip(),
+                "county": row["county"].strip(),
+                "state": row["state"].strip().upper(),
+                "hospital_type": row["hospital_type"].strip(),
+                "is_cah": _parse_bool_int(row["is_cah"]),
+                "is_independent": _parse_bool_int(row["is_independent"]),
+                "ownership": row["ownership"].strip(),
+                "beds": _parse_int_or_none(row["beds"]),
+                "ftes": _parse_float_or_none(row["ftes"]),
+                "cms_fy": cms_fy or None,
+                "fy_short": cms_fy or None,
+                "net_patient_rev_usd": _parse_float_or_none(row["net_patient_rev_usd"]),
+                "operating_margin_pct": _parse_float_or_none(row["operating_margin_pct"]),
+                "days_cash": _parse_float_or_none(row["days_cash"]),
+                "contract_labor_usd": _parse_float_or_none(row["contract_labor_usd"]),
+                "ed_transfer_min": _parse_float_or_none(row["ed_transfer_min"]),
+                "hpsa_pc_score": _parse_float_or_none(row["hpsa_pc_score"]),
+                "hpsa_mh_score": _parse_float_or_none(row["hpsa_mh_score"]),
+                "mua_designated": _parse_bool_int(row["mua_designated"]),
+                "birthing_friendly": _parse_bool_int(row["birthing_friendly"]),
+                "award_status_label": row["award_status_label"].strip(),
+                "has_facility_award": 1 if award_cnt > 0 else 0,
+                "verified_facility_award_count": award_cnt,
+                "total_verified_facility_awards_usd": total_awd,
+                "total_verified_awards_usd": total_awd,
+                "profile_url": row["profile_url"].strip(),
+            }
+        )
+
+    award_rows: list[dict[str, Any]] = []
+    for row in awards_csv:
+        award_rows.append(
+            {
+                "award_id": row["award_id"].strip(),
+                "ccn": row["ccn"].strip(),
+                "hospital_name": row["hospital_name"].strip(),
+                "state": row["state"].strip().upper(),
+                "is_independent": _parse_bool_int(row["is_independent"]),
+                "named_recipient": row["named_recipient"].strip(),
+                "is_alias_entity": _parse_bool_int(row["is_alias_entity"]),
+                "is_system_award": _parse_bool_int(row["is_system_award"]),
+                "program_label": row["program_label"].strip(),
+                "record_type": row["record_type"].strip(),
+                "amount_usd": _parse_float_or_none(row["amount_usd"]) or 0.0,
+                "award_date": (row.get("award_date") or "").strip() or None,
+                "spend_by": (row.get("spend_by") or "").strip() or None,
+                "spend_by_verified": _parse_bool_int(row["spend_by_verified"]),
+                "verification_status": row["verification_status"].strip(),
+                "match_basis": row["match_basis"].strip(),
+                "source_url": row["source_url"].strip(),
+                "source_label": row["source_label"].strip(),
+                "checked_date": row["checked_date"].strip(),
+                "profile_url": row["profile_url"].strip(),
+            }
+        )
+
+    signal_rows: list[dict[str, Any]] = []
+    for st_obj in signals_doc.get("states", []):
+        st_code = st_obj.get("state", "")
+        st_name = st_obj.get("state_name", "")
+        lead_agency = st_obj.get("lead_agency", "")
+        for sig in st_obj.get("signals", []):
+            signal_rows.append(
+                {
+                    "signal_id": sig.get("signal_id", ""),
+                    "state": sig.get("state", st_code),
+                    "state_name": st_name,
+                    "category": sig.get("category", ""),
+                    "as_of_date": sig.get("effective_date", signals_doc.get("as_of_date", "")),
+                    "lead_agency": lead_agency,
+                    "headline": sig.get("headline", ""),
+                    "summary": sig.get("detail", ""),
+                    "rule_id": sig.get("rule_id", ""),
+                    "source_url": sig.get("source_url", ""),
+                }
+            )
+
+    return {
+        "manifest": manifest,
+        "rhtp_states": state_rows,
+        "rural_hospitals": hospital_rows,
+        "rhtp_award_actions": award_rows,
+        "state_signals": signal_rows,
+    }
+
+
+def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathlib.Path) -> None:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = db_path.with_suffix(".sqlite.tmp")
+    if tmp_path.exists():
+        tmp_path.unlink()
+
+    con = sqlite3.connect(str(tmp_path))
+    try:
+        cur = con.cursor()
+        cur.executescript(
+            """
+            CREATE TABLE release_meta (
+                release_id TEXT PRIMARY KEY,
+                generated_at TEXT NOT NULL,
+                schema_version TEXT NOT NULL,
+                license_data TEXT NOT NULL,
+                license_code TEXT NOT NULL,
+                manifest_sha256 TEXT NOT NULL,
+                notice TEXT NOT NULL
+            );
+
+            CREATE TABLE rhtp_states (
+                state TEXT PRIMARY KEY,
+                state_name TEXT NOT NULL,
+                slug TEXT NOT NULL,
+                lead_agency TEXT NOT NULL,
+                y1_alloc_m REAL,
+                y2_alloc_m REAL,
+                usa_oblig_m REAL,
+                usa_outlay_m REAL,
+                pct_outlaid REAL,
+                unspent_pct REAL,
+                filed_subawards INTEGER NOT NULL,
+                total_hospitals INTEGER NOT NULL,
+                independent_hospitals INTEGER NOT NULL,
+                awarded_hospitals_count INTEGER NOT NULL,
+                spend_deadline TEXT,
+                spend_window TEXT,
+                portal_url TEXT
+            );
+
+            CREATE VIEW states_rhtp AS SELECT * FROM rhtp_states;
+
+            CREATE TABLE rural_hospitals (
+                ccn TEXT PRIMARY KEY,
+                slug TEXT NOT NULL,
+                name TEXT NOT NULL,
+                city TEXT NOT NULL,
+                county TEXT NOT NULL,
+                state TEXT NOT NULL,
+                hospital_type TEXT NOT NULL,
+                is_cah INTEGER NOT NULL,
+                is_independent INTEGER NOT NULL,
+                ownership TEXT NOT NULL,
+                beds INTEGER,
+                ftes REAL,
+                cms_fy TEXT,
+                fy_short TEXT,
+                net_patient_rev_usd REAL,
+                operating_margin_pct REAL,
+                days_cash REAL,
+                contract_labor_usd REAL,
+                ed_transfer_min REAL,
+                hpsa_pc_score REAL,
+                hpsa_mh_score REAL,
+                mua_designated INTEGER NOT NULL,
+                birthing_friendly INTEGER NOT NULL,
+                award_status_label TEXT NOT NULL,
+                has_facility_award INTEGER NOT NULL,
+                verified_facility_award_count INTEGER NOT NULL,
+                total_verified_facility_awards_usd REAL NOT NULL,
+                total_verified_awards_usd REAL NOT NULL,
+                profile_url TEXT NOT NULL
+            );
+
+            CREATE TABLE rhtp_award_actions (
+                award_id TEXT PRIMARY KEY,
+                ccn TEXT NOT NULL,
+                hospital_name TEXT NOT NULL,
+                state TEXT NOT NULL,
+                is_independent INTEGER NOT NULL,
+                named_recipient TEXT NOT NULL,
+                is_alias_entity INTEGER NOT NULL,
+                is_system_award INTEGER NOT NULL,
+                program_label TEXT NOT NULL,
+                record_type TEXT NOT NULL,
+                amount_usd REAL NOT NULL,
+                award_date TEXT,
+                spend_by TEXT,
+                spend_by_verified INTEGER NOT NULL,
+                verification_status TEXT NOT NULL,
+                match_basis TEXT NOT NULL,
+                source_url TEXT NOT NULL,
+                source_label TEXT NOT NULL,
+                checked_date TEXT NOT NULL,
+                profile_url TEXT NOT NULL
+            );
+
+            CREATE TABLE state_signals (
+                signal_id TEXT PRIMARY KEY,
+                state TEXT NOT NULL,
+                state_name TEXT NOT NULL,
+                category TEXT NOT NULL,
+                as_of_date TEXT NOT NULL,
+                lead_agency TEXT NOT NULL,
+                headline TEXT NOT NULL,
+                summary TEXT NOT NULL,
+                rule_id TEXT NOT NULL,
+                source_url TEXT NOT NULL
+            );
+            """
+        )
+
+        m = rows_bundle["manifest"]
+        cur.execute(
+            """
+            INSERT INTO release_meta (
+                release_id, generated_at, schema_version,
+                license_data, license_code, manifest_sha256, notice
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                m.get("release_id", ""),
+                m.get("generated_at", ""),
+                m.get("schema_version", ""),
+                m.get("license_data", ""),
+                m.get("license_code", ""),
+                manifest_sha,
+                m.get("notice", ""),
+            ),
+        )
+
+        def insert_rows(table: str, rows: list[dict[str, Any]]) -> None:
+            if not rows:
+                return
+            cols = list(rows[0].keys())
+            placeholders = ", ".join("?" for _ in cols)
+            sql = f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({placeholders})"
+            cur.executemany(sql, [tuple(r[c] for c in cols) for r in rows])
+
+        insert_rows("rhtp_states", rows_bundle["rhtp_states"])
+        insert_rows("rural_hospitals", rows_bundle["rural_hospitals"])
+        insert_rows("rhtp_award_actions", rows_bundle["rhtp_award_actions"])
+        insert_rows("state_signals", rows_bundle["state_signals"])
+
+        cur.executescript(
+            """
+            CREATE INDEX idx_hospitals_state ON rural_hospitals (state);
+            CREATE INDEX idx_hospitals_indep_cah_awd ON rural_hospitals (is_independent, is_cah, has_facility_award);
+            CREATE INDEX idx_hospitals_award_usd ON rural_hospitals (total_verified_awards_usd DESC);
+            CREATE INDEX idx_awards_ccn ON rhtp_award_actions (ccn);
+            CREATE INDEX idx_awards_alias ON rhtp_award_actions (is_alias_entity, state);
+            CREATE INDEX idx_signals_state ON state_signals (state, category);
+            """
+        )
+        con.commit()
+    finally:
+        con.close()
+
+    os.replace(tmp_path, db_path)
+
+
+def _build_optional_duckdb_or_parquet(
+    rows_bundle: dict[str, Any], warehouse_dir: pathlib.Path
+) -> tuple[dict[str, bool], list[pathlib.Path]]:
+    has_duckdb = importlib.util.find_spec("duckdb") is not None
+    has_pyarrow = importlib.util.find_spec("pyarrow") is not None
+    generated: list[pathlib.Path] = []
+
+    if has_duckdb:
+        import duckdb  # type: ignore
+
+        duck_path = warehouse_dir / "rural_health_desk.duckdb"
+        if duck_path.exists():
+            duck_path.unlink()
+        sql_script = DUCKDB_SQL_PATH.read_text(encoding="utf-8")
+        cwd = os.getcwd()
+        try:
+            os.chdir(REPO_ROOT)
+            con = duckdb.connect(str(duck_path))
+            con.execute(sql_script)
+            con.close()
+        finally:
+            os.chdir(cwd)
+        for name in (
+            "rural_health_desk.duckdb",
+            "rural_hospitals.parquet",
+            "rhtp_award_actions.parquet",
+            "rhtp_states.parquet",
+            "states_rhtp.parquet",
+            "state_signals.parquet",
+        ):
+            p = warehouse_dir / name
+            if p.is_file():
+                generated.append(p)
+    elif has_pyarrow:
+        import pyarrow as pa  # type: ignore
+        import pyarrow.parquet as pq  # type: ignore
+
+        mapping = {
+            "rural_hospitals.parquet": rows_bundle["rural_hospitals"],
+            "rhtp_award_actions.parquet": rows_bundle["rhtp_award_actions"],
+            "rhtp_states.parquet": rows_bundle["rhtp_states"],
+            "states_rhtp.parquet": rows_bundle["rhtp_states"],
+            "state_signals.parquet": rows_bundle["state_signals"],
+        }
+        for fname, rows in mapping.items():
+            out_p = warehouse_dir / fname
+            pq.write_table(pa.Table.from_pylist(rows), out_p)
+            generated.append(out_p)
+
+    return {"duckdb": has_duckdb, "pyarrow": has_pyarrow}, generated
+
+
+def build_warehouse(
+    data_dir: pathlib.Path = DATA_DIR,
+    warehouse_dir: pathlib.Path = WAREHOUSE_DIR,
+) -> dict[str, Any]:
+    verify_release_dir(data_dir)
+    manifest_sha = sha256_file(data_dir / "release-manifest.json")
+    rows_bundle = _load_source_rows(data_dir)
+
+    sqlite_path = warehouse_dir / "rural_health_desk.sqlite"
+    _build_sqlite(rows_bundle, manifest_sha, sqlite_path)
+
+    engines, optional_files = _build_optional_duckdb_or_parquet(rows_bundle, warehouse_dir)
+    all_outputs = [sqlite_path, *optional_files]
+
+    file_hashes: dict[str, dict[str, Any]] = {}
+    for p in all_outputs:
+        file_hashes[p.name] = {
+            "bytes": p.stat().st_size,
+            "sha256": sha256_file(p),
+        }
+
+    out_manifest = {
+        "release_id": rows_bundle["manifest"].get("release_id"),
+        "built_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source_manifest_sha256": manifest_sha,
+        "engines": {
+            "sqlite3": True,
+            "duckdb_installed": engines["duckdb"],
+            "pyarrow_installed": engines["pyarrow"],
+            "duckdb_sql_script": "scripts/build_duckdb.sql",
+        },
+        "table_counts": {
+            "rhtp_states": len(rows_bundle["rhtp_states"]),
+            "rural_hospitals": len(rows_bundle["rural_hospitals"]),
+            "rhtp_award_actions": len(rows_bundle["rhtp_award_actions"]),
+            "state_signals": len(rows_bundle["state_signals"]),
+        },
+        "files": file_hashes,
+    }
+    manifest_out = warehouse_dir / "manifest.json"
+    manifest_out.write_text(json.dumps(out_manifest, indent=2) + "\n", encoding="utf-8")
+    return out_manifest
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Build local Rural Health Desk analytical warehouse")
+    ap.add_argument("--data-dir", type=pathlib.Path, default=DATA_DIR)
+    ap.add_argument("--warehouse-dir", type=pathlib.Path, default=WAREHOUSE_DIR)
+    args = ap.parse_args(argv)
+    summary = build_warehouse(args.data_dir, args.warehouse_dir)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

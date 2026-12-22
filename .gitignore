@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+warehouse/*.sqlite
+warehouse/*.sqlite-journal
+warehouse/*.sqlite-wal
+warehouse/*.sqlite-shm
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+warehouse/*.parquet
+warehouse/*.tmp
+warehouse/manifest.json

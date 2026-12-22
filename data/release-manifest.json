@@ -1,0 +1,81 @@
+{
+  "release_id": "2026-12-22",
+  "generated_at": "2026-12-22T15:07:24Z",
+  "schema_version": "1.0.0",
+  "license_data": "CC-BY-4.0",
+  "license_code": "MIT",
+  "notice": "Zero-PII public rural hospital benchmark and RHTP award evidence bundle compiled from CMS Medicare Cost Reports, HRSA Data Warehouse, USAspending, and public state RHTP notices. Operational reference only; not legal advice or a CPA audit opinion.",
+  "counts": {
+    "states": 50,
+    "hospitals": 1839,
+    "independent_hospitals": 860,
+    "cah_hospitals": 1384,
+    "awarded_hospitals": 654,
+    "parent_system_only_hospitals": 20,
+    "indexable_profiles": 951,
+    "verified_award_actions": 1304,
+    "verified_facility_award_actions": 1284,
+    "verified_source_url_actions": 1304,
+    "pending_direct_url_actions": 0,
+    "spend_by_verified_actions": 1041,
+    "seed_reconciled_system_awards": 20,
+    "seed_pending_direct_url_awards": 0,
+    "state_signals": 204
+  },
+  "corrections_applied": {
+    "schema_version": "1.0.0",
+    "registered_count": 0,
+    "applied_count": 0,
+    "correction_ids": []
+  },
+  "files": {
+    "src/data/rhd-public-data.json": {
+      "bytes": 27280402,
+      "rows": 1839,
+      "format": "json",
+      "sha256": "275608bcd179f63c33cc712deeda59176910a0f820a3e0b62f04703e1adf32b5"
+    },
+    "public/data/lookup-index.json": {
+      "bytes": 731857,
+      "rows": 1839,
+      "format": "json",
+      "sha256": "d8b4eaeaf4a6cfdcf5d924cd2761a21a5f01b356930d8bfdd96a2095dd781c5f"
+    },
+    "public/rhtp/rhtp-50-state-summary.csv": {
+      "bytes": 6672,
+      "rows": 50,
+      "format": "csv",
+      "sha256": "03d3bce9fc3082632674661d59dc707bbcdd275a717134cc9cce89aef6bcab13"
+    },
+    "public/data/rural-hospitals-benchmark.csv": {
+      "bytes": 498745,
+      "rows": 1839,
+      "format": "csv",
+      "sha256": "e413efa55fd49a7d0f13f4f8297c2d5065183e7decc617dee00681d29e3cb1c4"
+    },
+    "public/data/rhtp-award-actions.csv": {
+      "bytes": 599708,
+      "rows": 1304,
+      "format": "csv",
+      "sha256": "5c23ce4c7fa2f829b582f1c285581f62a08936781fea724987ab2bb4ea33e02a"
+    },
+    "public/data/state-signals.json": {
+      "bytes": 188310,
+      "rows": 204,
+      "format": "json",
+      "sha256": "06d5929666affff7268b49b7b081a76f75e1495d4a33d044aabdc1ce47ee5838"
+    },
+    "public/data/rhd-worker-snapshot.json": {
+      "bytes": 2462116,
+      "rows": 1839,
+      "format": "json",
+      "sha256": "544240da818940418cfded5db59c1cd6d380486325ad6e1b7dee2f4262293625"
+    },
+    "src/data/corrections.json": {
+      "bytes": 833,
+      "rows": 0,
+      "format": "json",
+      "sha256": "65b4c208de7f52999d92ef92962c6e13af6f6cc0b42bb62c4f51aaea14f867e5"
+    }
+  }
+}
