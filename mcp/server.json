@@ -3,7 +3,7 @@
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
   "description": "Read-only US rural hospital, CMS HCRIS, HRSA, and 50-state RHTP funding public data MCP server.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -73,6 +73,16 @@
           "name": "get_state_peer_benchmark",
           "readOnlyHint": true,
           "description": "Compute cohort peer benchmarks for rural hospitals in one US state, including funded and unmatched counts, verified facility award min/median/max, median CMS HCRIS financial metrics, top 5 verified awards, and replayable DuckDB CSV SQL."
+        },
+        {
+          "name": "check_grant_eligibility",
+          "readOnlyHint": true,
+          "description": "Evaluate rural hospital funding track eligibility across CMS RHTP State Subawards, HRSA Flex / SHIP, HRSA Rural Health Network / RCORP, and USDA Rural Development Community Facilities Direct Loans and Grants, with statutory cap flags, top 5 verified in-state facility peer winners, and replayable DuckDB CSV SQL."
+        },
+        {
+          "name": "get_national_benchmarks",
+          "readOnlyHint": true,
+          "description": "Compute national 50-state rural hospital cohort benchmarks with optional CAH and independent filters, including hospital/funded/unmatched counts, states with funded facilities, verified facility award min/p25/median/p75/max/total, CMS HCRIS medians, and replayable DuckDB CSV SQL using QUANTILE_CONT and COUNT(*) FILTER."
         }
       ],
       "resources": [

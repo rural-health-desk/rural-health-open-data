@@ -555,6 +555,99 @@ def test_native_duckdb_replay_state_peer_benchmark_v1_1_1_receipts(monkeypatch: 
         con.close()
 
 
+def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipts(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Execute untouched v1.2.0 Worker check_grant_eligibility and get_national_benchmarks SQL in DuckDB 2.0.1."""
+    monkeypatch.chdir(DATA_DIR)
+
+    elig_ks_sql = (
+        "SELECT ccn, slug, name, city, is_cah, is_independent, total_verified_facility_awards_usd, profile_url "
+        "FROM read_csv_auto('rural-hospitals-benchmark.csv') "
+        "WHERE state = 'KS' AND verified_facility_award_count > 0 AND total_verified_facility_awards_usd IS NOT NULL "
+        "ORDER BY total_verified_facility_awards_usd DESC, name ASC, ccn ASC LIMIT 5"
+    )
+
+    def build_national_sql(where_sql: str = "") -> str:
+        return (
+            "SELECT COUNT(*) AS hospital_count, "
+            "COUNT(*) FILTER (WHERE verified_facility_award_count > 0) AS funded_facility_count, "
+            "COUNT(*) FILTER (WHERE verified_facility_award_count IS NULL OR verified_facility_award_count = 0) AS unmatched_count, "
+            "COUNT(DISTINCT state) FILTER (WHERE verified_facility_award_count > 0) AS states_with_funded_facilities, "
+            "MIN(total_verified_facility_awards_usd) FILTER (WHERE verified_facility_award_count > 0) AS award_min_usd, "
+            "ROUND(QUANTILE_CONT(total_verified_facility_awards_usd, 0.25) FILTER (WHERE verified_facility_award_count > 0), 0) AS award_p25_usd, "
+            "ROUND(MEDIAN(total_verified_facility_awards_usd) FILTER (WHERE verified_facility_award_count > 0), 0) AS award_median_usd, "
+            "ROUND(QUANTILE_CONT(total_verified_facility_awards_usd, 0.75) FILTER (WHERE verified_facility_award_count > 0), 0) AS award_p75_usd, "
+            "MAX(total_verified_facility_awards_usd) FILTER (WHERE verified_facility_award_count > 0) AS award_max_usd, "
+            "SUM(total_verified_facility_awards_usd) FILTER (WHERE verified_facility_award_count > 0) AS award_total_usd, "
+            "ROUND(MEDIAN(operating_margin_pct), 1) AS median_operating_margin_pct, "
+            "ROUND(MEDIAN(days_cash), 1) AS median_days_cash, "
+            "ROUND(MEDIAN(contract_labor_usd), 0) AS median_contract_labor_usd "
+            f"FROM read_csv_auto('rural-hospitals-benchmark.csv'){where_sql}"
+        )
+
+    con = duckdb.connect()
+    try:
+        # 1. check_grant_eligibility KS top-5 verified facility awards (excluding system-only awards)
+        ks_rel = con.execute(elig_ks_sql)
+        ks_cols = [d[0] for d in ks_rel.description]
+        ks_rows = [dict(zip(ks_cols, r)) for r in ks_rel.fetchall()]
+        assert len(ks_rows) == 5
+        assert [r["ccn"] for r in ks_rows] == ["170120", "171367", "171362", "171333", "170027"]
+        ks_amounts = [float(r["total_verified_facility_awards_usd"]) for r in ks_rows]
+        assert ks_amounts == sorted(ks_amounts, reverse=True)
+        assert ks_amounts[0] == 3853966.0
+
+        # Confirm zero parent-system-only rows slipped into KS top 5
+        ks_sys_only_ccns = {
+            r[0]
+            for r in con.execute(
+                "SELECT ccn FROM read_csv_auto('rural-hospitals-benchmark.csv') "
+                "WHERE state = 'KS' AND (verified_facility_award_count = 0 OR total_verified_facility_awards_usd IS NULL)"
+            ).fetchall()
+        }
+        assert all(r["ccn"] not in ks_sys_only_ccns for r in ks_rows)
+
+        # 2. get_national_benchmarks full 50-state cohort
+        full_rel = con.execute(build_national_sql())
+        full_cols = [d[0] for d in full_rel.description]
+        full = dict(zip(full_cols, full_rel.fetchone()))
+        assert full["hospital_count"] == 1839
+        assert full["funded_facility_count"] == 643
+        assert full["unmatched_count"] == 1196
+        assert full["states_with_funded_facilities"] == 34
+        assert float(full["award_min_usd"]) == 27000.0
+        assert float(full["award_p25_usd"]) == 392111.0
+        assert float(full["award_median_usd"]) == 1000000.0
+        assert float(full["award_p75_usd"]) == 2201056.0
+        assert float(full["award_max_usd"]) == 17122625.0
+        assert float(full["award_total_usd"]) == 1053689281.0
+        assert float(full["median_operating_margin_pct"]) == -4.6
+        assert float(full["median_days_cash"]) == 112.6
+        assert float(full["median_contract_labor_usd"]) == 953720.0
+        assert full["award_min_usd"] <= full["award_p25_usd"] <= full["award_median_usd"] <= full["award_p75_usd"] <= full["award_max_usd"]
+
+        # 3. get_national_benchmarks filtered to independent Critical Access Hospitals
+        cah_rel = con.execute(build_national_sql(" WHERE is_cah = TRUE AND is_independent = TRUE"))
+        cah_cols = [d[0] for d in cah_rel.description]
+        cah = dict(zip(cah_cols, cah_rel.fetchone()))
+        assert cah["hospital_count"] == 706
+        assert cah["funded_facility_count"] == 324
+        assert cah["unmatched_count"] == 382
+        assert cah["states_with_funded_facilities"] == 29
+        assert float(cah["award_min_usd"]) == 27000.0
+        assert float(cah["award_p25_usd"]) == 401811.0
+        assert float(cah["award_median_usd"]) == 1198848.0
+        assert float(cah["award_p75_usd"]) == 2432459.0
+        assert float(cah["award_max_usd"]) == 11657685.0
+        assert float(cah["award_total_usd"]) == 572226917.0
+        assert float(cah["median_operating_margin_pct"]) == -8.3
+        assert float(cah["median_days_cash"]) == 128.7
+        assert cah["median_contract_labor_usd"] is None
+    finally:
+        con.close()
+
+
 def test_pyarrow_fallback_schemas_match_duckdb_parquet_identically(
     tmp_path: pathlib.Path, built_warehouse: dict
 ) -> None:
@@ -696,7 +789,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "1.1.1"
+    assert server_cfg["version"] == "1.2.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url
@@ -717,7 +810,10 @@ def test_mcp_configs_valid() -> None:
         "list_state_signals",
         "check_procurement_rules",
         "get_state_peer_benchmark",
+        "check_grant_eligibility",
+        "get_national_benchmarks",
     ]
+    assert len(meta["resources"]) == 5
     assert all(t["readOnlyHint"] is True for t in meta["tools"])
 
 

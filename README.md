@@ -3,7 +3,7 @@
 <a href="https://github.com/rural-health-desk/rural-health-open-data/actions/workflows/verify-release.yml"><img src="https://github.com/rural-health-desk/rural-health-open-data/actions/workflows/verify-release.yml/badge.svg" alt="Verify Open Data Release" /></a>
 
 Native Apache Parquet tables, DuckDB and SQLite local warehouse builders,
-cryptographically verified release files, and drop-in MCP v1.1 client
+cryptographically verified release files, and drop-in MCP v1.2 client
 configurations for the **Rural Health Desk** public rural hospital and Rural
 Health Transformation Program (RHTP) dataset.
 
@@ -12,7 +12,7 @@ Built for rural hospital CFOs, healthcare CPAs, State Offices of Rural Health
 reproducible, cryptographically verified public numbers with zero login and
 zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22`, API/MCP v1.1.1)
+## Dataset Coverage (Release `2026-12-22`, API/MCP v1.2.0)
 
 - **50 US states** (`data/rhtp-50-state-summary.csv`,
   `warehouse/rhtp_states.parquet`): Year 1 and Year 2 RHTP allocations ($20.0B
@@ -107,7 +107,7 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/04_unfunded_independent_cahs.sql` | SORHs, Hospital Leaders | Independent Critical Access Hospitals with no public award located through 2026-12-22, ranked by state Year 2 pool and CMS financial indicators. |
 | `queries/05_replay_api_receipt.sql` | Engineers, Journalists | Template for replaying any `receipt.equivalent_sql` returned by the live public REST or MCP API. |
 
-## Public Read-Only REST API and MCP v1.1.1 Server
+## Public Read-Only REST API and MCP v1.2.0 Server
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -122,15 +122,17 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
 
-### Key REST Endpoints (v1.1)
+### Key REST Endpoints (v1.2.0)
 
 - `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
 - `GET /v1/states`, `GET /v1/states/{code}`, `GET /v1/states/{code}/benchmark`
 - `GET /v1/hospitals`, `GET /v1/hospitals/{id}`, `GET /v1/compare?ccns=061313,171362`
 - `GET /v1/procurement-check?amount_usd=75000&state=KS&purchase_type=clinical_equipment`
+- `GET /v1/eligibility-check?state=KS&is_cah=true&is_independent=true`
+- `GET /v1/national-benchmarks?cah_only=true&independent_only=true`
 - `GET /v1/signals`
 
-### MCP v1.1.1 Read-Only Tools (7 Tools, Zero Auth)
+### MCP v1.2.0 Read-Only Tools (9 Tools, Zero Auth)
 
 | Tool | Read-Only | Purpose |
 | :--- | :---: | :--- |
@@ -141,6 +143,8 @@ natively in DuckDB against the immutable CSVs in `data/`.
 | `list_state_signals` | Yes | Strictly state-level RHTP updates, outlay pace indicators, solicitation exclusions, and cohort benchmarks. |
 | `check_procurement_rules` | Yes | Evaluate a rural hospital grant purchase against 2 CFR Part 200 thresholds and controls, P.L. 119-21 Section 71401 statutory caps and prohibitions, state exclusions, and a 6-folder Single Audit structure. |
 | `get_state_peer_benchmark` | Yes | State cohort peer benchmarks (funded/unmatched counts, award min/median/max, median CMS operating margin, days cash, contract labor, top 5 awards) with replayable DuckDB CSV SQL. |
+| `check_grant_eligibility` | Yes | Evaluate rural hospital grant track eligibility across CMS RHTP, HRSA Flex / SHIP, HRSA Rural Health Network / RCORP, and USDA Rural Development Community Facilities with statutory cap flags and top 5 in-state peer winners. |
+| `get_national_benchmarks` | Yes | National 50-state rural hospital cohort benchmarks with optional CAH and independent filters (counts, funded states, award min/p25/median/p75/max/total, CMS HCRIS medians) with replayable DuckDB CSV SQL. |
 
 Read-only MCP resources: `rhd://summary`, `rhd://states`,
 `rhd://statutory-rules`, `rhd://corrections`, and `rhd://changelog`.
