@@ -1,10 +1,10 @@
 {
   "release_id": "2026-12-22",
-  "generated_at": "2026-12-22T15:54:46Z",
+  "generated_at": "2026-12-22T17:47:56Z",
   "schema_version": "1.0.0",
   "license_data": "CC-BY-4.0",
   "license_code": "MIT",
-  "worker_snapshot_sha256": "53c8f5a5f3d09a53d4ebb7cb59410c025982cca17ceefb8b833fff3aed4c4d78",
+  "worker_snapshot_sha256": "b89e997c3f97664922b041a3b5046fed854d7d7e52946b14a74b419339be28bb",
   "notice": "Zero-PII public rural hospital benchmark and RHTP award evidence bundle compiled from CMS Medicare Cost Reports, HRSA Data Warehouse, USAspending, and public state RHTP notices. Operational reference only; not legal advice or a CPA audit opinion.",
   "counts": {
     "states": 50,
@@ -31,10 +31,10 @@
   },
   "files": {
     "src/data/rhd-public-data.json": {
-      "bytes": 27388659,
+      "bytes": 27397399,
       "rows": 1839,
       "format": "json",
-      "sha256": "b812fc0268db2511da6959783ff85efcf81dc55d05894d43b9c90e654ad79941"
+      "sha256": "9158882167fb4a0df1d997edc5580dbcab38da6a304f4ca17e75100756c40d90"
     },
     "public/data/lookup-index.json": {
       "bytes": 731924,
@@ -67,10 +67,10 @@
       "sha256": "3dec14c60b77bcb88585ce86c2d3b118bac49766a32df53b6e9c37a1e07ddc3b"
     },
     "public/data/rhd-worker-snapshot.json": {
-      "bytes": 2620454,
+      "bytes": 2620565,
       "rows": 1839,
       "format": "json",
-      "sha256": "53c8f5a5f3d09a53d4ebb7cb59410c025982cca17ceefb8b833fff3aed4c4d78"
+      "sha256": "b89e997c3f97664922b041a3b5046fed854d7d7e52946b14a74b419339be28bb"
     },
     "src/data/corrections.json": {
       "bytes": 833,

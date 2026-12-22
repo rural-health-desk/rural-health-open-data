@@ -19,7 +19,7 @@
     "com.ruralhealthdesk/open-data": {
       "server_id": "rural-health-desk-open-data",
       "release_id": "2026-12-22",
-      "dataset_sha256": "53c8f5a5f3d09a53d4ebb7cb59410c025982cca17ceefb8b833fff3aed4c4d78",
+      "dataset_sha256": "b89e997c3f97664922b041a3b5046fed854d7d7e52946b14a74b419339be28bb",
       "read_only": true,
       "authentication": {
         "required": false,
@@ -67,7 +67,7 @@
         {
           "name": "check_procurement_rules",
           "readOnlyHint": true,
-          "description": "Evaluate a rural hospital federal grant purchase against 2 CFR Part 200 thresholds and controls, P.L. 119-21 Section 71401 RHTP statutory caps and prohibitions, state-specific solicitation exclusions, and the baseline 6-folder Single Audit documentation structure."
+          "description": "Evaluate a rural hospital federal grant purchase against 2 CFR Part 200 thresholds and controls, the P.L. 119-21 Section 71401 10% state administrative limit, CMS RHTP Program Guidance budget-period caps and prohibitions, state-specific solicitation exclusions, and the baseline 6-folder Single Audit documentation structure."
         },
         {
           "name": "get_state_peer_benchmark",
@@ -77,7 +77,7 @@
         {
           "name": "check_grant_eligibility",
           "readOnlyHint": true,
-          "description": "Evaluate rural hospital funding track eligibility across CMS RHTP State Subawards, HRSA Flex / SHIP, HRSA Rural Health Network / RCORP, and USDA Rural Development Community Facilities Direct Loans and Grants, with statutory cap flags, top 5 verified in-state facility peer winners, and replayable DuckDB CSV SQL."
+          "description": "Evaluate rural hospital funding track eligibility across CMS RHTP State Subawards, HRSA Flex / SHIP, HRSA Rural Health Network / RCORP, and USDA Rural Development Community Facilities Direct Loans and Grants, with P.L. 119-21 Section 71401 and CMS RHTP Program Guidance cap flags, top 5 verified in-state facility peer winners, and replayable DuckDB CSV SQL."
         },
         {
           "name": "get_national_benchmarks",
@@ -98,7 +98,8 @@
         },
         {
           "uri": "rhd://statutory-rules",
-          "name": "RHTP Statutory Caps and Federal Compliance Reference",
+          "name": "RHTP Statutory Limit, CMS Program Guidance Caps, and Federal Compliance Reference",
+          "description": "Distinguishes the statutory P.L. 119-21 Section 71401 10% state administrative limit from CMS RHTP Program Guidance budget-period caps (5% full EHR replacement, 15% direct provider payments, 20% facility renovations or infrastructure), prohibited uses, and 2 CFR Part 200 citations.",
           "mimeType": "application/json"
         },
         {

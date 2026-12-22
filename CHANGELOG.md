@@ -8,16 +8,23 @@ and public dataset bundle are documented in this file.
 ### Added
 - **API and MCP v1.2.0 Packaging (`mcp/server.json`, `README.md`):** Updated
   `mcp/server.json` to version `1.2.0` (top-level fields strictly spec-clean
-  under `ServerDetail` `2025-12-11`), adding the two new read-only MCP tools
+  under `ServerDetail` `2025-12-11`), synced canonical `dataset_sha256`
+  (`b89e997c3f97664922b041a3b5046fed854d7d7e52946b14a74b419339be28bb` with
+  `2 CFR 200.501(i)` and `767/767` numeric-zero parity fixes), clearly
+  distinguished the `P.L. 119-21` Section 71401 10% state administrative limit
+  from CMS RHTP Program Guidance budget-period caps in `rhd://statutory-rules`
+  and `check_procurement_rules`, added the two new read-only MCP tools
   (`check_grant_eligibility` and `get_national_benchmarks`, 9 read-only tools
-  and 5 resources total) and documenting `GET /v1/eligibility-check` and
+  and 5 resources total), and documented `GET /v1/eligibility-check` and
   `GET /v1/national-benchmarks`.
 - **v1.2.0 Native DuckDB 2.0.1 Receipt Replay Tests (`tests/test_receipt_replay.py`):**
   Verified exact untouched `check_grant_eligibility` SQL (`KS` top 5 verified
   facility awards, excluding parent-system-only awards) and
-  `get_national_benchmarks` SQL (full cohort and `cah_only=true&independent_only=true`,
-  verifying `COUNT(*) FILTER`, `COUNT(DISTINCT state) FILTER`,
-  `QUANTILE_CONT(..., 0.25)`, `MEDIAN(...)`, and `QUANTILE_CONT(..., 0.75)`).
+  `get_national_benchmarks` SQL across all four `(cah_only, independent_only)`
+  filter combinations (`(False, False)`, `(True, False)`, `(False, True)` with
+  `median_operating_margin_pct = -8.3`, and `(True, True)`), verifying
+  `COUNT(*) FILTER`, `COUNT(DISTINCT state) FILTER`, `QUANTILE_CONT(..., 0.25)`,
+  `MEDIAN(...)`, and `QUANTILE_CONT(..., 0.75)`.
 
 ## [1.1.1] - Release `2026-12-22`
 

@@ -32,7 +32,7 @@ from sync_release import RELEASE_FILES, sha256_file, verify_release_dir
 from weekly_release_check import compute_release_diff, render_markdown_report
 
 EXPECTED_WORKER_SNAPSHOT_SHA256 = (
-    "53c8f5a5f3d09a53d4ebb7cb59410c025982cca17ceefb8b833fff3aed4c4d78"
+    "b89e997c3f97664922b041a3b5046fed854d7d7e52946b14a74b419339be28bb"
 )
 LOCAL_WORKER_SNAPSHOT = DATA_DIR / "rhd-worker-snapshot.json"
 SOURCE_WORKER_SNAPSHOT = pathlib.Path(
@@ -608,42 +608,109 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
         }
         assert all(r["ccn"] not in ks_sys_only_ccns for r in ks_rows)
 
-        # 2. get_national_benchmarks full 50-state cohort
-        full_rel = con.execute(build_national_sql())
-        full_cols = [d[0] for d in full_rel.description]
-        full = dict(zip(full_cols, full_rel.fetchone()))
-        assert full["hospital_count"] == 1839
-        assert full["funded_facility_count"] == 643
-        assert full["unmatched_count"] == 1196
-        assert full["states_with_funded_facilities"] == 34
-        assert float(full["award_min_usd"]) == 27000.0
-        assert float(full["award_p25_usd"]) == 392111.0
-        assert float(full["award_median_usd"]) == 1000000.0
-        assert float(full["award_p75_usd"]) == 2201056.0
-        assert float(full["award_max_usd"]) == 17122625.0
-        assert float(full["award_total_usd"]) == 1053689281.0
-        assert float(full["median_operating_margin_pct"]) == -4.6
-        assert float(full["median_days_cash"]) == 112.6
-        assert float(full["median_contract_labor_usd"]) == 953720.0
-        assert full["award_min_usd"] <= full["award_p25_usd"] <= full["award_median_usd"] <= full["award_p75_usd"] <= full["award_max_usd"]
+        # 2. get_national_benchmarks across ALL FOUR (cah_only, independent_only) combinations
+        cohort_cases = [
+            (
+                False,
+                False,
+                "",
+                {
+                    "hospital_count": 1839,
+                    "funded_facility_count": 643,
+                    "unmatched_count": 1196,
+                    "states_with_funded_facilities": 34,
+                    "award_min_usd": 27000.0,
+                    "award_p25_usd": 392111.0,
+                    "award_median_usd": 1000000.0,
+                    "award_p75_usd": 2201056.0,
+                    "award_max_usd": 17122625.0,
+                    "award_total_usd": 1053689281.0,
+                    "median_operating_margin_pct": -4.6,
+                    "median_days_cash": 112.6,
+                    "median_contract_labor_usd": 953720.0,
+                },
+            ),
+            (
+                True,
+                False,
+                " WHERE is_cah = TRUE",
+                {
+                    "hospital_count": 1384,
+                    "funded_facility_count": 506,
+                    "unmatched_count": 878,
+                    "states_with_funded_facilities": 31,
+                    "award_min_usd": 27000.0,
+                    "award_p25_usd": 356853.0,
+                    "award_median_usd": 1007682.0,
+                    "award_p75_usd": 2190162.0,
+                    "award_max_usd": 17122625.0,
+                    "award_total_usd": 810155482.0,
+                    "median_operating_margin_pct": -4.5,
+                    "median_days_cash": 120.4,
+                    "median_contract_labor_usd": 589423.0,
+                },
+            ),
+            (
+                False,
+                True,
+                " WHERE is_independent = TRUE",
+                {
+                    "hospital_count": 860,
+                    "funded_facility_count": 398,
+                    "unmatched_count": 462,
+                    "states_with_funded_facilities": 31,
+                    "award_min_usd": 27000.0,
+                    "award_p25_usd": 488410.0,
+                    "award_median_usd": 1198848.0,
+                    "award_p75_usd": 2408067.0,
+                    "award_max_usd": 13188749.0,
+                    "award_total_usd": 695101306.0,
+                    "median_operating_margin_pct": -8.3,
+                    "median_days_cash": 125.7,
+                    "median_contract_labor_usd": 1295001.0,
+                },
+            ),
+            (
+                True,
+                True,
+                " WHERE is_cah = TRUE AND is_independent = TRUE",
+                {
+                    "hospital_count": 706,
+                    "funded_facility_count": 324,
+                    "unmatched_count": 382,
+                    "states_with_funded_facilities": 29,
+                    "award_min_usd": 27000.0,
+                    "award_p25_usd": 401811.0,
+                    "award_median_usd": 1198848.0,
+                    "award_p75_usd": 2432459.0,
+                    "award_max_usd": 11657685.0,
+                    "award_total_usd": 572226917.0,
+                    "median_operating_margin_pct": -8.3,
+                    "median_days_cash": 128.7,
+                    "median_contract_labor_usd": None,
+                },
+            ),
+        ]
 
-        # 3. get_national_benchmarks filtered to independent Critical Access Hospitals
-        cah_rel = con.execute(build_national_sql(" WHERE is_cah = TRUE AND is_independent = TRUE"))
-        cah_cols = [d[0] for d in cah_rel.description]
-        cah = dict(zip(cah_cols, cah_rel.fetchone()))
-        assert cah["hospital_count"] == 706
-        assert cah["funded_facility_count"] == 324
-        assert cah["unmatched_count"] == 382
-        assert cah["states_with_funded_facilities"] == 29
-        assert float(cah["award_min_usd"]) == 27000.0
-        assert float(cah["award_p25_usd"]) == 401811.0
-        assert float(cah["award_median_usd"]) == 1198848.0
-        assert float(cah["award_p75_usd"]) == 2432459.0
-        assert float(cah["award_max_usd"]) == 11657685.0
-        assert float(cah["award_total_usd"]) == 572226917.0
-        assert float(cah["median_operating_margin_pct"]) == -8.3
-        assert float(cah["median_days_cash"]) == 128.7
-        assert cah["median_contract_labor_usd"] is None
+        for cah_only, indep_only, where_sql, expected in cohort_cases:
+            rel = con.execute(build_national_sql(where_sql))
+            cols = [d[0] for d in rel.description]
+            row = dict(zip(cols, rel.fetchone()))
+            for key, exp_val in expected.items():
+                actual = row[key]
+                if exp_val is None:
+                    assert actual is None, f"({cah_only}, {indep_only}) {key}: expected None, got {actual}"
+                elif isinstance(exp_val, float):
+                    assert float(actual) == exp_val, f"({cah_only}, {indep_only}) {key}: {actual} vs {exp_val}"
+                else:
+                    assert actual == exp_val, f"({cah_only}, {indep_only}) {key}: {actual} vs {exp_val}"
+            assert (
+                row["award_min_usd"]
+                <= row["award_p25_usd"]
+                <= row["award_median_usd"]
+                <= row["award_p75_usd"]
+                <= row["award_max_usd"]
+            )
     finally:
         con.close()
 
@@ -814,6 +881,9 @@ def test_mcp_configs_valid() -> None:
         "get_national_benchmarks",
     ]
     assert len(meta["resources"]) == 5
+    stat_res = next(r for r in meta["resources"] if r["uri"] == "rhd://statutory-rules")
+    assert "10%" in stat_res["description"]
+    assert "CMS RHTP Program Guidance" in stat_res["description"]
     assert all(t["readOnlyHint"] is True for t in meta["tools"])
 
 

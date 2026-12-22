@@ -38,7 +38,7 @@ zero vendor lock-in.
 - **Worker API snapshot and immutable manifest** (`data/rhd-worker-snapshot.json`,
   `data/release-manifest.json`): Exact byte counts and SHA-256 digests for every
   file in the release (`worker_snapshot_sha256`:
-  `53c8f5a5f3d09a53d4ebb7cb59410c025982cca17ceefb8b833fff3aed4c4d78`).
+  `b89e997c3f97664922b041a3b5046fed854d7d7e52946b14a74b419339be28bb`).
 
 ## Apache Parquet and DuckDB Quickstart
 
@@ -141,7 +141,7 @@ natively in DuckDB against the immutable CSVs in `data/`.
 | `get_state_rhtp` | Yes | State RHTP Year 1 and Year 2 allocations, USAspending obligations and outlays, administering agency portal, barred uses, peer award sizing, and top verified hospital awards. |
 | `compare_hospitals` | Yes | Side-by-side comparison of 2 to 4 distinct rural hospitals across CMS HCRIS metrics, HRSA shortage indicators, and verified public awards with explicit missing-value labels. |
 | `list_state_signals` | Yes | Strictly state-level RHTP updates, outlay pace indicators, solicitation exclusions, and cohort benchmarks. |
-| `check_procurement_rules` | Yes | Evaluate a rural hospital grant purchase against 2 CFR Part 200 thresholds and controls, P.L. 119-21 Section 71401 statutory caps and prohibitions, state exclusions, and a 6-folder Single Audit structure. |
+| `check_procurement_rules` | Yes | Evaluate a rural hospital grant purchase against 2 CFR Part 200 thresholds and controls, the P.L. 119-21 Section 71401 10% state administrative limit, CMS RHTP Program Guidance budget-period caps and prohibitions, state exclusions, and a 6-folder Single Audit structure. |
 | `get_state_peer_benchmark` | Yes | State cohort peer benchmarks (funded/unmatched counts, award min/median/max, median CMS operating margin, days cash, contract labor, top 5 awards) with replayable DuckDB CSV SQL. |
 | `check_grant_eligibility` | Yes | Evaluate rural hospital grant track eligibility across CMS RHTP, HRSA Flex / SHIP, HRSA Rural Health Network / RCORP, and USDA Rural Development Community Facilities with statutory cap flags and top 5 in-state peer winners. |
 | `get_national_benchmarks` | Yes | National 50-state rural hospital cohort benchmarks with optional CAH and independent filters (counts, funded states, award min/p25/median/p75/max/total, CMS HCRIS medians) with replayable DuckDB CSV SQL. |
