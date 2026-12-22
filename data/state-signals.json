@@ -156,7 +156,7 @@
       "slug": "arkansas",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/arkansas/",
       "lead_agency": "Arkansas DFA",
-      "portal_url": "https://www.arkansasrhtp.com",
+      "portal_url": "https://arkansasrhtp.com/",
       "y1_alloc_m": 208.8,
       "y2_alloc_m": 207.8,
       "usa_oblig_m": 416.6,
@@ -168,12 +168,12 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 2,
+      "published_hospital_awards_count": 3,
       "total_hospitals_count": 42,
       "independent_hospitals_count": 18,
-      "independent_unfunded_count": 16,
+      "independent_unfunded_count": 15,
       "rhtp_peer_sizing": {
-        "cohort_label": "Arkansas public rural hospital awards",
+        "cohort_label": "Arkansas rural hospital RHTP awards",
         "count": 2,
         "min_usd": 974455,
         "median_usd": 1581228,
@@ -187,7 +187,7 @@
           "headline": "Arkansas holds $207.8M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $416.6M across Year 1 ($208.8M) and Year 2 ($207.8M), administered by Arkansas DFA.",
           "effective_date": "2026-12-22",
-          "source_url": "https://www.arkansasrhtp.com",
+          "source_url": "https://arkansasrhtp.com/",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -207,17 +207,17 @@
           "headline": "Arkansas tracked Year 1 spend deadline: September 30, 2027",
           "detail": "Arkansas DFA administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://www.arkansasrhtp.com",
+          "source_url": "https://arkansasrhtp.com/",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
           "signal_id": "sig-ar-subaward-cadence",
           "state": "AR",
           "category": "subaward_publication",
-          "headline": "2 of 42 tracked Arkansas rural hospitals hold published facility awards",
-          "detail": "Public notices document 2 funded rural hospitals across Arkansas; 16 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "3 of 42 tracked Arkansas rural hospitals hold published facility awards",
+          "detail": "Public notices document 3 funded rural hospitals across Arkansas; 15 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://www.arkansasrhtp.com",
+          "source_url": "https://arkansasrhtp.com/",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -310,7 +310,7 @@
       "slug": "california",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/california/",
       "lead_agency": "California HCAI / DHCS",
-      "portal_url": "https://hcai.ca.gov/",
+      "portal_url": "https://hcai.ca.gov/rural-health/calrht/",
       "y1_alloc_m": 233.6,
       "y2_alloc_m": 231.1,
       "usa_oblig_m": 464.8,
@@ -341,7 +341,7 @@
           "headline": "California holds $231.1M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $464.8M across Year 1 ($233.6M) and Year 2 ($231.1M), administered by California HCAI / DHCS.",
           "effective_date": "2026-12-22",
-          "source_url": "https://hcai.ca.gov/",
+          "source_url": "https://hcai.ca.gov/rural-health/calrht/",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -361,7 +361,7 @@
           "headline": "California tracked Year 1 spend deadline: September 30, 2027",
           "detail": "California HCAI / DHCS administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://hcai.ca.gov/",
+          "source_url": "https://hcai.ca.gov/rural-health/calrht/",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
@@ -371,7 +371,7 @@
           "headline": "No facility-level rural hospital RHTP subawards published yet in California",
           "detail": "Public notices document 0 funded rural hospitals across California; 20 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://hcai.ca.gov/",
+          "source_url": "https://hcai.ca.gov/rural-health/calrht/",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -394,15 +394,15 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 28,
+      "published_hospital_awards_count": 29,
       "total_hospitals_count": 42,
       "independent_hospitals_count": 29,
-      "independent_unfunded_count": 4,
+      "independent_unfunded_count": 3,
       "rhtp_peer_sizing": {
         "cohort_label": "Colorado Critical Access Hospital RHTP awards",
-        "count": 23,
+        "count": 24,
         "min_usd": 237015,
-        "median_usd": 2180298,
+        "median_usd": 2137352,
         "max_usd": 7747490
       },
       "signals": [
@@ -440,8 +440,8 @@
           "signal_id": "sig-co-subaward-cadence",
           "state": "CO",
           "category": "subaward_publication",
-          "headline": "28 of 42 tracked Colorado rural hospitals hold published facility awards",
-          "detail": "Public notices document 28 funded rural hospitals across Colorado; 4 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "29 of 42 tracked Colorado rural hospitals hold published facility awards",
+          "detail": "Public notices document 29 funded rural hospitals across Colorado; 3 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
           "source_url": "https://hcpf.colorado.gov/rural-health-transformation-program",
           "rule_id": "STATE-SUBAWARD-CADENCE"
@@ -608,7 +608,7 @@
       "slug": "florida",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/florida/",
       "lead_agency": "Florida AHCA",
-      "portal_url": "https://ahca.myflorida.com",
+      "portal_url": "https://ahca.myflorida.com/rural-health-transformation-program.html",
       "y1_alloc_m": 209.9,
       "y2_alloc_m": 203.8,
       "usa_oblig_m": 413.8,
@@ -639,7 +639,7 @@
           "headline": "Florida holds $203.8M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $413.8M across Year 1 ($209.9M) and Year 2 ($203.8M), administered by Florida AHCA.",
           "effective_date": "2026-12-22",
-          "source_url": "https://ahca.myflorida.com",
+          "source_url": "https://ahca.myflorida.com/rural-health-transformation-program.html",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -659,7 +659,7 @@
           "headline": "Florida tracked Year 1 spend deadline: September 30, 2027",
           "detail": "Florida AHCA administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://ahca.myflorida.com",
+          "source_url": "https://ahca.myflorida.com/rural-health-transformation-program.html",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
@@ -669,7 +669,7 @@
           "headline": "3 of 18 tracked Florida rural hospitals hold published facility awards",
           "detail": "Public notices document 3 funded rural hospitals across Florida; 7 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://ahca.myflorida.com",
+          "source_url": "https://ahca.myflorida.com/rural-health-transformation-program.html",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -824,7 +824,7 @@
       "slug": "iowa",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/iowa/",
       "lead_agency": "Iowa HHS",
-      "portal_url": "https://hhs.iowa.gov/initiatives/rural-health-transformation-rht",
+      "portal_url": "https://hhs.iowa.gov/initiatives/healthy-hometowns-iowas-rural-health-transformation-plan",
       "y1_alloc_m": 209.0,
       "y2_alloc_m": 216.0,
       "usa_oblig_m": 425.1,
@@ -855,7 +855,7 @@
           "headline": "Iowa holds $216.0M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $425.1M across Year 1 ($209.0M) and Year 2 ($216.0M), administered by Iowa HHS.",
           "effective_date": "2026-12-22",
-          "source_url": "https://hhs.iowa.gov/initiatives/rural-health-transformation-rht",
+          "source_url": "https://hhs.iowa.gov/initiatives/healthy-hometowns-iowas-rural-health-transformation-plan",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -875,7 +875,7 @@
           "headline": "Iowa tracked Year 1 spend deadline: September 30, 2027",
           "detail": "Iowa HHS administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://hhs.iowa.gov/initiatives/rural-health-transformation-rht",
+          "source_url": "https://hhs.iowa.gov/initiatives/healthy-hometowns-iowas-rural-health-transformation-plan",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
@@ -885,7 +885,7 @@
           "headline": "76 of 89 tracked Iowa rural hospitals hold published facility awards",
           "detail": "Public notices document 76 funded rural hospitals across Iowa; 1 independent rural hospital has no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://hhs.iowa.gov/initiatives/rural-health-transformation-rht",
+          "source_url": "https://hhs.iowa.gov/initiatives/healthy-hometowns-iowas-rural-health-transformation-plan",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -1427,7 +1427,7 @@
       "independent_hospitals_count": 0,
       "independent_unfunded_count": 0,
       "rhtp_peer_sizing": {
-        "cohort_label": "Maryland public rural hospital awards",
+        "cohort_label": "Maryland rural hospital RHTP awards",
         "count": 1,
         "min_usd": 1682177,
         "median_usd": 1682177,
@@ -1698,7 +1698,7 @@
       "slug": "missouri",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/missouri/",
       "lead_agency": "Missouri DSS",
-      "portal_url": "https://dss.mo.gov/mhd",
+      "portal_url": "https://dss.mo.gov/mhd/rural-health",
       "y1_alloc_m": 216.3,
       "y2_alloc_m": 218.6,
       "usa_oblig_m": 434.8,
@@ -1710,16 +1710,16 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 0,
+      "published_hospital_awards_count": 13,
       "total_hospitals_count": 48,
       "independent_hospitals_count": 24,
-      "independent_unfunded_count": 24,
+      "independent_unfunded_count": 13,
       "rhtp_peer_sizing": {
-        "cohort_label": "No verified in-state hospital subawards published yet in Missouri",
-        "count": 0,
-        "min_usd": null,
-        "median_usd": null,
-        "max_usd": null
+        "cohort_label": "Missouri Critical Access Hospital RHTP awards",
+        "count": 6,
+        "min_usd": 1700600,
+        "median_usd": 2034770,
+        "max_usd": 2337494
       },
       "signals": [
         {
@@ -1729,7 +1729,7 @@
           "headline": "Missouri holds $218.6M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $434.8M across Year 1 ($216.3M) and Year 2 ($218.6M), administered by Missouri DSS.",
           "effective_date": "2026-12-22",
-          "source_url": "https://dss.mo.gov/mhd",
+          "source_url": "https://dss.mo.gov/mhd/rural-health",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -1749,17 +1749,17 @@
           "headline": "Missouri tracked Year 1 spend deadline: September 30, 2027",
           "detail": "Missouri DSS administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://dss.mo.gov/mhd",
+          "source_url": "https://dss.mo.gov/mhd/rural-health",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
           "signal_id": "sig-mo-subaward-cadence",
           "state": "MO",
           "category": "subaward_publication",
-          "headline": "No facility-level rural hospital RHTP subawards published yet in Missouri",
-          "detail": "Public notices document 0 funded rural hospitals across Missouri; 24 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "13 of 48 tracked Missouri rural hospitals hold published facility awards",
+          "detail": "Public notices document 13 funded rural hospitals across Missouri; 13 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://dss.mo.gov/mhd",
+          "source_url": "https://dss.mo.gov/mhd/rural-health",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -1770,7 +1770,7 @@
       "slug": "mississippi",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/mississippi/",
       "lead_agency": "Mississippi MSDH",
-      "portal_url": "https://msdh.ms.gov/",
+      "portal_url": "https://mississippirhtp.com/",
       "y1_alloc_m": 205.4,
       "y2_alloc_m": 203.9,
       "usa_oblig_m": 410.6,
@@ -1782,16 +1782,16 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 16,
+      "published_hospital_awards_count": 24,
       "total_hospitals_count": 54,
       "independent_hospitals_count": 23,
-      "independent_unfunded_count": 11,
+      "independent_unfunded_count": 7,
       "rhtp_peer_sizing": {
-        "cohort_label": "Mississippi public rural hospital awards",
-        "count": 16,
-        "min_usd": 125790,
-        "median_usd": 625000,
-        "max_usd": 3785455
+        "cohort_label": "Mississippi Critical Access Hospital RHTP awards",
+        "count": 6,
+        "min_usd": 115742,
+        "median_usd": 408697,
+        "max_usd": 830000
       },
       "signals": [
         {
@@ -1801,7 +1801,7 @@
           "headline": "Mississippi holds $203.9M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $410.6M across Year 1 ($205.4M) and Year 2 ($203.9M), administered by Mississippi MSDH.",
           "effective_date": "2026-12-22",
-          "source_url": "https://msdh.ms.gov/",
+          "source_url": "https://mississippirhtp.com/",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -1821,17 +1821,17 @@
           "headline": "Mississippi tracked Year 1 spend deadline: September 30, 2027",
           "detail": "Mississippi MSDH administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://msdh.ms.gov/",
+          "source_url": "https://mississippirhtp.com/",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
           "signal_id": "sig-ms-subaward-cadence",
           "state": "MS",
           "category": "subaward_publication",
-          "headline": "16 of 54 tracked Mississippi rural hospitals hold published facility awards",
-          "detail": "Public notices document 16 funded rural hospitals across Mississippi; 11 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "24 of 54 tracked Mississippi rural hospitals hold published facility awards",
+          "detail": "Public notices document 24 funded rural hospitals across Mississippi; 7 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://msdh.ms.gov/",
+          "source_url": "https://mississippirhtp.com/",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -2706,7 +2706,7 @@
       "slug": "pennsylvania",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/pennsylvania/",
       "lead_agency": "Pennsylvania DHS",
-      "portal_url": "https://www.pa.gov/agencies/dhs.html",
+      "portal_url": "https://www.pa.gov/agencies/dhs",
       "y1_alloc_m": 193.4,
       "y2_alloc_m": 190.7,
       "usa_oblig_m": 384.0,
@@ -2737,7 +2737,7 @@
           "headline": "Pennsylvania holds $190.7M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $384.0M across Year 1 ($193.4M) and Year 2 ($190.7M), administered by Pennsylvania DHS.",
           "effective_date": "2026-12-22",
-          "source_url": "https://www.pa.gov/agencies/dhs.html",
+          "source_url": "https://www.pa.gov/agencies/dhs",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -2757,7 +2757,7 @@
           "headline": "Pennsylvania tracked Year 1 spend deadline: July 31, 2027",
           "detail": "Pennsylvania DHS administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-07-31",
-          "source_url": "https://www.pa.gov/agencies/dhs.html",
+          "source_url": "https://www.pa.gov/agencies/dhs",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
@@ -2767,7 +2767,7 @@
           "headline": "20 of 29 tracked Pennsylvania rural hospitals hold published facility awards",
           "detail": "Public notices document 20 funded rural hospitals across Pennsylvania; 1 independent rural hospital has no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://www.pa.gov/agencies/dhs.html",
+          "source_url": "https://www.pa.gov/agencies/dhs",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -2850,7 +2850,7 @@
       "slug": "south-carolina",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/south-carolina/",
       "lead_agency": "South Carolina SCDHHS",
-      "portal_url": "https://www.scdhhs.gov/RHTP",
+      "portal_url": "https://www.scdhhs.gov/rural-health-transformation-program-rhtp",
       "y1_alloc_m": 200.0,
       "y2_alloc_m": 196.0,
       "usa_oblig_m": 396.0,
@@ -2881,7 +2881,7 @@
           "headline": "South Carolina holds $196.0M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $396.0M across Year 1 ($200.0M) and Year 2 ($196.0M), administered by South Carolina SCDHHS.",
           "effective_date": "2026-12-22",
-          "source_url": "https://www.scdhhs.gov/RHTP",
+          "source_url": "https://www.scdhhs.gov/rural-health-transformation-program-rhtp",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -2901,7 +2901,7 @@
           "headline": "South Carolina tracked Year 1 spend deadline: September 30, 2027",
           "detail": "South Carolina SCDHHS administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://www.scdhhs.gov/RHTP",
+          "source_url": "https://www.scdhhs.gov/rural-health-transformation-program-rhtp",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
@@ -2911,7 +2911,7 @@
           "headline": "5 of 12 tracked South Carolina rural hospitals hold published facility awards",
           "detail": "Public notices document 5 funded rural hospitals across South Carolina; 0 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://www.scdhhs.gov/RHTP",
+          "source_url": "https://www.scdhhs.gov/rural-health-transformation-program-rhtp",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -3138,7 +3138,7 @@
       "slug": "utah",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/utah/",
       "lead_agency": "Utah DHHS",
-      "portal_url": "https://dhhs.utah.gov/ruralhealth",
+      "portal_url": "https://dhhs.utah.gov/ruralhealth/",
       "y1_alloc_m": 195.7,
       "y2_alloc_m": 191.9,
       "usa_oblig_m": 387.7,
@@ -3169,7 +3169,7 @@
           "headline": "Utah holds $191.9M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $387.7M across Year 1 ($195.7M) and Year 2 ($191.9M), administered by Utah DHHS.",
           "effective_date": "2026-12-22",
-          "source_url": "https://dhhs.utah.gov/ruralhealth",
+          "source_url": "https://dhhs.utah.gov/ruralhealth/",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -3189,7 +3189,7 @@
           "headline": "Utah tracked Year 1 spend deadline: September 30, 2027",
           "detail": "Utah DHHS administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://dhhs.utah.gov/ruralhealth",
+          "source_url": "https://dhhs.utah.gov/ruralhealth/",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
@@ -3199,7 +3199,7 @@
           "headline": "3 of 20 tracked Utah rural hospitals hold published facility awards",
           "detail": "Public notices document 3 funded rural hospitals across Utah; 6 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://dhhs.utah.gov/ruralhealth",
+          "source_url": "https://dhhs.utah.gov/ruralhealth/",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]
@@ -3448,16 +3448,16 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 0,
+      "published_hospital_awards_count": 21,
       "total_hospitals_count": 72,
       "independent_hospitals_count": 20,
-      "independent_unfunded_count": 20,
+      "independent_unfunded_count": 5,
       "rhtp_peer_sizing": {
-        "cohort_label": "No verified in-state hospital subawards published yet in Wisconsin",
-        "count": 0,
-        "min_usd": null,
-        "median_usd": null,
-        "max_usd": null
+        "cohort_label": "Wisconsin Critical Access Hospital RHTP awards",
+        "count": 19,
+        "min_usd": 61484,
+        "median_usd": 1000111,
+        "max_usd": 2154243
       },
       "signals": [
         {
@@ -3494,8 +3494,8 @@
           "signal_id": "sig-wi-subaward-cadence",
           "state": "WI",
           "category": "subaward_publication",
-          "headline": "No facility-level rural hospital RHTP subawards published yet in Wisconsin",
-          "detail": "Public notices document 0 funded rural hospitals across Wisconsin; 20 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "21 of 72 tracked Wisconsin rural hospitals hold published facility awards",
+          "detail": "Public notices document 21 funded rural hospitals across Wisconsin; 5 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
           "source_url": "https://www.dhs.wisconsin.gov/rhtp/index.htm",
           "rule_id": "STATE-SUBAWARD-CADENCE"
@@ -3580,7 +3580,7 @@
       "slug": "wyoming",
       "guide_url": "https://ruralhealthdesk.com/rhtp-guide/wyoming/",
       "lead_agency": "Wyoming Department of Health",
-      "portal_url": "https://health.wyo.gov/",
+      "portal_url": "https://health.wyo.gov/admin/rural-health-transformation-program/",
       "y1_alloc_m": 205.0,
       "y2_alloc_m": 207.2,
       "usa_oblig_m": 412.2,
@@ -3611,7 +3611,7 @@
           "headline": "Wyoming holds $207.2M Year 2 RHTP allocation",
           "detail": "Federal RHTP obligations total $412.2M across Year 1 ($205.0M) and Year 2 ($207.2M), administered by Wyoming Department of Health.",
           "effective_date": "2026-12-22",
-          "source_url": "https://health.wyo.gov/",
+          "source_url": "https://health.wyo.gov/admin/rural-health-transformation-program/",
           "rule_id": "RHTP-Y2-POOL"
         },
         {
@@ -3631,7 +3631,7 @@
           "headline": "Wyoming tracked Year 1 spend deadline: September 30, 2027",
           "detail": "Wyoming Department of Health administers subawards under 2 CFR Part 200 procurement and reporting requirements; confirm exact project period end dates in executed state subaward agreements.",
           "effective_date": "2027-09-30",
-          "source_url": "https://health.wyo.gov/",
+          "source_url": "https://health.wyo.gov/admin/rural-health-transformation-program/",
           "rule_id": "STATE-SPEND-WINDOW"
         },
         {
@@ -3641,7 +3641,7 @@
           "headline": "13 of 21 tracked Wyoming rural hospitals hold published facility awards",
           "detail": "Public notices document 13 funded rural hospitals across Wyoming; 4 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
-          "source_url": "https://health.wyo.gov/",
+          "source_url": "https://health.wyo.gov/admin/rural-health-transformation-program/",
           "rule_id": "STATE-SUBAWARD-CADENCE"
         }
       ]

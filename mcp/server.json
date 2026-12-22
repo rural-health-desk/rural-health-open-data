@@ -3,7 +3,7 @@
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
   "description": "Read-only US rural hospital, CMS HCRIS, HRSA, and 50-state RHTP funding public data MCP server.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -19,7 +19,7 @@
     "com.ruralhealthdesk/open-data": {
       "server_id": "rural-health-desk-open-data",
       "release_id": "2026-12-22",
-      "dataset_sha256": "b89e997c3f97664922b041a3b5046fed854d7d7e52946b14a74b419339be28bb",
+      "dataset_sha256": "0b758731d49e67498e017375a35bea27f262f79ae9c6f2c16cb4584dda998a99",
       "read_only": true,
       "authentication": {
         "required": false,

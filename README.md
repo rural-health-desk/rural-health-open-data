@@ -12,24 +12,25 @@ Built for rural hospital CFOs, healthcare CPAs, State Offices of Rural Health
 reproducible, cryptographically verified public numbers with zero login and
 zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22`, API/MCP v1.2.0)
+## Dataset Coverage (Release `2026-12-22`, API/MCP v1.2.1)
 
 - **50 US states** (`data/rhtp-50-state-summary.csv`,
   `warehouse/rhtp_states.parquet`): Year 1 and Year 2 RHTP allocations ($20.0B
   obligated), USAspending federal outlays, unspent share, filed subawards
-  (`TX: 333`, `AK: 239`), lead agencies, portals, and spend windows.
+  (`TX: 333`, `AK: 239`), funded hospital counts across 36 states (including
+  newly added `WI: 21` and `MO: 13`), lead agencies, portals, and spend windows.
 - **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`,
   `warehouse/rural_hospitals.parquet`): CMS HCRIS Form 2552-10 fiscal-year
   metrics (operating margin, days cash, net patient revenue, contract labor),
   EHR vendor, URL slug, HRSA HPSA/MUA designations, Critical Access Hospital
-  and independence flags, and verified public facility award totals across 643
-  funded hospitals (all 1,196 unmatched hospitals preserve strict blank / SQL
+  and independence flags, and verified public facility award totals across 687
+  funded hospitals (all 1,152 unmatched hospitals preserve strict blank / SQL
   `NULL` for `total_verified_facility_awards_usd`, never `0`).
-- **1,229 verified public award actions** (`data/rhtp-award-actions.csv`,
+- **1,287 verified public award actions** (`data/rhtp-award-actions.csv`,
   `warehouse/rhtp_award_actions.parquet`): 100% source-URL verified facility
-  and system awards (`1,229 / 1,229` direct source URLs, `0` Alaska Letters of
+  and system awards (`1,287 / 1,287` direct source URLs, `0` Alaska Letters of
   Interest, `0` Oregon pending notices, and `0` unverified spend-by
-  assumptions), including 740 legal-entity alias matches across 388 hospitals
+  assumptions), including 780 legal-entity alias matches across 416 hospitals
   (county hospital districts, health service districts, and hospital
   foundations).
 - **204 state-level RHTP signals** (`data/state-signals.json`,
@@ -38,18 +39,18 @@ zero vendor lock-in.
 - **Worker API snapshot and immutable manifest** (`data/rhd-worker-snapshot.json`,
   `data/release-manifest.json`): Exact byte counts and SHA-256 digests for every
   file in the release (`worker_snapshot_sha256`:
-  `b89e997c3f97664922b041a3b5046fed854d7d7e52946b14a74b419339be28bb`).
+  `0b758731d49e67498e017375a35bea27f262f79ae9c6f2c16cb4584dda998a99`).
 
 ## Apache Parquet and DuckDB Quickstart
 
-Four ZSTD-compressed Apache Parquet tables (~203 KB total) are shipped directly
+Four ZSTD-compressed Apache Parquet tables (~207 KB total) are shipped directly
 in `warehouse/` for instant columnar queries in DuckDB, PyArrow, Polars, or
 Pandas without a build step:
 
 | Parquet Table | Rows | Columns | Size |
 | :--- | ---: | ---: | ---: |
 | `warehouse/rural_hospitals.parquet` | 1,839 | 30 | ~128 KB |
-| `warehouse/rhtp_award_actions.parquet` | 1,229 | 20 | ~57 KB |
+| `warehouse/rhtp_award_actions.parquet` | 1,287 | 20 | ~60 KB |
 | `warehouse/rhtp_states.parquet` | 50 | 17 | ~7 KB |
 | `warehouse/state_signals.parquet` | 204 | 10 | ~12 KB |
 
@@ -107,7 +108,7 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/04_unfunded_independent_cahs.sql` | SORHs, Hospital Leaders | Independent Critical Access Hospitals with no public award located through 2026-12-22, ranked by state Year 2 pool and CMS financial indicators. |
 | `queries/05_replay_api_receipt.sql` | Engineers, Journalists | Template for replaying any `receipt.equivalent_sql` returned by the live public REST or MCP API. |
 
-## Public Read-Only REST API and MCP v1.2.0 Server
+## Public Read-Only REST API and MCP v1.2.1 Server
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -122,7 +123,7 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
 
-### Key REST Endpoints (v1.2.0)
+### Key REST Endpoints (v1.2.1)
 
 - `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
 - `GET /v1/states`, `GET /v1/states/{code}`, `GET /v1/states/{code}/benchmark`
@@ -132,7 +133,7 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - `GET /v1/national-benchmarks?cah_only=true&independent_only=true`
 - `GET /v1/signals`
 
-### MCP v1.2.0 Read-Only Tools (9 Tools, Zero Auth)
+### MCP v1.2.1 Read-Only Tools (9 Tools, Zero Auth)
 
 | Tool | Read-Only | Purpose |
 | :--- | :---: | :--- |

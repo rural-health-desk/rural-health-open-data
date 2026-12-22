@@ -3,6 +3,24 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [1.2.1] - Release `2026-12-22`
+
+### Changed
+- **Expanded 7-State Merged Public Release (`data/`, `warehouse/*.parquet`):**
+  Synced the expanded public release bundle (`worker_snapshot_sha256`:
+  `0b758731d49e67498e017375a35bea27f262f79ae9c6f2c16cb4584dda998a99`) covering
+  **687 funded rural hospitals across 36 states** (`1,152` unmatched hospitals
+  preserving strict blank / SQL `NULL`) and **1,287 verified public award
+  actions** (`1,287 / 1,287` direct source URLs, `780` legal-entity alias
+  matches across `416` hospitals), including newly added awards in Wisconsin
+  (`21` funded hospitals) and Missouri (`13` funded hospitals) alongside SC,
+  MS, AR, CO, and MD updates.
+- **Rebuilt Apache Parquet Warehouse & CI Assertions:** Rebuilt all 4 ZSTD
+  Parquet files (`~207 KB` total), updated `mcp/server.json` to version
+  `1.2.1`, updated `.github/workflows/verify-release.yml` pre-rebuild Parquet
+  assertions, and updated all 4 national benchmark cohorts in
+  `tests/test_receipt_replay.py` verified natively in DuckDB 2.0.1.
+
 ## [1.2.0] - Release `2026-12-22`
 
 ### Added
