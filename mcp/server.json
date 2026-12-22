@@ -3,7 +3,7 @@
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
   "description": "Read-only US rural hospital, CMS HCRIS, HRSA, and 50-state RHTP funding public data MCP server.",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -19,7 +19,7 @@
     "com.ruralhealthdesk/open-data": {
       "server_id": "rural-health-desk-open-data",
       "release_id": "2026-12-22",
-      "dataset_sha256": "0cc3eda0afd84051602fa1ab9365b4c6380bab0f1df63fbfeca385eb45877a7a",
+      "dataset_sha256": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba",
       "read_only": true,
       "authentication": {
         "required": false,
@@ -83,6 +83,11 @@
           "name": "get_national_benchmarks",
           "readOnlyHint": true,
           "description": "Compute national 50-state rural hospital cohort benchmarks with optional CAH and independent filters, including hospital/funded/unmatched counts, states with funded facilities, verified facility award min/p25/median/p75/max/total, CMS HCRIS medians, and replayable DuckDB CSV SQL using QUANTILE_CONT and COUNT(*) FILTER."
+        },
+        {
+          "name": "check_budget_shift",
+          "readOnlyHint": true,
+          "description": "Evaluate cumulative direct-cost budget transfers on an individual executed award using exact integer-cent arithmetic against 2 CFR 200.308(i) (10.00% threshold above the $350,000.00 SAT) and stricter state pass-through limits, plus optional line-item screening for $15,000 MPT, $25,000 SAM.gov exclusions, $10,000 2 CFR 200.313 equipment tagging, state food disallowance rules, and barred CMS RHTP Category J scope keywords."
         }
       ],
       "resources": [

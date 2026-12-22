@@ -3,7 +3,7 @@
 <a href="https://github.com/rural-health-desk/rural-health-open-data/actions/workflows/verify-release.yml"><img src="https://github.com/rural-health-desk/rural-health-open-data/actions/workflows/verify-release.yml/badge.svg" alt="Verify Open Data Release" /></a>
 
 Native Apache Parquet tables, DuckDB and SQLite local warehouse builders,
-cryptographically verified release files, and drop-in MCP v1.2 client
+cryptographically verified release files, and drop-in MCP v1.3 client
 configurations for the **Rural Health Desk** public rural hospital and Rural
 Health Transformation Program (RHTP) dataset.
 
@@ -12,27 +12,28 @@ Built for rural hospital CFOs, healthcare CPAs, State Offices of Rural Health
 reproducible, cryptographically verified public numbers with zero login and
 zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22`, API/MCP v1.2.1)
+## Dataset Coverage (Release `2026-12-22`, API/MCP v1.3.0)
 
 - **50 US states** (`data/rhtp-50-state-summary.csv`,
   `warehouse/rhtp_states.parquet`): Year 1 and Year 2 RHTP allocations ($20.0B
   obligated), USAspending federal outlays, unspent share, filed subawards
   (`TX: 333`, `AK: 239`), funded hospital counts across 35 states (including
-  `WI: 21`, `WY: 17`, and `MO: 13`), lead agencies, portals, and spend windows.
+  Wave-2 Georgia GREAT Health Year 1 Annual Report `GA: 51`, `WI: 21`,
+  `WY: 17`, and `MO: 13`), lead agencies, portals, and spend windows.
 - **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`,
   `warehouse/rural_hospitals.parquet`): CMS HCRIS Form 2552-10 fiscal-year
   metrics (operating margin, days cash, net patient revenue, contract labor),
   EHR vendor, URL slug, HRSA HPSA/MUA designations, Critical Access Hospital
-  and independence flags, and verified public facility award totals across 682
-  funded hospitals ($1,132,721,207 total verified facility awards, 359 at
-  $1M+, 427 independent funded; all 1,157 unmatched hospitals preserve strict
+  and independence flags, and verified public facility award totals across 683
+  funded hospitals ($1,146,843,187 total verified facility awards, 368 at
+  $1M+, 427 independent funded; all 1,156 unmatched hospitals preserve strict
   blank / SQL `NULL` for `total_verified_facility_awards_usd`, never `0`).
-- **1,281 verified public award actions** (`data/rhtp-award-actions.csv`,
+- **1,277 verified public award actions** (`data/rhtp-award-actions.csv`,
   `warehouse/rhtp_award_actions.parquet`): 100% source-URL verified facility
-  and system awards (`1,281 / 1,281` direct source URLs, `0` Alaska Letters of
+  and system awards (`1,277 / 1,277` direct source URLs, `0` Alaska Letters of
   Interest, `0` Oregon pending notices, `0` Michigan CMS-review-contingent
-  entries, and `0` unverified spend-by assumptions), including 780 legal-entity
-  alias matches across 413 hospitals (county hospital districts, health service
+  entries, and `0` unverified spend-by assumptions), including 790 legal-entity
+  alias matches across 424 hospitals (county hospital districts, health service
   districts, and hospital foundations).
 - **204 state-level RHTP signals** (`data/state-signals.json`,
   `warehouse/state_signals.parquet`): State funding windows, outlay pace
@@ -40,18 +41,18 @@ zero vendor lock-in.
 - **Worker API snapshot and immutable manifest** (`data/rhd-worker-snapshot.json`,
   `data/release-manifest.json`): Exact byte counts and SHA-256 digests for every
   file in the release (`worker_snapshot_sha256`:
-  `0cc3eda0afd84051602fa1ab9365b4c6380bab0f1df63fbfeca385eb45877a7a`).
+  `cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba`).
 
 ## Apache Parquet and DuckDB Quickstart
 
-Four ZSTD-compressed Apache Parquet tables (~206 KB total) are shipped directly
+Four ZSTD-compressed Apache Parquet tables (~207 KB total) are shipped directly
 in `warehouse/` for instant columnar queries in DuckDB, PyArrow, Polars, or
 Pandas without a build step:
 
 | Parquet Table | Rows | Columns | Size |
 | :--- | ---: | ---: | ---: |
 | `warehouse/rural_hospitals.parquet` | 1,839 | 30 | ~128 KB |
-| `warehouse/rhtp_award_actions.parquet` | 1,281 | 20 | ~60 KB |
+| `warehouse/rhtp_award_actions.parquet` | 1,277 | 20 | ~60 KB |
 | `warehouse/rhtp_states.parquet` | 50 | 17 | ~7 KB |
 | `warehouse/state_signals.parquet` | 204 | 10 | ~12 KB |
 
@@ -109,7 +110,7 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/04_unfunded_independent_cahs.sql` | SORHs, Hospital Leaders | Independent Critical Access Hospitals with no public award located through 2026-12-22, ranked by state Year 2 pool and CMS financial indicators. |
 | `queries/05_replay_api_receipt.sql` | Engineers, Journalists | Template for replaying any `receipt.equivalent_sql` returned by the live public REST or MCP API. |
 
-## Public Read-Only REST API and MCP v1.2.1 Server
+## Public Read-Only REST API and MCP v1.3.0 Server
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -117,6 +118,7 @@ Every response from the live public API includes a `receipt` object with
 natively in DuckDB against the immutable CSVs in `data/`.
 
 - **Open Data Portal:** `https://ruralhealthdesk.com/open-data/`
+- **Budget Shift Calculator (Tool #4):** `https://ruralhealthdesk.com/tools/budget-shift-calculator/`
 - **REST API Base URL:** `https://rhd-open-data.jbrilliant97.workers.dev`
 - **API Docs Redirect:** `https://rhd-open-data.jbrilliant97.workers.dev/docs`
 - **OpenAPI Spec:** `https://rhd-open-data.jbrilliant97.workers.dev/v1/openapi.json`
@@ -124,7 +126,7 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
 
-### Key REST Endpoints (v1.2.1)
+### Key REST Endpoints (v1.3.0)
 
 - `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
 - `GET /v1/states`, `GET /v1/states/{code}`, `GET /v1/states/{code}/benchmark`
@@ -132,9 +134,10 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - `GET /v1/procurement-check?amount_usd=75000&state=KS&purchase_type=clinical_equipment`
 - `GET /v1/eligibility-check?state=KS&is_cah=true&is_independent=true`
 - `GET /v1/national-benchmarks?cah_only=true&independent_only=true`
+- `GET /v1/budget-shift-check` (2 CFR 200.308(i) 10% cumulative budget-shift evaluator)
 - `GET /v1/signals`
 
-### MCP v1.2.1 Read-Only Tools (9 Tools, Zero Auth)
+### MCP v1.3.0 Read-Only Tools (10 Tools, Zero Auth)
 
 | Tool | Read-Only | Purpose |
 | :--- | :---: | :--- |
@@ -147,6 +150,7 @@ natively in DuckDB against the immutable CSVs in `data/`.
 | `get_state_peer_benchmark` | Yes | State cohort peer benchmarks (funded/unmatched counts, award min/median/max, median CMS operating margin, days cash, contract labor, top 5 awards) with replayable DuckDB CSV SQL. |
 | `check_grant_eligibility` | Yes | Evaluate rural hospital grant track eligibility across CMS RHTP, HRSA Flex / SHIP, HRSA Rural Health Network / RCORP, and USDA Rural Development Community Facilities with statutory cap flags and top 5 in-state peer winners. |
 | `get_national_benchmarks` | Yes | National 50-state rural hospital cohort benchmarks with optional CAH and independent filters (counts, funded states, award min/p25/median/p75/max/total, CMS HCRIS medians) with replayable DuckDB CSV SQL. |
+| `check_budget_shift` | Yes | Evaluate cumulative direct-cost budget transfers on an executed award using integer-cent arithmetic against 2 CFR 200.308(i) (10.00% above $350,000 SAT) and stricter state limits, plus line-item screening for MPT, SAM.gov exclusions, equipment tagging, state food rules, and barred Category J keywords. |
 
 Read-only MCP resources: `rhd://summary`, `rhd://states`,
 `rhd://statutory-rules`, `rhd://corrections`, and `rhd://changelog`.

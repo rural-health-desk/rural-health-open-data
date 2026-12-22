@@ -3,6 +3,28 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [1.3.0] - Release `2026-12-22`
+
+### Added
+- **Wave-2 Georgia GREAT Health Year 1 Annual Report Merge (`data/`, `warehouse/*.parquet`):**
+  Synced the locked `v1.3.0` snapshot (`worker_snapshot_sha256`:
+  `cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba`) covering
+  **683 funded rural hospitals across 35 states** (`$1,146,843,187` total
+  verified facility awards, `368` at `$1M+`, `427` independent funded, `1,156`
+  unmatched preserving strict blank / SQL `NULL`, `GA: 51` funded across 54 GA
+  rural hospitals totaling `$54,080,165`) and **1,277 verified public award
+  actions** (`1,277 / 1,277` direct source URLs, `790` legal-entity alias
+  matches across `424` hospitals).
+- **API and MCP v1.3.0 Budget Shift Evaluator (`mcp/server.json`, `README.md`):**
+  Updated `mcp/server.json` to version `1.3.0`, adding Tool #10
+  `check_budget_shift` (10 read-only MCP tools, 5 resources), documenting
+  `GET /v1/budget-shift-check` and Tool #4
+  (`https://ruralhealthdesk.com/tools/budget-shift-calculator/`).
+- **Rebuilt Parquet Warehouse & Parity Tests:** Rebuilt all 4 ZSTD Parquet
+  files (`~207 KB` total), updated `.github/workflows/verify-release.yml`
+  (`1,277` actions, `1,156` strict-NULL unmatched), and verified all 4 national
+  benchmark cohorts in DuckDB 2.0.1 with zero mismatches against `rhd-open-data`.
+
 ## [1.2.1] - Release `2026-12-22`
 
 ### Changed

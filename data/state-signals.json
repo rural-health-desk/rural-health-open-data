@@ -692,16 +692,16 @@
       "spend_deadline_is_past": false,
       "barred_rules": "Under P.L. 119-21 (Sec. 71401), CMS RHTP program terms, and 2 CFR Part 200: new ground-up construction, supplanting existing funding sources, and prohibited telecom vendors (2 CFR 200.216) are barred. Program budget-period caps limit full EHR replacement to 5 percent, state administrative costs to 10 percent, direct provider payments to 15 percent, and facility renovations or infrastructure to 20 percent.",
       "state_food_rule": "",
-      "published_hospital_awards_count": 50,
+      "published_hospital_awards_count": 51,
       "total_hospitals_count": 54,
       "independent_hospitals_count": 22,
       "independent_unfunded_count": 0,
       "rhtp_peer_sizing": {
         "cohort_label": "Georgia public rural hospital awards",
-        "count": 50,
-        "min_usd": 356465,
+        "count": 51,
+        "min_usd": 750000,
         "median_usd": 750000,
-        "max_usd": 1819395
+        "max_usd": 3250000
       },
       "signals": [
         {
@@ -738,8 +738,8 @@
           "signal_id": "sig-ga-subaward-cadence",
           "state": "GA",
           "category": "subaward_publication",
-          "headline": "50 of 54 tracked Georgia rural hospitals hold published facility awards",
-          "detail": "Public notices document 50 funded rural hospitals across Georgia; 0 independent rural hospitals have no published facility award through 2026-12-22.",
+          "headline": "51 of 54 tracked Georgia rural hospitals hold published facility awards",
+          "detail": "Public notices document 51 funded rural hospitals across Georgia; 0 independent rural hospitals have no published facility award through 2026-12-22.",
           "effective_date": "2026-12-22",
           "source_url": "https://greathealth.georgia.gov",
           "rule_id": "STATE-SUBAWARD-CADENCE"
