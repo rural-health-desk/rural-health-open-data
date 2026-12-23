@@ -865,7 +865,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "1.6.0"
+    assert server_cfg["version"] == "1.7.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url
@@ -895,6 +895,7 @@ def test_mcp_configs_valid() -> None:
         "check_pbc_readiness",
         "match_hospital_grants",
         "get_hospital_quality_and_capital",
+        "get_hospital_service_deserts_and_foundations",
     ]
     assert len(meta["prompts"]) == 5
     assert len(meta["resources"]) == 5

@@ -575,6 +575,8 @@ def _build_optional_duckdb_or_parquet(
             "rhtp_award_actions.parquet",
             "rhtp_states.parquet",
             "state_signals.parquet",
+            "hospital_service_line_deserts.parquet",
+            "hospital_supporting_foundations.parquet",
         ):
             p = warehouse_dir / name
             if p.is_file():

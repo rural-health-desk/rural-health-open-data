@@ -3,6 +3,13 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [1.7.0] - Release `2026-12-22-v2` Core + v5 Supplements (API/MCP v1.8.0)
+
+### Added
+- **10-Layer Apache Parquet Extensions (`warehouse/`, `data/supplements/`):** Added two strictly zero-PII ZSTD-compressed Apache Parquet tables (`hospital_service_line_deserts.parquet`, 1,839 rows with exact SQL `NULL` preservation on the 6 unreported CMS Q3 2026 POS rows; `hospital_supporting_foundations.parquet`, 640 linked entity-level foundation rows across 570 hospitals with zero officer names, compensation, or internal outreach flags) plus reproducible CSV supplements and updated `supplements-manifest.json` (`6` files) while preserving exact Release `2026-12-22-v2` core SHA parity (`4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`).
+- **MCP Tool #17 (`get_hospital_service_deserts_and_foundations`) and REST Endpoint (`/v1/hospitals/{id}/service-lines`):** Synchronized `mcp/server.json` (17 read-only tools), `mcp/openapi-chatgpt.json` (OpenAPI 3.1.0, API v1.8.0), CI verification across all 6 Parquet tables, and **50/50 State Year 2 RFA Prep Guides**.
+- **Edge Cold-Start Optimization (`rhd-open-data` v1.8.0):** Moved bundled public datasets into lazy-parsed Cloudflare Workers Text modules with compact columnar encoding, cutting Worker startup from `82 ms` to `6 ms`.
+
 ## [1.6.0] - Release `2026-12-22-v2` (API/MCP v1.7.0)
 
 ### Added

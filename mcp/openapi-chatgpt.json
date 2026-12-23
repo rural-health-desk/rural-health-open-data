@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Rural Health Desk Open Data API",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "summary": "Read-only public REST API and Streamable HTTP MCP server for US rural hospital, RHTP, and 2 CFR Part 200 reference datasets.",
     "description": "Serves immutable public-record snapshots compiled from CMS HCRIS Form 2552-10 cost reports, HRSA Data Warehouse shortage designations, USAspending.gov obligation and outlay records, state RHTP agency notices, and deterministic 2 CFR Part 200 / P.L. 119-21 compliance references. Strictly read-only, hospital-side, and free of executive PII. Informational public-record synthesis only. Not a CPA audit opinion or legal advice.",
     "license": {
@@ -124,7 +124,7 @@
                     },
                     "version": {
                       "type": "string",
-                      "example": "1.7.0"
+                      "example": "1.8.0"
                     },
                     "read_only": {
                       "type": "boolean"
@@ -697,6 +697,69 @@
                     "data": {
                       "type": "object",
                       "description": "Hospital quality and capital signals",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid hospital identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Hospital not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/hospitals/{id}/service-lines": {
+      "get": {
+        "operationId": "getHospitalServiceDesertsAndFoundations",
+        "summary": "Retrieve null-safe CMS Q3 2026 POS service-line gaps and zero-PII supporting hospital foundations",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "010007"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entity-level zero-PII CMS Q3 2026 POS service-line gaps and IRS EO BMF/SOI 990 supporting foundations with SHA-256 receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Hospital service-line profile and supporting foundations",
                       "additionalProperties": true
                     }
                   }
@@ -2071,7 +2134,7 @@
           },
           "version": {
             "type": "string",
-            "example": "1.7.0"
+            "example": "1.8.0"
           },
           "endpoint": {
             "type": "string",
@@ -2687,7 +2750,7 @@
         "properties": {
           "current_version": {
             "type": "string",
-            "example": "1.7.0"
+            "example": "1.8.0"
           },
           "current_release_id": {
             "type": "string",

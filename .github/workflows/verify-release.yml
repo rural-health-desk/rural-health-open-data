@@ -43,6 +43,8 @@ jobs:
               'rhtp_award_actions.parquet': 1435,
               'rhtp_states.parquet': 50,
               'state_signals.parquet': 204,
+              'hospital_service_line_deserts.parquet': 1839,
+              'hospital_supporting_foundations.parquet': 640,
           }
           con = duckdb.connect()
           for fname, exp_rows in expected.items():
@@ -64,7 +66,7 @@ jobs:
           python scripts/build_warehouse.py --out-dir /tmp/ci-warehouse
           python -c "
           import pathlib, pyarrow.parquet as pq
-          for fname in ('rural_hospitals.parquet', 'rhtp_award_actions.parquet', 'rhtp_states.parquet', 'state_signals.parquet'):
+          for fname in ('rural_hospitals.parquet', 'rhtp_award_actions.parquet', 'rhtp_states.parquet', 'state_signals.parquet', 'hospital_service_line_deserts.parquet', 'hospital_supporting_foundations.parquet'):
               committed = pq.read_table(pathlib.Path('warehouse', fname))
               rebuilt = pq.read_table(pathlib.Path('/tmp/ci-warehouse', fname))
               assert committed.num_rows == rebuilt.num_rows, f'Row count mismatch for {fname}'

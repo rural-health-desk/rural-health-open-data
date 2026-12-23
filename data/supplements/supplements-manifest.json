@@ -24,6 +24,16 @@
       "bytes": 19590,
       "sha256": "d35776335cb4ff5ffbeb6c32a79dca2fc0ebf1531ccc62cab40ae40a76b08923",
       "source_note": "Factory 1 verified 2027 multi-grant funding calendar (84 rows, Grants.gov + RHTP + USDA + FCC)"
+    },
+    "hospital_service_line_deserts.csv": {
+      "bytes": 844433,
+      "sha256": "98ac11ae0749b193d70da46ae621987e3579ca7894099147c2726469102dc3ad",
+      "source_note": "Release 2026-12-22-v5 CMS Q3 2026 POS service-line capabilities and care-desert indicators (1,839 rows, 6 unreported POS rows strictly null, zero internal flags)"
+    },
+    "hospital_supporting_foundations.csv": {
+      "bytes": 123956,
+      "sha256": "5bdc9c7fb759044662a9bf282da9f92301f1482f1a3726727a9811934939d1de",
+      "source_note": "Release 2026-12-22-v5 entity-level zero-PII IRS EO BMF and SOI Form 990 supporting hospital foundations (640 linked rows across 570 hospitals, zero officer names or compensation)"
     }
   }
 }

@@ -1,4 +1,4 @@
-"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v1.7.0) and toolkit v1.6.0.
+"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v1.8.0) and toolkit v1.7.0.
 
 Uses only the Python standard library (urllib.request and json).
 Run live against the Cloudflare Worker:
@@ -17,7 +17,7 @@ import urllib.request
 from typing import Any
 
 BASE_URL = "https://rhd-open-data.jbrilliant97.workers.dev"
-USER_AGENT = "rural-health-open-data-quickstart/1.6.0"
+USER_AGENT = "rural-health-open-data-quickstart/1.7.0"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -58,13 +58,13 @@ def run_selftest() -> int:
     server = json.loads(server_path.read_text(encoding="utf-8"))
     openapi = json.loads(openapi_path.read_text(encoding="utf-8"))
 
-    assert server["version"] == "1.6.0"
-    assert openapi["info"]["version"] == "1.7.0"
+    assert server["version"] == "1.7.0"
+    assert openapi["info"]["version"] == "1.8.0"
     assert (
         server["_meta"]["com.ruralhealthdesk/open-data"]["dataset_sha256"]
         == manifest["worker_snapshot_sha256"]
     )
-    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]) == 16
+    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]) == 17
     assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["prompts"]) == 5
     print(
         json.dumps(

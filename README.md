@@ -4,7 +4,7 @@
 
 Native Apache Parquet tables, DuckDB and SQLite local warehouse builders,
 cryptographically verified release files, runnable Python and SQL toolkits, and
-drop-in MCP client configurations (16 read-only tools) for the **Rural Health Desk** public
+drop-in MCP client configurations (17 read-only tools) for the **Rural Health Desk** public
 rural hospital, Rural Health Transformation Program (RHTP), and `2 CFR Part 200`
 reference dataset.
 
@@ -13,7 +13,7 @@ Built for rural hospital CFOs, healthcare CPAs, State Offices of Rural Health
 assistants who require reproducible, cryptographically verified public figures
 with zero login and zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22-v2`, Toolkit v1.6.0, API/MCP v1.7.0)
+## Dataset Coverage (Release `2026-12-22-v2`, Toolkit v1.7.0, API/MCP v1.8.0)
 
 - **50 US states** (`data/rhtp-50-state-summary.csv`,
   `warehouse/rhtp_states.parquet`): Year 1 and Year 2 RHTP allocations ($20.0B
@@ -40,15 +40,17 @@ with zero login and zero vendor lock-in.
 - **204 state-level RHTP signals** (`data/state-signals.json`,
   `warehouse/state_signals.parquet`): State funding windows, outlay pace
   indicators, statutory cap summaries, and cohort sizing.
-- **Live v1.7.0 reference datasets & public hub:** 164-opportunity 2027 multi-grant
+- **Live v1.8.0 reference datasets & public hub:** 164-opportunity 2027 multi-grant
   funding calendar with county-exact Regional Commissions (`GET /v1/multi-grant-match`),
   85-opportunity federal/state deadline feed (`GET /v1/grant-deadlines`),
   CMS Care Compare quality and HCRIS plant-age/RHC capital endpoint
-  (`GET /v1/hospitals/{id}/quality-capital`), canonical 6-folder, 23-item rural CAH
-  Single Audit PBC crosswalk across 7 CPA audit firms
+  (`GET /v1/hospitals/{id}/quality-capital`), CMS Q3 2026 POS service-line gaps and
+  entity-level zero-PII supporting hospital foundations (`GET /v1/hospitals/{id}/service-lines`,
+  also shipped as two Apache Parquet tables in `warehouse/`), canonical 6-folder,
+  23-item rural CAH Single Audit PBC crosswalk across 7 CPA audit firms
   (`GET /v1/compliance/pbc-crosswalk`), and interactive readiness scorer
   (`GET /v1/compliance/pbc-readiness`, `no-store`, zero retention). Companion
-  public portal at `ruralhealthdesk.com` publishes **50 State Year 2 RFA Prep Guides**
+  public portal at `ruralhealthdesk.com` publishes **50/50 State Year 2 RFA Prep Guides**
   and **7 zero-GA CFO browser tools**.
 - **Worker API snapshot and immutable manifest** (`data/rhd-worker-snapshot.json`,
   `data/release-manifest.json`): Exact byte counts and SHA-256 digests for every
@@ -61,7 +63,7 @@ citation standards.
 
 ## Apache Parquet and DuckDB Quickstart
 
-Four ZSTD-compressed Apache Parquet tables (~207 KB total) are shipped directly
+Six ZSTD-compressed Apache Parquet tables (~375 KB total) are shipped directly
 in `warehouse/` for instant columnar queries in DuckDB, PyArrow, Polars, or
 Pandas without a build step:
 
@@ -71,6 +73,8 @@ Pandas without a build step:
 | `warehouse/rhtp_award_actions.parquet` | 1,435 | 20 | ~66 KB |
 | `warehouse/rhtp_states.parquet` | 50 | 17 | ~7 KB |
 | `warehouse/state_signals.parquet` | 204 | 10 | ~12 KB |
+| `warehouse/hospital_service_line_deserts.parquet` | 1,839 | 52 | ~120 KB |
+| `warehouse/hospital_supporting_foundations.parquet` | 640 | 24 | ~45 KB |
 
 ```bash
 pip install -r requirements.txt
@@ -112,7 +116,7 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/07_year2_rfa_urgent_targets.sql` | Hospital Leaders, SORHs | Unfunded independent CAHs across MO, WY, MS, CO, and KS ranked by Year 2 pool, HPSA score, and operating margin. |
 | `queries/08_state_peer_benchmarks.sql` | Associations, Analysts | 50-state rural hospital peer benchmarks with funded vs. unmatched counts, award ranges, and CMS metric averages. |
 
-## Public Read-Only REST API and MCP v1.7.0 Server (Toolkit v1.6.0)
+## Public Read-Only REST API and MCP v1.8.0 Server (Toolkit v1.7.0)
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -126,11 +130,11 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
 
-### REST Endpoints (v1.7.0)
+### REST Endpoints (v1.8.0)
 
 - `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
 - `GET /v1/states`, `GET /v1/states/{code}`, `GET /v1/states/{code}/benchmark`
-- `GET /v1/hospitals`, `GET /v1/hospitals/{id}`, `GET /v1/hospitals/{id}/quality-capital`, `GET /v1/compare?ccns=...` (2 to 5 hospitals, `no-store`)
+- `GET /v1/hospitals`, `GET /v1/hospitals/{id}`, `GET /v1/hospitals/{id}/quality-capital`, `GET /v1/hospitals/{id}/service-lines`, `GET /v1/compare?ccns=...` (2 to 5 hospitals, `no-store`)
 - `GET /v1/multi-grant-match` (164-opportunity 2027 catalog, county-exact Regional Commissions, `no-store`)
 - `GET /v1/grant-deadlines` (filterable 85-opportunity 2027 funding calendar, `no-store`)
 - `GET /v1/compliance/pbc-crosswalk` (canonical 6-folder, 23-item CAH Single Audit PBC crosswalk, `no-store`)
@@ -140,9 +144,9 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - `GET /v1/eligibility-check`, `GET /v1/procurement-check` (`no-store`)
 - `GET /v1/national-benchmarks`, `GET /v1/signals`, `GET /v1/supplements`
 
-### MCP v1.7.0 Read-Only Tools (16 Tools, All Annotated Read-Only)
+### MCP v1.8.0 Read-Only Tools (17 Tools, All Annotated Read-Only)
 
-All 16 tools declare `readOnlyHint: true`, `destructiveHint: false`,
+All 17 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 `idempotentHint: true`, and `openWorldHint: false`.
 
 | Tool | Purpose |
@@ -163,8 +167,9 @@ All 16 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 | `check_pbc_readiness` | Score folder-by-folder Single Audit readiness percentages and open gap lists (`no-store`, zero retention). |
 | `match_hospital_grants` | Match a hospital or state/county FIPS against the 164-opportunity 2027 Multi-Grant Catalog (`no-store`). |
 | `get_hospital_quality_and_capital` | Retrieve null-safe CMS Care Compare quality metrics and HCRIS plant-age, RHC, and swing-bed signals. |
+| `get_hospital_service_deserts_and_foundations` | Retrieve null-safe CMS Q3 2026 POS service-line gaps and zero-PII IRS Form 990 supporting hospital foundations. |
 
-### MCP v1.7.0 Workflow Prompts (5 Prompts)
+### MCP v1.8.0 Workflow Prompts (5 Prompts)
 
 - `hospital_executive_brief`: Board-ready factual brief for one rural hospital (`ccn_or_slug`).
 - `single_audit_risk_assessment`: `2 CFR 200.501` readiness and PBC crosswalk assessment (`ccn_or_slug`, optional `fiscal_year_spend_usd`).
@@ -179,7 +184,7 @@ Read-only MCP resources: `rhd://summary`, `rhd://states`,
 
 | Client | File |
 | :--- | :--- |
-| **Official MCP Registry Descriptor (v1.6.0 / API v1.7.0)** | `mcp/server.json` |
+| **Official MCP Registry Descriptor (v1.7.0 / API v1.8.0)** | `mcp/server.json` |
 | **Claude Desktop** | `mcp/claude-desktop.json` |
 | **Claude Code CLI** | `bash mcp/claude-code.sh` |
 | **Cursor** | `mcp/cursor-mcp.json` |

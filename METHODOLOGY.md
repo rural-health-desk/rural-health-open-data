@@ -1,6 +1,6 @@
 # Methodology and Regulatory Citation Standards
 
-Release: `2026-12-22-v2` | Toolkit Version: `1.6.0` | API Version: `1.7.0`
+Release: `2026-12-22-v2` (plus v5 supplements) | Toolkit Version: `1.7.0` | API Version: `1.8.0`
 
 Rural Health Desk publishes this open-data toolkit to give rural hospital CFOs, external CPA firms, State Offices of Rural Health (SORHs), hospital associations, researchers, journalists, and AI assistants a single verifiable public-record reference for rural hospital finance, federal funding, and `2 CFR Part 200` operational compliance.
 

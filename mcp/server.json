@@ -3,7 +3,7 @@
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
   "description": "Read-only US rural hospital, CMS HCRIS, HRSA, RHTP, and 2 CFR 200 public data MCP server.",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -22,7 +22,7 @@
       "dataset_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
       "grant_calendar_sha256": "e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f",
       "pbc_crosswalk_sha256": "f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2",
-      "api_version": "1.7.0",
+      "api_version": "1.8.0",
       "read_only": true,
       "authentication": {
         "required": false,
@@ -170,6 +170,14 @@
           "idempotentHint": true,
           "openWorldHint": false,
           "description": "Retrieve SHA-verified, strictly null-safe CMS Care Compare quality metrics (Star Rating, Birthing-Friendly, OP-18b ED median wait, SEP-1, HCAHPS, CEHRT, HRRP) and CMS HCRIS plant-age, provider-based RHC, and swing-bed capital signals."
+        },
+        {
+          "name": "get_hospital_service_deserts_and_foundations",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Retrieve SHA-verified, strictly null-safe CMS Q3 2026 POS service-line capabilities and care-desert flags (exact null preservation on the 6 unreported POS rows) plus entity-level zero-PII supporting hospital foundations (IRS EO BMF and SOI Form 990)."
         }
       ],
       "prompts": [
