@@ -1,0 +1,2595 @@
+{
+  "schema_version": "2.0.0",
+  "universe_release_id": "2026-12-23-universe-v1",
+  "hospital_baseline_release_id": "2026-12-22-v2",
+  "hospital_worker_snapshot_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
+  "as_of_date": "2026-12-23",
+  "license_data": "CC-BY-4.0",
+  "universe_sha256": "a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757",
+  "national_totals": {
+    "total_organizations": 6816,
+    "total_facilities_and_sites": 19542,
+    "total_funded_organizations": 3482,
+    "total_disclosed_funding_usd": 11956245192.65,
+    "total_single_audit_1m_organizations": 2159
+  },
+  "classes": {
+    "rural_hospitals": {
+      "org_count": 1839,
+      "funded_org_count": 763,
+      "disclosed_funding_usd": 1216367842.0,
+      "single_audit_1m_count": 397,
+      "states_represented": 47,
+      "independent_count": 860,
+      "cah_count": 1384,
+      "funded_states_count": 37
+    },
+    "fqhcs": {
+      "org_count": 1542,
+      "funded_org_count": 1289,
+      "disclosed_funding_usd": 6782255175.13,
+      "single_audit_1m_count": 1187,
+      "states_represented": 55,
+      "site_count": 11136
+    },
+    "rhcs": {
+      "org_count": 2449,
+      "funded_org_count": 444,
+      "disclosed_funding_usd": 1097089227.39,
+      "single_audit_1m_count": 219,
+      "states_represented": 46,
+      "site_count": 5581,
+      "provider_based_org_count": 1827,
+      "provider_based_clinic_count": 4292,
+      "independent_or_group_org_count": 622,
+      "independent_or_group_clinic_count": 1289,
+      "linked_rural_hospital_org_count": 460
+    },
+    "community_safety_net": {
+      "org_count": 986,
+      "funded_org_count": 986,
+      "disclosed_funding_usd": 2860532948.13,
+      "single_audit_1m_count": 356,
+      "states_represented": 49,
+      "by_subtype": {
+        "behavioral_health_cmhc": {
+          "org_count": 330,
+          "funded_org_count": 330,
+          "disclosed_funding_usd": 350089087.66,
+          "single_audit_1m_count": 98,
+          "states_represented": 46
+        },
+        "county_public_health": {
+          "org_count": 197,
+          "funded_org_count": 197,
+          "disclosed_funding_usd": 155616272.08,
+          "single_audit_1m_count": 45,
+          "states_represented": 26
+        },
+        "rural_ems_fire_medical": {
+          "org_count": 149,
+          "funded_org_count": 149,
+          "disclosed_funding_usd": 58333924.53,
+          "single_audit_1m_count": 12,
+          "states_represented": 29
+        },
+        "tribal_ihs_health": {
+          "org_count": 310,
+          "funded_org_count": 310,
+          "disclosed_funding_usd": 2296493663.86,
+          "single_audit_1m_count": 201,
+          "states_represented": 34
+        }
+      }
+    }
+  },
+  "hygiene_audit": {
+    "zero_personal_pii": true,
+    "zero_personal_emails": true,
+    "zero_service_prices": true,
+    "rhc_sole_proprietor_pii_excluded_orgs": 42,
+    "rhc_sole_proprietor_pii_excluded_sites": 45,
+    "rhc_sole_proprietor_remapped_to_institutional_dba": 88,
+    "optout_ledger_excluded_orgs": 3
+  },
+  "files": {
+    "rural_hospitals.parquet": {
+      "bytes": 128501,
+      "rows": 1839,
+      "sha256": "db778ad0f8f1bf87d9f1b165ff3de7ba8f2691dcf3ef09522d535b82cac89346"
+    },
+    "rural_fqhcs.parquet": {
+      "bytes": 87496,
+      "rows": 1542,
+      "sha256": "099872b65a2c7b517a467e1a7daaea5a8f362964feafc861649cf858b9cb6f87"
+    },
+    "rural_rhcs.parquet": {
+      "bytes": 122076,
+      "rows": 2449,
+      "sha256": "abb504fd6d376822c1447cdcfd9b38e16c0a2270c40d5ebd90fc586ac56a2acf"
+    },
+    "rural_safety_net_orgs.parquet": {
+      "bytes": 52843,
+      "rows": 986,
+      "sha256": "dbe378853144a1292a90cfc9dedf876dd70b2e4e0322072f91470ebdf43b1ba5"
+    }
+  },
+  "states": {
+    "AK": {
+      "state": "AK",
+      "state_name": "Alaska",
+      "is_us_50_state": true,
+      "total_organizations": 75,
+      "total_funded_organizations": 68,
+      "total_disclosed_funding_usd": 408972051.63,
+      "total_single_audit_1m_count": 48,
+      "rural_hospitals": {
+        "org_count": 16,
+        "independent_count": 9,
+        "cah_count": 13,
+        "funded_org_count": 9,
+        "disclosed_funding_usd": 21687521.0,
+        "single_audit_1m_count": 7
+      },
+      "fqhcs": {
+        "org_count": 14,
+        "site_count": 20,
+        "funded_org_count": 14,
+        "disclosed_funding_usd": 46524267.42,
+        "single_audit_1m_count": 14
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 45,
+        "funded_org_count": 45,
+        "disclosed_funding_usd": 340760263.21,
+        "single_audit_1m_count": 27,
+        "behavioral_health_cmhc": 2,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 5,
+        "tribal_ihs_health": 38
+      }
+    },
+    "AL": {
+      "state": "AL",
+      "state_name": "Alabama",
+      "is_us_50_state": true,
+      "total_organizations": 174,
+      "total_funded_organizations": 63,
+      "total_disclosed_funding_usd": 211254411.94,
+      "total_single_audit_1m_count": 35,
+      "rural_hospitals": {
+        "org_count": 29,
+        "independent_count": 10,
+        "cah_count": 9,
+        "funded_org_count": 15,
+        "disclosed_funding_usd": 17253078.0,
+        "single_audit_1m_count": 6
+      },
+      "fqhcs": {
+        "org_count": 20,
+        "site_count": 171,
+        "funded_org_count": 18,
+        "disclosed_funding_usd": 152640642.56,
+        "single_audit_1m_count": 16
+      },
+      "rhcs": {
+        "org_count": 110,
+        "clinic_count": 161,
+        "provider_based_org_count": 95,
+        "provider_based_clinic_count": 142,
+        "independent_or_group_org_count": 15,
+        "independent_or_group_clinic_count": 19,
+        "funded_org_count": 15,
+        "disclosed_funding_usd": 31597991.91,
+        "single_audit_1m_count": 9
+      },
+      "community_safety_net": {
+        "org_count": 15,
+        "funded_org_count": 15,
+        "disclosed_funding_usd": 9762699.47,
+        "single_audit_1m_count": 4,
+        "behavioral_health_cmhc": 9,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 6,
+        "tribal_ihs_health": 0
+      }
+    },
+    "AR": {
+      "state": "AR",
+      "state_name": "Arkansas",
+      "is_us_50_state": true,
+      "total_organizations": 110,
+      "total_funded_organizations": 26,
+      "total_disclosed_funding_usd": 113555583.93,
+      "total_single_audit_1m_count": 17,
+      "rural_hospitals": {
+        "org_count": 42,
+        "independent_count": 18,
+        "cah_count": 31,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 3187175.0,
+        "single_audit_1m_count": 1
+      },
+      "fqhcs": {
+        "org_count": 12,
+        "site_count": 253,
+        "funded_org_count": 12,
+        "disclosed_funding_usd": 74915952.93,
+        "single_audit_1m_count": 12
+      },
+      "rhcs": {
+        "org_count": 55,
+        "clinic_count": 175,
+        "provider_based_org_count": 34,
+        "provider_based_clinic_count": 101,
+        "independent_or_group_org_count": 21,
+        "independent_or_group_clinic_count": 74,
+        "funded_org_count": 10,
+        "disclosed_funding_usd": 35077651.0,
+        "single_audit_1m_count": 4
+      },
+      "community_safety_net": {
+        "org_count": 1,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 374805.0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 1,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "AZ": {
+      "state": "AZ",
+      "state_name": "Arizona",
+      "is_us_50_state": true,
+      "total_organizations": 91,
+      "total_funded_organizations": 45,
+      "total_disclosed_funding_usd": 729365414.57,
+      "total_single_audit_1m_count": 33,
+      "rural_hospitals": {
+        "org_count": 23,
+        "independent_count": 14,
+        "cah_count": 17,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 27,
+        "site_count": 191,
+        "funded_org_count": 23,
+        "disclosed_funding_usd": 139382064.57,
+        "single_audit_1m_count": 21
+      },
+      "rhcs": {
+        "org_count": 23,
+        "clinic_count": 57,
+        "provider_based_org_count": 17,
+        "provider_based_clinic_count": 35,
+        "independent_or_group_org_count": 6,
+        "independent_or_group_clinic_count": 22,
+        "funded_org_count": 4,
+        "disclosed_funding_usd": 102293260.0,
+        "single_audit_1m_count": 1
+      },
+      "community_safety_net": {
+        "org_count": 18,
+        "funded_org_count": 18,
+        "disclosed_funding_usd": 487690090.0,
+        "single_audit_1m_count": 11,
+        "behavioral_health_cmhc": 1,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 17
+      }
+    },
+    "CA": {
+      "state": "CA",
+      "state_name": "California",
+      "is_us_50_state": true,
+      "total_organizations": 433,
+      "total_funded_organizations": 236,
+      "total_disclosed_funding_usd": 1166839255.82,
+      "total_single_audit_1m_count": 190,
+      "rural_hospitals": {
+        "org_count": 46,
+        "independent_count": 20,
+        "cah_count": 38,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 235,
+        "site_count": 1494,
+        "funded_org_count": 189,
+        "disclosed_funding_usd": 1007016313.18,
+        "single_audit_1m_count": 166
+      },
+      "rhcs": {
+        "org_count": 113,
+        "clinic_count": 251,
+        "provider_based_org_count": 96,
+        "provider_based_clinic_count": 229,
+        "independent_or_group_org_count": 17,
+        "independent_or_group_clinic_count": 22,
+        "funded_org_count": 8,
+        "disclosed_funding_usd": 63732951.0,
+        "single_audit_1m_count": 5
+      },
+      "community_safety_net": {
+        "org_count": 39,
+        "funded_org_count": 39,
+        "disclosed_funding_usd": 96089991.64,
+        "single_audit_1m_count": 19,
+        "behavioral_health_cmhc": 5,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 1,
+        "tribal_ihs_health": 32
+      }
+    },
+    "CO": {
+      "state": "CO",
+      "state_name": "Colorado",
+      "is_us_50_state": true,
+      "total_organizations": 127,
+      "total_funded_organizations": 82,
+      "total_disclosed_funding_usd": 304670604.15,
+      "total_single_audit_1m_count": 52,
+      "rural_hospitals": {
+        "org_count": 42,
+        "independent_count": 29,
+        "cah_count": 32,
+        "funded_org_count": 29,
+        "disclosed_funding_usd": 77810014.0,
+        "single_audit_1m_count": 22
+      },
+      "fqhcs": {
+        "org_count": 21,
+        "site_count": 170,
+        "funded_org_count": 19,
+        "disclosed_funding_usd": 164949548.4,
+        "single_audit_1m_count": 18
+      },
+      "rhcs": {
+        "org_count": 38,
+        "clinic_count": 68,
+        "provider_based_org_count": 32,
+        "provider_based_clinic_count": 62,
+        "independent_or_group_org_count": 6,
+        "independent_or_group_clinic_count": 6,
+        "funded_org_count": 8,
+        "disclosed_funding_usd": 13181943.0,
+        "single_audit_1m_count": 4
+      },
+      "community_safety_net": {
+        "org_count": 26,
+        "funded_org_count": 26,
+        "disclosed_funding_usd": 48729098.75,
+        "single_audit_1m_count": 8,
+        "behavioral_health_cmhc": 9,
+        "county_public_health": 5,
+        "rural_ems_fire_medical": 8,
+        "tribal_ihs_health": 4
+      }
+    },
+    "CT": {
+      "state": "CT",
+      "state_name": "Connecticut",
+      "is_us_50_state": true,
+      "total_organizations": 20,
+      "total_funded_organizations": 18,
+      "total_disclosed_funding_usd": 107186344.38,
+      "total_single_audit_1m_count": 18,
+      "rural_hospitals": {
+        "org_count": 2,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 13116917.0,
+        "single_audit_1m_count": 1
+      },
+      "fqhcs": {
+        "org_count": 16,
+        "site_count": 119,
+        "funded_org_count": 15,
+        "disclosed_funding_usd": 89761304.38,
+        "single_audit_1m_count": 15
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 2,
+        "funded_org_count": 2,
+        "disclosed_funding_usd": 4308123.0,
+        "single_audit_1m_count": 2,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 2
+      }
+    },
+    "DC": {
+      "state": "DC",
+      "state_name": "DC",
+      "is_us_50_state": false,
+      "total_organizations": 9,
+      "total_funded_organizations": 7,
+      "total_disclosed_funding_usd": 40181831.75,
+      "total_single_audit_1m_count": 7,
+      "rural_hospitals": {
+        "org_count": 0,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 9,
+        "site_count": 44,
+        "funded_org_count": 7,
+        "disclosed_funding_usd": 40181831.75,
+        "single_audit_1m_count": 7
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "DE": {
+      "state": "DE",
+      "state_name": "Delaware",
+      "is_us_50_state": true,
+      "total_organizations": 5,
+      "total_funded_organizations": 5,
+      "total_disclosed_funding_usd": 60864664.09,
+      "total_single_audit_1m_count": 4,
+      "rural_hospitals": {
+        "org_count": 0,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 3,
+        "site_count": 12,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 57476517.93,
+        "single_audit_1m_count": 3
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 2,
+        "funded_org_count": 2,
+        "disclosed_funding_usd": 3388146.16,
+        "single_audit_1m_count": 1,
+        "behavioral_health_cmhc": 2,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "FL": {
+      "state": "FL",
+      "state_name": "Florida",
+      "is_us_50_state": true,
+      "total_organizations": 150,
+      "total_funded_organizations": 55,
+      "total_disclosed_funding_usd": 364400785.84,
+      "total_single_audit_1m_count": 48,
+      "rural_hospitals": {
+        "org_count": 18,
+        "independent_count": 9,
+        "cah_count": 12,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 19739950.0,
+        "single_audit_1m_count": 3
+      },
+      "fqhcs": {
+        "org_count": 52,
+        "site_count": 468,
+        "funded_org_count": 46,
+        "disclosed_funding_usd": 328568390.71,
+        "single_audit_1m_count": 42
+      },
+      "rhcs": {
+        "org_count": 78,
+        "clinic_count": 132,
+        "provider_based_org_count": 36,
+        "provider_based_clinic_count": 62,
+        "independent_or_group_org_count": 42,
+        "independent_or_group_clinic_count": 70,
+        "funded_org_count": 4,
+        "disclosed_funding_usd": 13309949.13,
+        "single_audit_1m_count": 1
+      },
+      "community_safety_net": {
+        "org_count": 2,
+        "funded_org_count": 2,
+        "disclosed_funding_usd": 2782496.0,
+        "single_audit_1m_count": 2,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 2
+      }
+    },
+    "GA": {
+      "state": "GA",
+      "state_name": "Georgia",
+      "is_us_50_state": true,
+      "total_organizations": 151,
+      "total_funded_organizations": 104,
+      "total_disclosed_funding_usd": 232078911.47,
+      "total_single_audit_1m_count": 56,
+      "rural_hospitals": {
+        "org_count": 54,
+        "independent_count": 22,
+        "cah_count": 31,
+        "funded_org_count": 51,
+        "disclosed_funding_usd": 54080165.0,
+        "single_audit_1m_count": 14
+      },
+      "fqhcs": {
+        "org_count": 36,
+        "site_count": 345,
+        "funded_org_count": 33,
+        "disclosed_funding_usd": 149673568.91,
+        "single_audit_1m_count": 30
+      },
+      "rhcs": {
+        "org_count": 48,
+        "clinic_count": 80,
+        "provider_based_org_count": 43,
+        "provider_based_clinic_count": 72,
+        "independent_or_group_org_count": 5,
+        "independent_or_group_clinic_count": 8,
+        "funded_org_count": 7,
+        "disclosed_funding_usd": 9571367.56,
+        "single_audit_1m_count": 3
+      },
+      "community_safety_net": {
+        "org_count": 13,
+        "funded_org_count": 13,
+        "disclosed_funding_usd": 18753810.0,
+        "single_audit_1m_count": 9,
+        "behavioral_health_cmhc": 4,
+        "county_public_health": 9,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "GU": {
+      "state": "GU",
+      "state_name": "GU",
+      "is_us_50_state": false,
+      "total_organizations": 1,
+      "total_funded_organizations": 1,
+      "total_disclosed_funding_usd": 6856181.0,
+      "total_single_audit_1m_count": 1,
+      "rural_hospitals": {
+        "org_count": 0,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 1,
+        "site_count": 2,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 6856181.0,
+        "single_audit_1m_count": 1
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "HI": {
+      "state": "HI",
+      "state_name": "Hawaii",
+      "is_us_50_state": true,
+      "total_organizations": 33,
+      "total_funded_organizations": 15,
+      "total_disclosed_funding_usd": 50703347.48,
+      "total_single_audit_1m_count": 13,
+      "rural_hospitals": {
+        "org_count": 11,
+        "independent_count": 2,
+        "cah_count": 9,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 14,
+        "site_count": 67,
+        "funded_org_count": 13,
+        "disclosed_funding_usd": 49723347.48,
+        "single_audit_1m_count": 13
+      },
+      "rhcs": {
+        "org_count": 7,
+        "clinic_count": 22,
+        "provider_based_org_count": 6,
+        "provider_based_clinic_count": 19,
+        "independent_or_group_org_count": 1,
+        "independent_or_group_clinic_count": 3,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 700000.0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 1,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 280000.0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 1,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "IA": {
+      "state": "IA",
+      "state_name": "Iowa",
+      "is_us_50_state": true,
+      "total_organizations": 178,
+      "total_funded_organizations": 113,
+      "total_disclosed_funding_usd": 231749537.47,
+      "total_single_audit_1m_count": 75,
+      "rural_hospitals": {
+        "org_count": 89,
+        "independent_count": 36,
+        "cah_count": 82,
+        "funded_org_count": 77,
+        "disclosed_funding_usd": 128468213.0,
+        "single_audit_1m_count": 48
+      },
+      "fqhcs": {
+        "org_count": 13,
+        "site_count": 71,
+        "funded_org_count": 13,
+        "disclosed_funding_usd": 56882508.47,
+        "single_audit_1m_count": 13
+      },
+      "rhcs": {
+        "org_count": 73,
+        "clinic_count": 213,
+        "provider_based_org_count": 69,
+        "provider_based_clinic_count": 207,
+        "independent_or_group_org_count": 4,
+        "independent_or_group_clinic_count": 6,
+        "funded_org_count": 20,
+        "disclosed_funding_usd": 40486956.0,
+        "single_audit_1m_count": 13
+      },
+      "community_safety_net": {
+        "org_count": 3,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 5911860.0,
+        "single_audit_1m_count": 1,
+        "behavioral_health_cmhc": 1,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 1
+      }
+    },
+    "ID": {
+      "state": "ID",
+      "state_name": "Idaho",
+      "is_us_50_state": true,
+      "total_organizations": 92,
+      "total_funded_organizations": 49,
+      "total_disclosed_funding_usd": 174712243.34,
+      "total_single_audit_1m_count": 34,
+      "rural_hospitals": {
+        "org_count": 28,
+        "independent_count": 18,
+        "cah_count": 26,
+        "funded_org_count": 15,
+        "disclosed_funding_usd": 77984061.0,
+        "single_audit_1m_count": 13
+      },
+      "fqhcs": {
+        "org_count": 12,
+        "site_count": 115,
+        "funded_org_count": 9,
+        "disclosed_funding_usd": 52268728.85,
+        "single_audit_1m_count": 9
+      },
+      "rhcs": {
+        "org_count": 32,
+        "clinic_count": 56,
+        "provider_based_org_count": 27,
+        "provider_based_clinic_count": 44,
+        "independent_or_group_org_count": 5,
+        "independent_or_group_clinic_count": 12,
+        "funded_org_count": 5,
+        "disclosed_funding_usd": 18397077.13,
+        "single_audit_1m_count": 5
+      },
+      "community_safety_net": {
+        "org_count": 20,
+        "funded_org_count": 20,
+        "disclosed_funding_usd": 26062376.36,
+        "single_audit_1m_count": 7,
+        "behavioral_health_cmhc": 3,
+        "county_public_health": 2,
+        "rural_ems_fire_medical": 8,
+        "tribal_ihs_health": 7
+      }
+    },
+    "IL": {
+      "state": "IL",
+      "state_name": "Illinois",
+      "is_us_50_state": true,
+      "total_organizations": 234,
+      "total_funded_organizations": 151,
+      "total_disclosed_funding_usd": 300828055.47,
+      "total_single_audit_1m_count": 49,
+      "rural_hospitals": {
+        "org_count": 60,
+        "independent_count": 30,
+        "cah_count": 56,
+        "funded_org_count": 45,
+        "disclosed_funding_usd": 16058386.0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 53,
+        "site_count": 367,
+        "funded_org_count": 41,
+        "disclosed_funding_usd": 242334855.31,
+        "single_audit_1m_count": 39
+      },
+      "rhcs": {
+        "org_count": 86,
+        "clinic_count": 287,
+        "provider_based_org_count": 64,
+        "provider_based_clinic_count": 216,
+        "independent_or_group_org_count": 22,
+        "independent_or_group_clinic_count": 71,
+        "funded_org_count": 30,
+        "disclosed_funding_usd": 22647955.37,
+        "single_audit_1m_count": 5
+      },
+      "community_safety_net": {
+        "org_count": 35,
+        "funded_org_count": 35,
+        "disclosed_funding_usd": 19786858.79,
+        "single_audit_1m_count": 5,
+        "behavioral_health_cmhc": 23,
+        "county_public_health": 11,
+        "rural_ems_fire_medical": 1,
+        "tribal_ihs_health": 0
+      }
+    },
+    "IN": {
+      "state": "IN",
+      "state_name": "Indiana",
+      "is_us_50_state": true,
+      "total_organizations": 149,
+      "total_funded_organizations": 92,
+      "total_disclosed_funding_usd": 192982117.88,
+      "total_single_audit_1m_count": 50,
+      "rural_hospitals": {
+        "org_count": 43,
+        "independent_count": 13,
+        "cah_count": 33,
+        "funded_org_count": 22,
+        "disclosed_funding_usd": 36882465.0,
+        "single_audit_1m_count": 12
+      },
+      "fqhcs": {
+        "org_count": 41,
+        "site_count": 387,
+        "funded_org_count": 32,
+        "disclosed_funding_usd": 114246467.7,
+        "single_audit_1m_count": 25
+      },
+      "rhcs": {
+        "org_count": 37,
+        "clinic_count": 119,
+        "provider_based_org_count": 29,
+        "provider_based_clinic_count": 100,
+        "independent_or_group_org_count": 8,
+        "independent_or_group_clinic_count": 19,
+        "funded_org_count": 10,
+        "disclosed_funding_usd": 27173124.99,
+        "single_audit_1m_count": 7
+      },
+      "community_safety_net": {
+        "org_count": 28,
+        "funded_org_count": 28,
+        "disclosed_funding_usd": 14680060.19,
+        "single_audit_1m_count": 6,
+        "behavioral_health_cmhc": 12,
+        "county_public_health": 9,
+        "rural_ems_fire_medical": 7,
+        "tribal_ihs_health": 0
+      }
+    },
+    "KS": {
+      "state": "KS",
+      "state_name": "Kansas",
+      "is_us_50_state": true,
+      "total_organizations": 235,
+      "total_funded_organizations": 84,
+      "total_disclosed_funding_usd": 143554763.11,
+      "total_single_audit_1m_count": 47,
+      "rural_hospitals": {
+        "org_count": 97,
+        "independent_count": 59,
+        "cah_count": 83,
+        "funded_org_count": 26,
+        "disclosed_funding_usd": 39659561.0,
+        "single_audit_1m_count": 16
+      },
+      "fqhcs": {
+        "org_count": 20,
+        "site_count": 107,
+        "funded_org_count": 18,
+        "disclosed_funding_usd": 62398111.35,
+        "single_audit_1m_count": 18
+      },
+      "rhcs": {
+        "org_count": 96,
+        "clinic_count": 175,
+        "provider_based_org_count": 91,
+        "provider_based_clinic_count": 165,
+        "independent_or_group_org_count": 5,
+        "independent_or_group_clinic_count": 10,
+        "funded_org_count": 18,
+        "disclosed_funding_usd": 29381256.76,
+        "single_audit_1m_count": 9
+      },
+      "community_safety_net": {
+        "org_count": 22,
+        "funded_org_count": 22,
+        "disclosed_funding_usd": 12115834.0,
+        "single_audit_1m_count": 4,
+        "behavioral_health_cmhc": 20,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 2
+      }
+    },
+    "KY": {
+      "state": "KY",
+      "state_name": "Kentucky",
+      "is_us_50_state": true,
+      "total_organizations": 336,
+      "total_funded_organizations": 79,
+      "total_disclosed_funding_usd": 188260990.31,
+      "total_single_audit_1m_count": 35,
+      "rural_hospitals": {
+        "org_count": 48,
+        "independent_count": 20,
+        "cah_count": 29,
+        "funded_org_count": 2,
+        "disclosed_funding_usd": 3123381.0,
+        "single_audit_1m_count": 1
+      },
+      "fqhcs": {
+        "org_count": 31,
+        "site_count": 336,
+        "funded_org_count": 23,
+        "disclosed_funding_usd": 127090923.31,
+        "single_audit_1m_count": 20
+      },
+      "rhcs": {
+        "org_count": 212,
+        "clinic_count": 436,
+        "provider_based_org_count": 97,
+        "provider_based_clinic_count": 202,
+        "independent_or_group_org_count": 115,
+        "independent_or_group_clinic_count": 234,
+        "funded_org_count": 9,
+        "disclosed_funding_usd": 13060759.0,
+        "single_audit_1m_count": 4
+      },
+      "community_safety_net": {
+        "org_count": 45,
+        "funded_org_count": 45,
+        "disclosed_funding_usd": 44985927.0,
+        "single_audit_1m_count": 10,
+        "behavioral_health_cmhc": 5,
+        "county_public_health": 39,
+        "rural_ems_fire_medical": 1,
+        "tribal_ihs_health": 0
+      }
+    },
+    "LA": {
+      "state": "LA",
+      "state_name": "Louisiana",
+      "is_us_50_state": true,
+      "total_organizations": 238,
+      "total_funded_organizations": 49,
+      "total_disclosed_funding_usd": 154240212.65,
+      "total_single_audit_1m_count": 34,
+      "rural_hospitals": {
+        "org_count": 51,
+        "independent_count": 26,
+        "cah_count": 27,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 42,
+        "site_count": 417,
+        "funded_org_count": 33,
+        "disclosed_funding_usd": 142971782.65,
+        "single_audit_1m_count": 31
+      },
+      "rhcs": {
+        "org_count": 138,
+        "clinic_count": 245,
+        "provider_based_org_count": 82,
+        "provider_based_clinic_count": 162,
+        "independent_or_group_org_count": 56,
+        "independent_or_group_clinic_count": 83,
+        "funded_org_count": 9,
+        "disclosed_funding_usd": 1966840.0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 7,
+        "funded_org_count": 7,
+        "disclosed_funding_usd": 9301590.0,
+        "single_audit_1m_count": 3,
+        "behavioral_health_cmhc": 1,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 2,
+        "tribal_ihs_health": 4
+      }
+    },
+    "MA": {
+      "state": "MA",
+      "state_name": "Massachusetts",
+      "is_us_50_state": true,
+      "total_organizations": 52,
+      "total_funded_organizations": 42,
+      "total_disclosed_funding_usd": 156984568.32,
+      "total_single_audit_1m_count": 33,
+      "rural_hospitals": {
+        "org_count": 5,
+        "independent_count": 0,
+        "cah_count": 4,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 32,
+        "site_count": 118,
+        "funded_org_count": 31,
+        "disclosed_funding_usd": 149651303.32,
+        "single_audit_1m_count": 30
+      },
+      "rhcs": {
+        "org_count": 4,
+        "clinic_count": 7,
+        "provider_based_org_count": 4,
+        "provider_based_clinic_count": 7,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 11,
+        "funded_org_count": 11,
+        "disclosed_funding_usd": 7333265.0,
+        "single_audit_1m_count": 3,
+        "behavioral_health_cmhc": 9,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 2
+      }
+    },
+    "MD": {
+      "state": "MD",
+      "state_name": "Maryland",
+      "is_us_50_state": true,
+      "total_organizations": 39,
+      "total_funded_organizations": 36,
+      "total_disclosed_funding_usd": 120871737.58,
+      "total_single_audit_1m_count": 28,
+      "rural_hospitals": {
+        "org_count": 2,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 1682177.0,
+        "single_audit_1m_count": 1
+      },
+      "fqhcs": {
+        "org_count": 16,
+        "site_count": 98,
+        "funded_org_count": 14,
+        "disclosed_funding_usd": 72535393.58,
+        "single_audit_1m_count": 14
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 21,
+        "funded_org_count": 21,
+        "disclosed_funding_usd": 46654167.0,
+        "single_audit_1m_count": 13,
+        "behavioral_health_cmhc": 6,
+        "county_public_health": 15,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "ME": {
+      "state": "ME",
+      "state_name": "Maine",
+      "is_us_50_state": true,
+      "total_organizations": 66,
+      "total_funded_organizations": 36,
+      "total_disclosed_funding_usd": 126317909.5,
+      "total_single_audit_1m_count": 23,
+      "rural_hospitals": {
+        "org_count": 21,
+        "independent_count": 10,
+        "cah_count": 18,
+        "funded_org_count": 6,
+        "disclosed_funding_usd": 7186847.0,
+        "single_audit_1m_count": 1
+      },
+      "fqhcs": {
+        "org_count": 22,
+        "site_count": 108,
+        "funded_org_count": 18,
+        "disclosed_funding_usd": 65752365.0,
+        "single_audit_1m_count": 16
+      },
+      "rhcs": {
+        "org_count": 14,
+        "clinic_count": 35,
+        "provider_based_org_count": 13,
+        "provider_based_clinic_count": 34,
+        "independent_or_group_org_count": 1,
+        "independent_or_group_clinic_count": 1,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 26135761.8,
+        "single_audit_1m_count": 1
+      },
+      "community_safety_net": {
+        "org_count": 9,
+        "funded_org_count": 9,
+        "disclosed_funding_usd": 27242935.7,
+        "single_audit_1m_count": 5,
+        "behavioral_health_cmhc": 4,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 3,
+        "tribal_ihs_health": 2
+      }
+    },
+    "MI": {
+      "state": "MI",
+      "state_name": "Michigan",
+      "is_us_50_state": true,
+      "total_organizations": 197,
+      "total_funded_organizations": 64,
+      "total_disclosed_funding_usd": 375598033.44,
+      "total_single_audit_1m_count": 52,
+      "rural_hospitals": {
+        "org_count": 54,
+        "independent_count": 16,
+        "cah_count": 36,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 48,
+        "site_count": 282,
+        "funded_org_count": 40,
+        "disclosed_funding_usd": 230677609.42,
+        "single_audit_1m_count": 37
+      },
+      "rhcs": {
+        "org_count": 73,
+        "clinic_count": 216,
+        "provider_based_org_count": 66,
+        "provider_based_clinic_count": 209,
+        "independent_or_group_org_count": 7,
+        "independent_or_group_clinic_count": 7,
+        "funded_org_count": 2,
+        "disclosed_funding_usd": 86796556.0,
+        "single_audit_1m_count": 2
+      },
+      "community_safety_net": {
+        "org_count": 22,
+        "funded_org_count": 22,
+        "disclosed_funding_usd": 58123868.02,
+        "single_audit_1m_count": 13,
+        "behavioral_health_cmhc": 5,
+        "county_public_health": 8,
+        "rural_ems_fire_medical": 1,
+        "tribal_ihs_health": 8
+      }
+    },
+    "MN": {
+      "state": "MN",
+      "state_name": "Minnesota",
+      "is_us_50_state": true,
+      "total_organizations": 173,
+      "total_funded_organizations": 112,
+      "total_disclosed_funding_usd": 279226972.05,
+      "total_single_audit_1m_count": 86,
+      "rural_hospitals": {
+        "org_count": 87,
+        "independent_count": 39,
+        "cah_count": 76,
+        "funded_org_count": 51,
+        "disclosed_funding_usd": 86554218.0,
+        "single_audit_1m_count": 43
+      },
+      "fqhcs": {
+        "org_count": 17,
+        "site_count": 67,
+        "funded_org_count": 15,
+        "disclosed_funding_usd": 72909831.79,
+        "single_audit_1m_count": 15
+      },
+      "rhcs": {
+        "org_count": 47,
+        "clinic_count": 112,
+        "provider_based_org_count": 45,
+        "provider_based_clinic_count": 110,
+        "independent_or_group_org_count": 2,
+        "independent_or_group_clinic_count": 2,
+        "funded_org_count": 24,
+        "disclosed_funding_usd": 60627933.76,
+        "single_audit_1m_count": 20
+      },
+      "community_safety_net": {
+        "org_count": 22,
+        "funded_org_count": 22,
+        "disclosed_funding_usd": 59134988.5,
+        "single_audit_1m_count": 8,
+        "behavioral_health_cmhc": 8,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 13
+      }
+    },
+    "MO": {
+      "state": "MO",
+      "state_name": "Missouri",
+      "is_us_50_state": true,
+      "total_organizations": 198,
+      "total_funded_organizations": 78,
+      "total_disclosed_funding_usd": 199662895.84,
+      "total_single_audit_1m_count": 42,
+      "rural_hospitals": {
+        "org_count": 48,
+        "independent_count": 24,
+        "cah_count": 35,
+        "funded_org_count": 13,
+        "disclosed_funding_usd": 23998684.0,
+        "single_audit_1m_count": 11
+      },
+      "fqhcs": {
+        "org_count": 30,
+        "site_count": 314,
+        "funded_org_count": 27,
+        "disclosed_funding_usd": 149708680.23,
+        "single_audit_1m_count": 26
+      },
+      "rhcs": {
+        "org_count": 99,
+        "clinic_count": 299,
+        "provider_based_org_count": 71,
+        "provider_based_clinic_count": 250,
+        "independent_or_group_org_count": 28,
+        "independent_or_group_clinic_count": 49,
+        "funded_org_count": 17,
+        "disclosed_funding_usd": 19879259.21,
+        "single_audit_1m_count": 4
+      },
+      "community_safety_net": {
+        "org_count": 21,
+        "funded_org_count": 21,
+        "disclosed_funding_usd": 6076272.4,
+        "single_audit_1m_count": 1,
+        "behavioral_health_cmhc": 1,
+        "county_public_health": 15,
+        "rural_ems_fire_medical": 5,
+        "tribal_ihs_health": 0
+      }
+    },
+    "MP": {
+      "state": "MP",
+      "state_name": "MP",
+      "is_us_50_state": false,
+      "total_organizations": 1,
+      "total_funded_organizations": 1,
+      "total_disclosed_funding_usd": 1966025.0,
+      "total_single_audit_1m_count": 1,
+      "rural_hospitals": {
+        "org_count": 0,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 1,
+        "site_count": 1,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 1966025.0,
+        "single_audit_1m_count": 1
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "MS": {
+      "state": "MS",
+      "state_name": "Mississippi",
+      "is_us_50_state": true,
+      "total_organizations": 179,
+      "total_funded_organizations": 78,
+      "total_disclosed_funding_usd": 224465274.11,
+      "total_single_audit_1m_count": 43,
+      "rural_hospitals": {
+        "org_count": 54,
+        "independent_count": 23,
+        "cah_count": 29,
+        "funded_org_count": 24,
+        "disclosed_funding_usd": 31180546.0,
+        "single_audit_1m_count": 7
+      },
+      "fqhcs": {
+        "org_count": 21,
+        "site_count": 283,
+        "funded_org_count": 17,
+        "disclosed_funding_usd": 113786565.16,
+        "single_audit_1m_count": 17
+      },
+      "rhcs": {
+        "org_count": 88,
+        "clinic_count": 249,
+        "provider_based_org_count": 64,
+        "provider_based_clinic_count": 172,
+        "independent_or_group_org_count": 24,
+        "independent_or_group_clinic_count": 77,
+        "funded_org_count": 21,
+        "disclosed_funding_usd": 58097338.0,
+        "single_audit_1m_count": 12
+      },
+      "community_safety_net": {
+        "org_count": 16,
+        "funded_org_count": 16,
+        "disclosed_funding_usd": 21400824.95,
+        "single_audit_1m_count": 7,
+        "behavioral_health_cmhc": 15,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 1
+      }
+    },
+    "MT": {
+      "state": "MT",
+      "state_name": "Montana",
+      "is_us_50_state": true,
+      "total_organizations": 124,
+      "total_funded_organizations": 23,
+      "total_disclosed_funding_usd": 82955505.89,
+      "total_single_audit_1m_count": 19,
+      "rural_hospitals": {
+        "org_count": 51,
+        "independent_count": 35,
+        "cah_count": 49,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 18,
+        "site_count": 79,
+        "funded_org_count": 13,
+        "disclosed_funding_usd": 49876904.89,
+        "single_audit_1m_count": 12
+      },
+      "rhcs": {
+        "org_count": 45,
+        "clinic_count": 61,
+        "provider_based_org_count": 39,
+        "provider_based_clinic_count": 55,
+        "independent_or_group_org_count": 6,
+        "independent_or_group_clinic_count": 6,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 10,
+        "funded_org_count": 10,
+        "disclosed_funding_usd": 33078601.0,
+        "single_audit_1m_count": 7,
+        "behavioral_health_cmhc": 2,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 7
+      }
+    },
+    "NC": {
+      "state": "NC",
+      "state_name": "North Carolina",
+      "is_us_50_state": true,
+      "total_organizations": 157,
+      "total_funded_organizations": 78,
+      "total_disclosed_funding_usd": 181000259.9,
+      "total_single_audit_1m_count": 34,
+      "rural_hospitals": {
+        "org_count": 26,
+        "independent_count": 3,
+        "cah_count": 20,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 38,
+        "site_count": 360,
+        "funded_org_count": 29,
+        "disclosed_funding_usd": 148768672.41,
+        "single_audit_1m_count": 27
+      },
+      "rhcs": {
+        "org_count": 46,
+        "clinic_count": 107,
+        "provider_based_org_count": 39,
+        "provider_based_clinic_count": 86,
+        "independent_or_group_org_count": 7,
+        "independent_or_group_clinic_count": 21,
+        "funded_org_count": 2,
+        "disclosed_funding_usd": 1453000.0,
+        "single_audit_1m_count": 1
+      },
+      "community_safety_net": {
+        "org_count": 47,
+        "funded_org_count": 47,
+        "disclosed_funding_usd": 30778587.49,
+        "single_audit_1m_count": 6,
+        "behavioral_health_cmhc": 4,
+        "county_public_health": 9,
+        "rural_ems_fire_medical": 32,
+        "tribal_ihs_health": 2
+      }
+    },
+    "ND": {
+      "state": "ND",
+      "state_name": "North Dakota",
+      "is_us_50_state": true,
+      "total_organizations": 91,
+      "total_funded_organizations": 68,
+      "total_disclosed_funding_usd": 66673151.47,
+      "total_single_audit_1m_count": 7,
+      "rural_hospitals": {
+        "org_count": 37,
+        "independent_count": 19,
+        "cah_count": 36,
+        "funded_org_count": 31,
+        "disclosed_funding_usd": 9846208.0,
+        "single_audit_1m_count": 1
+      },
+      "fqhcs": {
+        "org_count": 4,
+        "site_count": 18,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 9001061.0,
+        "single_audit_1m_count": 3
+      },
+      "rhcs": {
+        "org_count": 31,
+        "clinic_count": 61,
+        "provider_based_org_count": 30,
+        "provider_based_clinic_count": 60,
+        "independent_or_group_org_count": 1,
+        "independent_or_group_clinic_count": 1,
+        "funded_org_count": 15,
+        "disclosed_funding_usd": 4547378.72,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 19,
+        "funded_org_count": 19,
+        "disclosed_funding_usd": 43278503.75,
+        "single_audit_1m_count": 3,
+        "behavioral_health_cmhc": 1,
+        "county_public_health": 10,
+        "rural_ems_fire_medical": 3,
+        "tribal_ihs_health": 5
+      }
+    },
+    "NE": {
+      "state": "NE",
+      "state_name": "Nebraska",
+      "is_us_50_state": true,
+      "total_organizations": 161,
+      "total_funded_organizations": 79,
+      "total_disclosed_funding_usd": 152624913.35,
+      "total_single_audit_1m_count": 32,
+      "rural_hospitals": {
+        "org_count": 66,
+        "independent_count": 51,
+        "cah_count": 61,
+        "funded_org_count": 34,
+        "disclosed_funding_usd": 25767727.0,
+        "single_audit_1m_count": 9
+      },
+      "fqhcs": {
+        "org_count": 8,
+        "site_count": 59,
+        "funded_org_count": 8,
+        "disclosed_funding_usd": 27038122.73,
+        "single_audit_1m_count": 6
+      },
+      "rhcs": {
+        "org_count": 58,
+        "clinic_count": 121,
+        "provider_based_org_count": 53,
+        "provider_based_clinic_count": 114,
+        "independent_or_group_org_count": 5,
+        "independent_or_group_clinic_count": 7,
+        "funded_org_count": 8,
+        "disclosed_funding_usd": 32153379.56,
+        "single_audit_1m_count": 2
+      },
+      "community_safety_net": {
+        "org_count": 29,
+        "funded_org_count": 29,
+        "disclosed_funding_usd": 67665684.06,
+        "single_audit_1m_count": 15,
+        "behavioral_health_cmhc": 7,
+        "county_public_health": 17,
+        "rural_ems_fire_medical": 1,
+        "tribal_ihs_health": 4
+      }
+    },
+    "NH": {
+      "state": "NH",
+      "state_name": "New Hampshire",
+      "is_us_50_state": true,
+      "total_organizations": 36,
+      "total_funded_organizations": 11,
+      "total_disclosed_funding_usd": 38826995.97,
+      "total_single_audit_1m_count": 8,
+      "rural_hospitals": {
+        "org_count": 13,
+        "independent_count": 7,
+        "cah_count": 13,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 11,
+        "site_count": 55,
+        "funded_org_count": 8,
+        "disclosed_funding_usd": 37638995.97,
+        "single_audit_1m_count": 8
+      },
+      "rhcs": {
+        "org_count": 10,
+        "clinic_count": 18,
+        "provider_based_org_count": 8,
+        "provider_based_clinic_count": 16,
+        "independent_or_group_org_count": 2,
+        "independent_or_group_clinic_count": 2,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 250000.0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 2,
+        "funded_org_count": 2,
+        "disclosed_funding_usd": 938000.0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 2,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "NJ": {
+      "state": "NJ",
+      "state_name": "New Jersey",
+      "is_us_50_state": true,
+      "total_organizations": 41,
+      "total_funded_organizations": 36,
+      "total_disclosed_funding_usd": 126701149.0,
+      "total_single_audit_1m_count": 20,
+      "rural_hospitals": {
+        "org_count": 0,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 24,
+        "site_count": 132,
+        "funded_org_count": 19,
+        "disclosed_funding_usd": 116465181.0,
+        "single_audit_1m_count": 17
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 17,
+        "funded_org_count": 17,
+        "disclosed_funding_usd": 10235968.0,
+        "single_audit_1m_count": 3,
+        "behavioral_health_cmhc": 9,
+        "county_public_health": 6,
+        "rural_ems_fire_medical": 2,
+        "tribal_ihs_health": 0
+      }
+    },
+    "NM": {
+      "state": "NM",
+      "state_name": "New Mexico",
+      "is_us_50_state": true,
+      "total_organizations": 91,
+      "total_funded_organizations": 52,
+      "total_disclosed_funding_usd": 274435512.43,
+      "total_single_audit_1m_count": 41,
+      "rural_hospitals": {
+        "org_count": 25,
+        "independent_count": 13,
+        "cah_count": 13,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 6338580.0,
+        "single_audit_1m_count": 3
+      },
+      "fqhcs": {
+        "org_count": 22,
+        "site_count": 145,
+        "funded_org_count": 19,
+        "disclosed_funding_usd": 110590276.43,
+        "single_audit_1m_count": 18
+      },
+      "rhcs": {
+        "org_count": 14,
+        "clinic_count": 20,
+        "provider_based_org_count": 11,
+        "provider_based_clinic_count": 16,
+        "independent_or_group_org_count": 3,
+        "independent_or_group_clinic_count": 4,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 30,
+        "funded_org_count": 30,
+        "disclosed_funding_usd": 157506656.0,
+        "single_audit_1m_count": 20,
+        "behavioral_health_cmhc": 3,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 27
+      }
+    },
+    "NV": {
+      "state": "NV",
+      "state_name": "Nevada",
+      "is_us_50_state": true,
+      "total_organizations": 49,
+      "total_funded_organizations": 38,
+      "total_disclosed_funding_usd": 79373013.42,
+      "total_single_audit_1m_count": 18,
+      "rural_hospitals": {
+        "org_count": 14,
+        "independent_count": 8,
+        "cah_count": 13,
+        "funded_org_count": 13,
+        "disclosed_funding_usd": 30090548.0,
+        "single_audit_1m_count": 8
+      },
+      "fqhcs": {
+        "org_count": 8,
+        "site_count": 43,
+        "funded_org_count": 6,
+        "disclosed_funding_usd": 33045837.13,
+        "single_audit_1m_count": 5
+      },
+      "rhcs": {
+        "org_count": 11,
+        "clinic_count": 17,
+        "provider_based_org_count": 9,
+        "provider_based_clinic_count": 14,
+        "independent_or_group_org_count": 2,
+        "independent_or_group_clinic_count": 3,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 2382341.0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 16,
+        "funded_org_count": 16,
+        "disclosed_funding_usd": 13854287.29,
+        "single_audit_1m_count": 5,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 5,
+        "tribal_ihs_health": 11
+      }
+    },
+    "NY": {
+      "state": "NY",
+      "state_name": "New York",
+      "is_us_50_state": true,
+      "total_organizations": 137,
+      "total_funded_organizations": 83,
+      "total_disclosed_funding_usd": 358865380.83,
+      "total_single_audit_1m_count": 67,
+      "rural_hospitals": {
+        "org_count": 28,
+        "independent_count": 17,
+        "cah_count": 21,
+        "funded_org_count": 10,
+        "disclosed_funding_usd": 13060386.0,
+        "single_audit_1m_count": 8
+      },
+      "fqhcs": {
+        "org_count": 82,
+        "site_count": 516,
+        "funded_org_count": 59,
+        "disclosed_funding_usd": 312380032.16,
+        "single_audit_1m_count": 54
+      },
+      "rhcs": {
+        "org_count": 16,
+        "clinic_count": 55,
+        "provider_based_org_count": 14,
+        "provider_based_clinic_count": 53,
+        "independent_or_group_org_count": 2,
+        "independent_or_group_clinic_count": 2,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 3453425.0,
+        "single_audit_1m_count": 2
+      },
+      "community_safety_net": {
+        "org_count": 11,
+        "funded_org_count": 11,
+        "disclosed_funding_usd": 29971537.67,
+        "single_audit_1m_count": 3,
+        "behavioral_health_cmhc": 4,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 4,
+        "tribal_ihs_health": 3
+      }
+    },
+    "OH": {
+      "state": "OH",
+      "state_name": "Ohio",
+      "is_us_50_state": true,
+      "total_organizations": 179,
+      "total_funded_organizations": 94,
+      "total_disclosed_funding_usd": 239062462.04,
+      "total_single_audit_1m_count": 50,
+      "rural_hospitals": {
+        "org_count": 48,
+        "independent_count": 18,
+        "cah_count": 33,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 137251.0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 61,
+        "site_count": 452,
+        "funded_org_count": 51,
+        "disclosed_funding_usd": 191964122.02,
+        "single_audit_1m_count": 41
+      },
+      "rhcs": {
+        "org_count": 29,
+        "clinic_count": 76,
+        "provider_based_org_count": 22,
+        "provider_based_clinic_count": 68,
+        "independent_or_group_org_count": 7,
+        "independent_or_group_clinic_count": 8,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 1058404.0,
+        "single_audit_1m_count": 1
+      },
+      "community_safety_net": {
+        "org_count": 41,
+        "funded_org_count": 41,
+        "disclosed_funding_usd": 45902685.02,
+        "single_audit_1m_count": 8,
+        "behavioral_health_cmhc": 33,
+        "county_public_health": 6,
+        "rural_ems_fire_medical": 2,
+        "tribal_ihs_health": 0
+      }
+    },
+    "OK": {
+      "state": "OK",
+      "state_name": "Oklahoma",
+      "is_us_50_state": true,
+      "total_organizations": 212,
+      "total_funded_organizations": 123,
+      "total_disclosed_funding_usd": 341363360.96,
+      "total_single_audit_1m_count": 50,
+      "rural_hospitals": {
+        "org_count": 62,
+        "independent_count": 29,
+        "cah_count": 39,
+        "funded_org_count": 19,
+        "disclosed_funding_usd": 15857447.0,
+        "single_audit_1m_count": 5
+      },
+      "fqhcs": {
+        "org_count": 25,
+        "site_count": 168,
+        "funded_org_count": 21,
+        "disclosed_funding_usd": 96216679.13,
+        "single_audit_1m_count": 19
+      },
+      "rhcs": {
+        "org_count": 61,
+        "clinic_count": 150,
+        "provider_based_org_count": 44,
+        "provider_based_clinic_count": 99,
+        "independent_or_group_org_count": 17,
+        "independent_or_group_clinic_count": 51,
+        "funded_org_count": 19,
+        "disclosed_funding_usd": 8948912.96,
+        "single_audit_1m_count": 3
+      },
+      "community_safety_net": {
+        "org_count": 64,
+        "funded_org_count": 64,
+        "disclosed_funding_usd": 220340321.87,
+        "single_audit_1m_count": 23,
+        "behavioral_health_cmhc": 5,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 24,
+        "tribal_ihs_health": 34
+      }
+    },
+    "OR": {
+      "state": "OR",
+      "state_name": "Oregon",
+      "is_us_50_state": true,
+      "total_organizations": 158,
+      "total_funded_organizations": 98,
+      "total_disclosed_funding_usd": 316740167.77,
+      "total_single_audit_1m_count": 53,
+      "rural_hospitals": {
+        "org_count": 28,
+        "independent_count": 11,
+        "cah_count": 25,
+        "funded_org_count": 9,
+        "disclosed_funding_usd": 13496959.0,
+        "single_audit_1m_count": 5
+      },
+      "fqhcs": {
+        "org_count": 34,
+        "site_count": 173,
+        "funded_org_count": 29,
+        "disclosed_funding_usd": 193672137.54,
+        "single_audit_1m_count": 28
+      },
+      "rhcs": {
+        "org_count": 48,
+        "clinic_count": 98,
+        "provider_based_org_count": 25,
+        "provider_based_clinic_count": 66,
+        "independent_or_group_org_count": 23,
+        "independent_or_group_clinic_count": 32,
+        "funded_org_count": 12,
+        "disclosed_funding_usd": 4613531.8,
+        "single_audit_1m_count": 3
+      },
+      "community_safety_net": {
+        "org_count": 48,
+        "funded_org_count": 48,
+        "disclosed_funding_usd": 104957539.43,
+        "single_audit_1m_count": 17,
+        "behavioral_health_cmhc": 14,
+        "county_public_health": 19,
+        "rural_ems_fire_medical": 2,
+        "tribal_ihs_health": 13
+      }
+    },
+    "PA": {
+      "state": "PA",
+      "state_name": "Pennsylvania",
+      "is_us_50_state": true,
+      "total_organizations": 138,
+      "total_funded_organizations": 97,
+      "total_disclosed_funding_usd": 226777086.12,
+      "total_single_audit_1m_count": 49,
+      "rural_hospitals": {
+        "org_count": 29,
+        "independent_count": 5,
+        "cah_count": 18,
+        "funded_org_count": 20,
+        "disclosed_funding_usd": 14862061.0,
+        "single_audit_1m_count": 5
+      },
+      "fqhcs": {
+        "org_count": 52,
+        "site_count": 374,
+        "funded_org_count": 44,
+        "disclosed_funding_usd": 203508508.52,
+        "single_audit_1m_count": 40
+      },
+      "rhcs": {
+        "org_count": 33,
+        "clinic_count": 79,
+        "provider_based_org_count": 17,
+        "provider_based_clinic_count": 54,
+        "independent_or_group_org_count": 16,
+        "independent_or_group_clinic_count": 25,
+        "funded_org_count": 9,
+        "disclosed_funding_usd": 5304632.48,
+        "single_audit_1m_count": 4
+      },
+      "community_safety_net": {
+        "org_count": 24,
+        "funded_org_count": 24,
+        "disclosed_funding_usd": 3101884.12,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 10,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 12,
+        "tribal_ihs_health": 2
+      }
+    },
+    "PR": {
+      "state": "PR",
+      "state_name": "PR",
+      "is_us_50_state": false,
+      "total_organizations": 16,
+      "total_funded_organizations": 15,
+      "total_disclosed_funding_usd": 99532697.25,
+      "total_single_audit_1m_count": 15,
+      "rural_hospitals": {
+        "org_count": 0,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 16,
+        "site_count": 58,
+        "funded_org_count": 15,
+        "disclosed_funding_usd": 99532697.25,
+        "single_audit_1m_count": 15
+      },
+      "rhcs": {
+        "org_count": 0,
+        "clinic_count": 0,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "RI": {
+      "state": "RI",
+      "state_name": "Rhode Island",
+      "is_us_50_state": true,
+      "total_organizations": 10,
+      "total_funded_organizations": 9,
+      "total_disclosed_funding_usd": 42620215.25,
+      "total_single_audit_1m_count": 9,
+      "rural_hospitals": {
+        "org_count": 0,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 9,
+        "site_count": 38,
+        "funded_org_count": 8,
+        "disclosed_funding_usd": 39783371.0,
+        "single_audit_1m_count": 8
+      },
+      "rhcs": {
+        "org_count": 1,
+        "clinic_count": 1,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 1,
+        "independent_or_group_clinic_count": 1,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 2836844.25,
+        "single_audit_1m_count": 1
+      },
+      "community_safety_net": {
+        "org_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "SC": {
+      "state": "SC",
+      "state_name": "South Carolina",
+      "is_us_50_state": true,
+      "total_organizations": 97,
+      "total_funded_organizations": 57,
+      "total_disclosed_funding_usd": 196174453.65,
+      "total_single_audit_1m_count": 29,
+      "rural_hospitals": {
+        "org_count": 12,
+        "independent_count": 2,
+        "cah_count": 3,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 26197434.0,
+        "single_audit_1m_count": 3
+      },
+      "fqhcs": {
+        "org_count": 23,
+        "site_count": 205,
+        "funded_org_count": 19,
+        "disclosed_funding_usd": 111330802.2,
+        "single_audit_1m_count": 18
+      },
+      "rhcs": {
+        "org_count": 38,
+        "clinic_count": 109,
+        "provider_based_org_count": 27,
+        "provider_based_clinic_count": 88,
+        "independent_or_group_org_count": 11,
+        "independent_or_group_clinic_count": 21,
+        "funded_org_count": 11,
+        "disclosed_funding_usd": 47940348.35,
+        "single_audit_1m_count": 6
+      },
+      "community_safety_net": {
+        "org_count": 24,
+        "funded_org_count": 24,
+        "disclosed_funding_usd": 10705869.1,
+        "single_audit_1m_count": 2,
+        "behavioral_health_cmhc": 21,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 2
+      }
+    },
+    "SD": {
+      "state": "SD",
+      "state_name": "South Dakota",
+      "is_us_50_state": true,
+      "total_organizations": 92,
+      "total_funded_organizations": 56,
+      "total_disclosed_funding_usd": 419754447.81,
+      "total_single_audit_1m_count": 34,
+      "rural_hospitals": {
+        "org_count": 47,
+        "independent_count": 21,
+        "cah_count": 39,
+        "funded_org_count": 18,
+        "disclosed_funding_usd": 29607284.0,
+        "single_audit_1m_count": 9
+      },
+      "fqhcs": {
+        "org_count": 4,
+        "site_count": 28,
+        "funded_org_count": 4,
+        "disclosed_funding_usd": 29095297.0,
+        "single_audit_1m_count": 4
+      },
+      "rhcs": {
+        "org_count": 23,
+        "clinic_count": 55,
+        "provider_based_org_count": 23,
+        "provider_based_clinic_count": 55,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 16,
+        "disclosed_funding_usd": 57681415.28,
+        "single_audit_1m_count": 11
+      },
+      "community_safety_net": {
+        "org_count": 18,
+        "funded_org_count": 18,
+        "disclosed_funding_usd": 303370451.53,
+        "single_audit_1m_count": 10,
+        "behavioral_health_cmhc": 5,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 1,
+        "tribal_ihs_health": 12
+      }
+    },
+    "TN": {
+      "state": "TN",
+      "state_name": "Tennessee",
+      "is_us_50_state": true,
+      "total_organizations": 209,
+      "total_funded_organizations": 44,
+      "total_disclosed_funding_usd": 125477341.56,
+      "total_single_audit_1m_count": 27,
+      "rural_hospitals": {
+        "org_count": 33,
+        "independent_count": 7,
+        "cah_count": 15,
+        "funded_org_count": 4,
+        "disclosed_funding_usd": 2492190.0,
+        "single_audit_1m_count": 1
+      },
+      "fqhcs": {
+        "org_count": 27,
+        "site_count": 158,
+        "funded_org_count": 22,
+        "disclosed_funding_usd": 102383558.42,
+        "single_audit_1m_count": 22
+      },
+      "rhcs": {
+        "org_count": 137,
+        "clinic_count": 351,
+        "provider_based_org_count": 91,
+        "provider_based_clinic_count": 179,
+        "independent_or_group_org_count": 46,
+        "independent_or_group_clinic_count": 172,
+        "funded_org_count": 6,
+        "disclosed_funding_usd": 5100258.52,
+        "single_audit_1m_count": 1
+      },
+      "community_safety_net": {
+        "org_count": 12,
+        "funded_org_count": 12,
+        "disclosed_funding_usd": 15501334.62,
+        "single_audit_1m_count": 3,
+        "behavioral_health_cmhc": 9,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 2,
+        "tribal_ihs_health": 1
+      }
+    },
+    "TX": {
+      "state": "TX",
+      "state_name": "Texas",
+      "is_us_50_state": true,
+      "total_organizations": 446,
+      "total_funded_organizations": 299,
+      "total_disclosed_funding_usd": 773542826.64,
+      "total_single_audit_1m_count": 224,
+      "rural_hospitals": {
+        "org_count": 139,
+        "independent_count": 74,
+        "cah_count": 94,
+        "funded_org_count": 114,
+        "disclosed_funding_usd": 222383887.0,
+        "single_audit_1m_count": 86
+      },
+      "fqhcs": {
+        "org_count": 81,
+        "site_count": 621,
+        "funded_org_count": 69,
+        "disclosed_funding_usd": 338990772.16,
+        "single_audit_1m_count": 67
+      },
+      "rhcs": {
+        "org_count": 204,
+        "clinic_count": 365,
+        "provider_based_org_count": 155,
+        "provider_based_clinic_count": 293,
+        "independent_or_group_org_count": 49,
+        "independent_or_group_clinic_count": 72,
+        "funded_org_count": 94,
+        "disclosed_funding_usd": 181524041.0,
+        "single_audit_1m_count": 61
+      },
+      "community_safety_net": {
+        "org_count": 22,
+        "funded_org_count": 22,
+        "disclosed_funding_usd": 30644126.48,
+        "single_audit_1m_count": 10,
+        "behavioral_health_cmhc": 11,
+        "county_public_health": 3,
+        "rural_ems_fire_medical": 4,
+        "tribal_ihs_health": 4
+      }
+    },
+    "UT": {
+      "state": "UT",
+      "state_name": "Utah",
+      "is_us_50_state": true,
+      "total_organizations": 47,
+      "total_funded_organizations": 23,
+      "total_disclosed_funding_usd": 71097625.68,
+      "total_single_audit_1m_count": 19,
+      "rural_hospitals": {
+        "org_count": 20,
+        "independent_count": 9,
+        "cah_count": 13,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 3444460.0,
+        "single_audit_1m_count": 2
+      },
+      "fqhcs": {
+        "org_count": 11,
+        "site_count": 31,
+        "funded_org_count": 11,
+        "disclosed_funding_usd": 49593689.23,
+        "single_audit_1m_count": 11
+      },
+      "rhcs": {
+        "org_count": 7,
+        "clinic_count": 16,
+        "provider_based_org_count": 4,
+        "provider_based_clinic_count": 10,
+        "independent_or_group_org_count": 3,
+        "independent_or_group_clinic_count": 6,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 9,
+        "funded_org_count": 9,
+        "disclosed_funding_usd": 18059476.45,
+        "single_audit_1m_count": 6,
+        "behavioral_health_cmhc": 4,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 4
+      }
+    },
+    "VA": {
+      "state": "VA",
+      "state_name": "Virginia",
+      "is_us_50_state": true,
+      "total_organizations": 97,
+      "total_funded_organizations": 45,
+      "total_disclosed_funding_usd": 125164483.62,
+      "total_single_audit_1m_count": 31,
+      "rural_hospitals": {
+        "org_count": 18,
+        "independent_count": 2,
+        "cah_count": 9,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 27,
+        "site_count": 159,
+        "funded_org_count": 24,
+        "disclosed_funding_usd": 95554433.02,
+        "single_audit_1m_count": 22
+      },
+      "rhcs": {
+        "org_count": 32,
+        "clinic_count": 78,
+        "provider_based_org_count": 22,
+        "provider_based_clinic_count": 65,
+        "independent_or_group_org_count": 10,
+        "independent_or_group_clinic_count": 13,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 907066.0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 20,
+        "funded_org_count": 20,
+        "disclosed_funding_usd": 28702984.6,
+        "single_audit_1m_count": 9,
+        "behavioral_health_cmhc": 15,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 5
+      }
+    },
+    "VI": {
+      "state": "VI",
+      "state_name": "VI",
+      "is_us_50_state": false,
+      "total_organizations": 3,
+      "total_funded_organizations": 2,
+      "total_disclosed_funding_usd": 7420366.0,
+      "total_single_audit_1m_count": 2,
+      "rural_hospitals": {
+        "org_count": 0,
+        "independent_count": 0,
+        "cah_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 2,
+        "site_count": 5,
+        "funded_org_count": 2,
+        "disclosed_funding_usd": 7420366.0,
+        "single_audit_1m_count": 2
+      },
+      "rhcs": {
+        "org_count": 1,
+        "clinic_count": 1,
+        "provider_based_org_count": 0,
+        "provider_based_clinic_count": 0,
+        "independent_or_group_org_count": 1,
+        "independent_or_group_clinic_count": 1,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 0,
+        "funded_org_count": 0,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0,
+        "behavioral_health_cmhc": 0,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 0
+      }
+    },
+    "VT": {
+      "state": "VT",
+      "state_name": "Vermont",
+      "is_us_50_state": true,
+      "total_organizations": 40,
+      "total_funded_organizations": 35,
+      "total_disclosed_funding_usd": 110112699.82,
+      "total_single_audit_1m_count": 26,
+      "rural_hospitals": {
+        "org_count": 12,
+        "independent_count": 8,
+        "cah_count": 8,
+        "funded_org_count": 11,
+        "disclosed_funding_usd": 43421795.0,
+        "single_audit_1m_count": 10
+      },
+      "fqhcs": {
+        "org_count": 11,
+        "site_count": 66,
+        "funded_org_count": 10,
+        "disclosed_funding_usd": 52825428.5,
+        "single_audit_1m_count": 10
+      },
+      "rhcs": {
+        "org_count": 4,
+        "clinic_count": 9,
+        "provider_based_org_count": 3,
+        "provider_based_clinic_count": 8,
+        "independent_or_group_org_count": 1,
+        "independent_or_group_clinic_count": 1,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 4016627.23,
+        "single_audit_1m_count": 1
+      },
+      "community_safety_net": {
+        "org_count": 13,
+        "funded_org_count": 13,
+        "disclosed_funding_usd": 9848849.09,
+        "single_audit_1m_count": 5,
+        "behavioral_health_cmhc": 10,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 3,
+        "tribal_ihs_health": 0
+      }
+    },
+    "WA": {
+      "state": "WA",
+      "state_name": "Washington",
+      "is_us_50_state": true,
+      "total_organizations": 150,
+      "total_funded_organizations": 91,
+      "total_disclosed_funding_usd": 351160342.97,
+      "total_single_audit_1m_count": 46,
+      "rural_hospitals": {
+        "org_count": 41,
+        "independent_count": 33,
+        "cah_count": 38,
+        "funded_org_count": 25,
+        "disclosed_funding_usd": 0,
+        "single_audit_1m_count": 0
+      },
+      "fqhcs": {
+        "org_count": 30,
+        "site_count": 270,
+        "funded_org_count": 25,
+        "disclosed_funding_usd": 177634784.75,
+        "single_audit_1m_count": 23
+      },
+      "rhcs": {
+        "org_count": 43,
+        "clinic_count": 112,
+        "provider_based_org_count": 33,
+        "provider_based_clinic_count": 83,
+        "independent_or_group_org_count": 10,
+        "independent_or_group_clinic_count": 29,
+        "funded_org_count": 5,
+        "disclosed_funding_usd": 17577281.62,
+        "single_audit_1m_count": 4
+      },
+      "community_safety_net": {
+        "org_count": 36,
+        "funded_org_count": 36,
+        "disclosed_funding_usd": 155948276.6,
+        "single_audit_1m_count": 19,
+        "behavioral_health_cmhc": 8,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 1,
+        "tribal_ihs_health": 26
+      }
+    },
+    "WI": {
+      "state": "WI",
+      "state_name": "Wisconsin",
+      "is_us_50_state": true,
+      "total_organizations": 149,
+      "total_funded_organizations": 54,
+      "total_disclosed_funding_usd": 187137697.99,
+      "total_single_audit_1m_count": 36,
+      "rural_hospitals": {
+        "org_count": 72,
+        "independent_count": 20,
+        "cah_count": 58,
+        "funded_org_count": 21,
+        "disclosed_funding_usd": 22914745.0,
+        "single_audit_1m_count": 13
+      },
+      "fqhcs": {
+        "org_count": 21,
+        "site_count": 79,
+        "funded_org_count": 16,
+        "disclosed_funding_usd": 55521279.17,
+        "single_audit_1m_count": 11
+      },
+      "rhcs": {
+        "org_count": 42,
+        "clinic_count": 146,
+        "provider_based_org_count": 42,
+        "provider_based_clinic_count": 146,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 5000000.0,
+        "single_audit_1m_count": 3
+      },
+      "community_safety_net": {
+        "org_count": 14,
+        "funded_org_count": 14,
+        "disclosed_funding_usd": 103701673.82,
+        "single_audit_1m_count": 9,
+        "behavioral_health_cmhc": 2,
+        "county_public_health": 1,
+        "rural_ems_fire_medical": 1,
+        "tribal_ihs_health": 10
+      }
+    },
+    "WV": {
+      "state": "WV",
+      "state_name": "West Virginia",
+      "is_us_50_state": true,
+      "total_organizations": 97,
+      "total_funded_organizations": 58,
+      "total_disclosed_funding_usd": 182766607.14,
+      "total_single_audit_1m_count": 38,
+      "rural_hospitals": {
+        "org_count": 27,
+        "independent_count": 7,
+        "cah_count": 21,
+        "funded_org_count": 14,
+        "disclosed_funding_usd": 17817342.0,
+        "single_audit_1m_count": 5
+      },
+      "fqhcs": {
+        "org_count": 30,
+        "site_count": 408,
+        "funded_org_count": 27,
+        "disclosed_funding_usd": 123625072.14,
+        "single_audit_1m_count": 25
+      },
+      "rhcs": {
+        "org_count": 30,
+        "clinic_count": 55,
+        "provider_based_org_count": 21,
+        "provider_based_clinic_count": 39,
+        "independent_or_group_org_count": 9,
+        "independent_or_group_clinic_count": 16,
+        "funded_org_count": 7,
+        "disclosed_funding_usd": 35824408.0,
+        "single_audit_1m_count": 6
+      },
+      "community_safety_net": {
+        "org_count": 10,
+        "funded_org_count": 10,
+        "disclosed_funding_usd": 5499785.0,
+        "single_audit_1m_count": 2,
+        "behavioral_health_cmhc": 3,
+        "county_public_health": 5,
+        "rural_ems_fire_medical": 2,
+        "tribal_ihs_health": 0
+      }
+    },
+    "WY": {
+      "state": "WY",
+      "state_name": "Wyoming",
+      "is_us_50_state": true,
+      "total_organizations": 43,
+      "total_funded_organizations": 25,
+      "total_disclosed_funding_usd": 110533704.0,
+      "total_single_audit_1m_count": 21,
+      "rural_hospitals": {
+        "org_count": 21,
+        "independent_count": 14,
+        "cah_count": 19,
+        "funded_org_count": 17,
+        "disclosed_funding_usd": 58978179.0,
+        "single_audit_1m_count": 17
+      },
+      "fqhcs": {
+        "org_count": 4,
+        "site_count": 9,
+        "funded_org_count": 3,
+        "disclosed_funding_usd": 5946011.0,
+        "single_audit_1m_count": 2
+      },
+      "rhcs": {
+        "org_count": 14,
+        "clinic_count": 25,
+        "provider_based_org_count": 14,
+        "provider_based_clinic_count": 25,
+        "independent_or_group_org_count": 0,
+        "independent_or_group_clinic_count": 0,
+        "funded_org_count": 1,
+        "disclosed_funding_usd": 400000.0,
+        "single_audit_1m_count": 0
+      },
+      "community_safety_net": {
+        "org_count": 4,
+        "funded_org_count": 4,
+        "disclosed_funding_usd": 45209514.0,
+        "single_audit_1m_count": 2,
+        "behavioral_health_cmhc": 1,
+        "county_public_health": 0,
+        "rural_ems_fire_medical": 0,
+        "tribal_ihs_health": 3
+      }
+    }
+  },
+  "notice": "Strictly public institutional organization-level federal and state records (CMS PECOS, CMS HCRIS, HRSA Data Warehouse, USAspending, SAMHSA, IHS, CDC, USDA Rural Development, and state RHTP portals). Zero personal PII or officer contact details. Single Audit ($1,000,000 threshold under 2 CFR 200.501) applicability depends on actual aggregate federal expenditures in a single fiscal year verified by organization management and its external CPA."
+}

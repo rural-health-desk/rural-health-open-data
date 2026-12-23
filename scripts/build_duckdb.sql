@@ -269,3 +269,65 @@ FROM read_csv_auto('data/supplements/hospital_supporting_foundations.csv', ALL_V
 
 COPY hospital_service_line_deserts TO 'warehouse/hospital_service_line_deserts.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
 COPY hospital_supporting_foundations TO 'warehouse/hospital_supporting_foundations.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
+
+CREATE OR REPLACE TABLE rural_fqhcs AS
+SELECT * FROM read_parquet('data/rural_fqhcs.parquet');
+
+CREATE OR REPLACE TABLE rural_rhcs AS
+SELECT * FROM read_parquet('data/rural_rhcs.parquet');
+
+CREATE OR REPLACE TABLE rural_safety_net_orgs AS
+SELECT * FROM read_parquet('data/rural_safety_net_orgs.parquet');
+
+CREATE OR REPLACE VIEW rural_safety_net_universe AS
+SELECT
+    ccn AS org_key,
+    name AS organization_name,
+    'rural_hospital' AS org_type,
+    state,
+    city AS primary_city,
+    1 AS site_count,
+    verified_facility_award_count AS verified_award_count,
+    total_verified_facility_awards_usd AS total_disclosed_award_usd,
+    CASE WHEN total_verified_facility_awards_usd >= 1000000 THEN 1 ELSE 0 END AS single_audit_1m_flag
+FROM rural_hospitals
+UNION ALL
+SELECT
+    org_key,
+    organization_name,
+    'fqhc' AS org_type,
+    state,
+    primary_city,
+    site_count,
+    verified_award_count,
+    total_disclosed_award_usd,
+    single_audit_1m_flag
+FROM rural_fqhcs
+UNION ALL
+SELECT
+    org_key,
+    organization_name,
+    'rhc' AS org_type,
+    state,
+    primary_city,
+    clinic_count AS site_count,
+    verified_award_count,
+    total_disclosed_award_usd,
+    single_audit_1m_flag
+FROM rural_rhcs
+UNION ALL
+SELECT
+    org_key,
+    organization_name,
+    org_type,
+    state,
+    primary_city,
+    1 AS site_count,
+    verified_award_count,
+    total_disclosed_award_usd,
+    single_audit_1m_flag
+FROM rural_safety_net_orgs;
+
+COPY rural_fqhcs TO 'warehouse/rural_fqhcs.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
+COPY rural_rhcs TO 'warehouse/rural_rhcs.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
+COPY rural_safety_net_orgs TO 'warehouse/rural_safety_net_orgs.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);

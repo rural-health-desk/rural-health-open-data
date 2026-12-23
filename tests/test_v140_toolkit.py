@@ -48,10 +48,14 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
     assert oa_path.is_file()
     oa = json.loads(oa_path.read_text(encoding="utf-8"))
     assert oa["openapi"] == "3.1.0"
-    assert oa["info"]["version"] == "1.8.0"
+    assert oa["info"]["version"] == "2.0.0"
     assert oa["servers"][0]["url"] == "https://rhd-open-data.jbrilliant97.workers.dev"
     for route in (
         "/v1/health",
+        "/v1/universe/summary",
+        "/v1/organizations",
+        "/v1/organizations/audit-exposure",
+        "/v1/states/{code}/ecosystem",
         "/v1/hospitals/{id}/quality-capital",
         "/v1/hospitals/{id}/service-lines",
         "/v1/multi-grant-match",
@@ -73,12 +77,13 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
 
     server = json.loads((MCP_DIR / "server.json").read_text(encoding="utf-8"))
     meta = server["_meta"]["com.ruralhealthdesk/open-data"]
-    assert server["version"] == "1.7.0"
-    assert meta["api_version"] == "1.8.0"
+    assert server["version"] == "2.0.0"
+    assert meta["api_version"] == "2.0.0"
     assert meta["dataset_sha256"] == EXPECTED_SHA
+    assert len(meta["universe_sha256"]) == 64
     assert len(meta["grant_calendar_sha256"]) == 64
     assert len(meta["pbc_crosswalk_sha256"]) == 64
-    assert len(meta["tools"]) == 17
+    assert len(meta["tools"]) == 21
     assert len(meta["prompts"]) == 5
     assert len(meta["resources"]) == 5
 
@@ -94,6 +99,8 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
         "06_cpa_single_audit_watch.sql",
         "07_year2_rfa_urgent_targets.sql",
         "08_state_peer_benchmarks.sql",
+        "09_state_rural_safety_net_ecosystem.sql",
+        "10_cross_universe_single_audit_1m.sql",
     ],
 )
 def test_all_eight_sql_queries_run_in_sqlite_and_duckdb(sql_name: str) -> None:
@@ -104,9 +111,40 @@ def test_all_eight_sql_queries_run_in_sqlite_and_duckdb(sql_name: str) -> None:
     assert len(sqlite_rows) > 0, f"{sql_name} returned 0 rows in SQLite"
 
     con = duckdb.connect()
-    for tbl in ("rural_hospitals", "rhtp_award_actions", "rhtp_states", "state_signals"):
+    for tbl in (
+        "rural_hospitals",
+        "rhtp_award_actions",
+        "rhtp_states",
+        "state_signals",
+        "rural_fqhcs",
+        "rural_rhcs",
+        "rural_safety_net_orgs",
+    ):
         pq_path = (WAREHOUSE_DIR / f"{tbl}.parquet").as_posix()
         con.execute(f"CREATE VIEW {tbl} AS SELECT * FROM read_parquet('{pq_path}')")
+    con.execute(
+        """
+        CREATE VIEW rural_safety_net_universe AS
+        SELECT ccn AS org_key, name AS organization_name, 'rural_hospital' AS org_type,
+               state, city AS primary_city, 1 AS site_count,
+               verified_facility_award_count AS verified_award_count,
+               total_verified_facility_awards_usd AS total_disclosed_award_usd,
+               CASE WHEN total_verified_facility_awards_usd >= 1000000 THEN 1 ELSE 0 END AS single_audit_1m_flag
+        FROM rural_hospitals
+        UNION ALL
+        SELECT org_key, organization_name, 'fqhc', state, primary_city, site_count,
+               verified_award_count, total_disclosed_award_usd, single_audit_1m_flag
+        FROM rural_fqhcs
+        UNION ALL
+        SELECT org_key, organization_name, 'rhc', state, primary_city, clinic_count,
+               verified_award_count, total_disclosed_award_usd, single_audit_1m_flag
+        FROM rural_rhcs
+        UNION ALL
+        SELECT org_key, organization_name, org_type, state, primary_city, 1,
+               verified_award_count, total_disclosed_award_usd, single_audit_1m_flag
+        FROM rural_safety_net_orgs
+        """
+    )
     duck_rows = con.execute(sql_text).fetchall()
     assert len(duck_rows) == len(sqlite_rows), (
         f"{sql_name}: DuckDB rows {len(duck_rows)} vs SQLite rows {len(sqlite_rows)}"
@@ -122,7 +160,7 @@ def test_python_and_duckdb_examples_execute_cleanly() -> None:
     )
     payload = json.loads(res_quick.stdout)
     assert payload["ok"] is True
-    assert payload["mcp_tools"] == 17
+    assert payload["mcp_tools"] == 21
     assert payload["mcp_prompts"] == 5
 
     res_duck = subprocess.run(
@@ -143,7 +181,7 @@ def test_institutional_docs_completeness_and_hygiene() -> None:
         assert "200.501(h)" not in text.lower(), f"Obsolete 200.501(h) in {doc_name}"
         assert "glenview" not in text.lower(), f"Location tag in {doc_name}"
         assert "san antonio" not in text.lower(), f"Location tag in {doc_name}"
-        assert "1.7.0" in text, f"{doc_name} missing 1.7.0 reference"
+        assert "2.0.0" in text, f"{doc_name} missing 2.0.0 reference"
 
 
 def test_supplements_manifest_sha256_and_hygiene() -> None:
@@ -194,3 +232,86 @@ def test_v5_service_lines_and_foundations_parquets() -> None:
         f"SELECT COUNT(DISTINCT ccn) FROM read_parquet('{fdn_pq.as_posix()}')"
     ).fetchone()[0]
     assert distinct_ccns == 570
+
+
+def test_v200_rural_safety_net_universe_parquets_manifest_and_zero_pii() -> None:
+    import hashlib
+    import pyarrow.parquet as pq
+
+    data_dir = REPO_ROOT / "data"
+    u_manifest_path = data_dir / "rural-universe-manifest.json"
+    u_summary_path = data_dir / "rural_universe_summary.json"
+    assert u_manifest_path.is_file() and u_summary_path.is_file()
+
+    u_manifest = json.loads(u_manifest_path.read_text(encoding="utf-8"))
+    u_summary = json.loads(u_summary_path.read_text(encoding="utf-8"))
+    assert u_manifest["schema_version"] == "2.0.0"
+    assert u_manifest["hospital_worker_snapshot_sha256"] == EXPECTED_SHA
+    assert u_manifest["universe_sha256"] == u_summary["universe_sha256"]
+    assert u_summary["national_totals"]["total_organizations"] == 6816
+    assert u_summary["national_totals"]["total_facilities_and_sites"] == 19542
+    assert u_summary["national_totals"]["total_single_audit_1m_organizations"] == 2159
+
+    for rel_path, meta in u_manifest["files"].items():
+        fp = REPO_ROOT / rel_path
+        assert fp.is_file(), f"Missing universe file {rel_path}"
+        raw = fp.read_bytes()
+        assert len(raw) == meta["bytes"], f"Byte mismatch on {rel_path}"
+        assert hashlib.sha256(raw).hexdigest() == meta["sha256"], f"SHA mismatch on {rel_path}"
+
+    expected_parquets = {
+        "rural_fqhcs.parquet": (1542, 17, "org_key"),
+        "rural_rhcs.parquet": (2449, 20, "org_key"),
+        "rural_safety_net_orgs.parquet": (986, 18, "org_key"),
+    }
+    con = duckdb.connect()
+    forbidden_cols = {"email", "contact_email", "ceo_name", "cfo_name", "officer_name", "phone", "suppressed_reg074"}
+
+    for fname, (exp_rows, exp_cols, pk) in expected_parquets.items():
+        dp = data_dir / fname
+        wp = WAREHOUSE_DIR / fname
+        assert dp.is_file() and wp.is_file()
+        dtbl = pq.read_table(dp)
+        wtbl = pq.read_table(wp)
+        assert dtbl.num_rows == exp_rows == wtbl.num_rows
+        assert len(dtbl.column_names) == exp_cols == len(wtbl.column_names)
+        assert [(f.name, f.type) for f in dtbl.schema] == [(f.name, f.type) for f in wtbl.schema]
+        assert pk in dtbl.column_names
+        assert forbidden_cols.isdisjoint({c.lower() for c in dtbl.column_names})
+        rows_json = json.dumps(dtbl.to_pylist(), ensure_ascii=False)
+        assert "@" not in rows_json, f"Email indicator leaked in {fname}"
+        assert "\u2014" not in rows_json, f"Em dash leaked in {fname}"
+        assert "reg074" not in rows_json.lower(), f"Internal suppression token leaked in {fname}"
+        dk_rows = con.execute(f"SELECT COUNT(*) FROM read_parquet('{dp.as_posix()}')").fetchone()[0]
+        assert dk_rows == exp_rows
+
+    # Verify honest NULL convention on unmatched FQHCs and RHCs (never coerced to 0)
+    for fname in ("rural_fqhcs.parquet", "rural_rhcs.parquet"):
+        dp = (data_dir / fname).as_posix()
+        unmatched, nulls, zeros = con.execute(
+            f"SELECT COUNT(*), SUM(CASE WHEN total_disclosed_award_usd IS NULL THEN 1 ELSE 0 END), "
+            f"SUM(CASE WHEN total_disclosed_award_usd = 0 THEN 1 ELSE 0 END) "
+            f"FROM read_parquet('{dp}') WHERE verified_award_count = 0"
+        ).fetchone()
+        assert unmatched == nulls and zeros == 0, f"{fname} violated honest NULL rule: {(unmatched, nulls, zeros)}"
+
+    # Verify RHC clinic_model taxonomy and Safety-Net 4-class taxonomy
+    rhc_models = {
+        r[0]
+        for r in con.execute(
+            f"SELECT DISTINCT clinic_model FROM read_parquet('{(data_dir / 'rural_rhcs.parquet').as_posix()}')"
+        ).fetchall()
+    }
+    assert rhc_models == {"provider_based", "independent_or_group"}
+    sn_types = {
+        r[0]
+        for r in con.execute(
+            f"SELECT DISTINCT org_type FROM read_parquet('{(data_dir / 'rural_safety_net_orgs.parquet').as_posix()}')"
+        ).fetchall()
+    }
+    assert sn_types == {
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems_fire_medical",
+        "tribal_ihs_health",
+    }

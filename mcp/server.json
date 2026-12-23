@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
-  "description": "Read-only US rural hospital, CMS HCRIS, HRSA, RHTP, and 2 CFR 200 public data MCP server.",
-  "version": "1.7.0",
+  "description": "Read-only US rural healthcare safety-net, RHTP, FQHC, RHC, and 2 CFR 200 public data MCP server.",
+  "version": "2.0.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -19,10 +19,12 @@
     "com.ruralhealthdesk/open-data": {
       "server_id": "rural-health-desk-open-data",
       "release_id": "2026-12-22-v2",
+      "universe_release_id": "2026-12-23-universe-v1",
       "dataset_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
+      "universe_sha256": "a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757",
       "grant_calendar_sha256": "e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f",
       "pbc_crosswalk_sha256": "f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2",
-      "api_version": "1.8.0",
+      "api_version": "2.0.0",
       "read_only": true,
       "authentication": {
         "required": false,
@@ -178,6 +180,38 @@
           "idempotentHint": true,
           "openWorldHint": false,
           "description": "Retrieve SHA-verified, strictly null-safe CMS Q3 2026 POS service-line capabilities and care-desert flags (exact null preservation on the 6 unreported POS rows) plus entity-level zero-PII supporting hospital foundations (IRS EO BMF and SOI Form 990)."
+        },
+        {
+          "name": "get_rural_universe_summary",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Retrieve national and state-level totals across the full US rural healthcare safety-net universe (Rural Hospitals, FQHCs, Independent and Provider-Based RHCs, Behavioral Health/CMHCs, County Public Health, Rural EMS/Fire-Medical, and Tribal/IHS Health)."
+        },
+        {
+          "name": "search_rural_organizations",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Filter non-hospital rural safety-net organizations (FQHCs, RHCs, Behavioral Health, County Public Health, Rural EMS, Tribal Health) by state, org_type, clinic_model, text query, funded status, or $1M+ Single Audit flag. Zero personal PII."
+        },
+        {
+          "name": "get_state_rural_ecosystem",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Retrieve a unified single-call state rural healthcare safety-net briefing combining CMS RHTP allocations and outlays with Rural Hospitals, FQHCs, RHCs, Community Safety-Net organizations, and top funded non-hospital organizations."
+        },
+        {
+          "name": "get_rural_single_audit_exposure",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Rank states and organizations crossing the $1,000,000 Single Audit threshold (2 CFR 200.501) across Rural Hospitals, FQHCs, RHCs, and Community Safety-Net grantees. Public-record synthesis only, not a CPA audit opinion."
         }
       ],
       "prompts": [

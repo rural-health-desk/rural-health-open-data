@@ -194,12 +194,30 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
                 }
             )
 
+    fqhc_rows: list[dict[str, Any]] = []
+    rhc_rows: list[dict[str, Any]] = []
+    safety_net_rows: list[dict[str, Any]] = []
+    if importlib.util.find_spec("pyarrow") is not None:
+        import pyarrow.parquet as pq  # type: ignore
+
+        for fname, target in (
+            ("rural_fqhcs.parquet", fqhc_rows),
+            ("rural_rhcs.parquet", rhc_rows),
+            ("rural_safety_net_orgs.parquet", safety_net_rows),
+        ):
+            fp = data_dir / fname
+            if fp.is_file():
+                target.extend(pq.read_table(fp).to_pylist())
+
     return {
         "manifest": manifest,
         "rhtp_states": state_rows,
         "rural_hospitals": hospital_rows,
         "rhtp_award_actions": award_rows,
         "state_signals": signal_rows,
+        "rural_fqhcs": fqhc_rows,
+        "rural_rhcs": rhc_rows,
+        "rural_safety_net_orgs": safety_net_rows,
     }
 
 
@@ -333,6 +351,119 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
                 rule_id TEXT NOT NULL,
                 source_url TEXT NOT NULL
             );
+
+            CREATE TABLE rural_fqhcs (
+                org_key TEXT PRIMARY KEY,
+                organization_name TEXT NOT NULL,
+                state TEXT NOT NULL,
+                primary_city TEXT NOT NULL,
+                site_count INTEGER NOT NULL,
+                states_served TEXT NOT NULL,
+                sample_ccn TEXT,
+                sample_npi TEXT,
+                verified_award_count INTEGER NOT NULL,
+                total_disclosed_award_usd REAL,
+                latest_award_date TEXT,
+                has_rhtp_award INTEGER NOT NULL,
+                has_hrsa_award INTEGER NOT NULL,
+                has_usda_award INTEGER NOT NULL,
+                programs_summary TEXT,
+                single_audit_1m_flag INTEGER NOT NULL,
+                source_url TEXT NOT NULL
+            );
+
+            CREATE TABLE rural_rhcs (
+                org_key TEXT PRIMARY KEY,
+                organization_name TEXT NOT NULL,
+                clinic_model TEXT NOT NULL,
+                hospital_affiliated INTEGER NOT NULL,
+                linked_hospital_ccn TEXT,
+                state TEXT NOT NULL,
+                primary_city TEXT NOT NULL,
+                clinic_count INTEGER NOT NULL,
+                states_served TEXT NOT NULL,
+                sample_ccn TEXT,
+                sample_npi TEXT,
+                verified_award_count INTEGER NOT NULL,
+                total_disclosed_award_usd REAL,
+                latest_award_date TEXT,
+                has_rhtp_award INTEGER NOT NULL,
+                has_hrsa_award INTEGER NOT NULL,
+                has_usda_award INTEGER NOT NULL,
+                programs_summary TEXT,
+                single_audit_1m_flag INTEGER NOT NULL,
+                source_url TEXT NOT NULL
+            );
+
+            CREATE TABLE rural_safety_net_orgs (
+                org_key TEXT PRIMARY KEY,
+                organization_name TEXT NOT NULL,
+                org_type TEXT NOT NULL,
+                state TEXT NOT NULL,
+                primary_city TEXT,
+                verified_award_count INTEGER NOT NULL,
+                total_disclosed_award_usd REAL NOT NULL,
+                latest_award_date TEXT,
+                has_rhtp_award INTEGER NOT NULL,
+                has_hrsa_award INTEGER NOT NULL,
+                has_samhsa_award INTEGER NOT NULL,
+                has_ihs_award INTEGER NOT NULL,
+                has_cdc_award INTEGER NOT NULL,
+                has_usda_award INTEGER NOT NULL,
+                programs_summary TEXT NOT NULL,
+                single_audit_1m_flag INTEGER NOT NULL,
+                dataset_provenance TEXT NOT NULL,
+                source_url TEXT NOT NULL
+            );
+
+            CREATE VIEW rural_safety_net_universe AS
+            SELECT
+                ccn AS org_key,
+                name AS organization_name,
+                'rural_hospital' AS org_type,
+                state,
+                city AS primary_city,
+                1 AS site_count,
+                verified_facility_award_count AS verified_award_count,
+                total_verified_facility_awards_usd AS total_disclosed_award_usd,
+                CASE WHEN total_verified_facility_awards_usd >= 1000000 THEN 1 ELSE 0 END AS single_audit_1m_flag
+            FROM rural_hospitals
+            UNION ALL
+            SELECT
+                org_key,
+                organization_name,
+                'fqhc' AS org_type,
+                state,
+                primary_city,
+                site_count,
+                verified_award_count,
+                total_disclosed_award_usd,
+                single_audit_1m_flag
+            FROM rural_fqhcs
+            UNION ALL
+            SELECT
+                org_key,
+                organization_name,
+                'rhc' AS org_type,
+                state,
+                primary_city,
+                clinic_count AS site_count,
+                verified_award_count,
+                total_disclosed_award_usd,
+                single_audit_1m_flag
+            FROM rural_rhcs
+            UNION ALL
+            SELECT
+                org_key,
+                organization_name,
+                org_type,
+                state,
+                primary_city,
+                1 AS site_count,
+                verified_award_count,
+                total_disclosed_award_usd,
+                single_audit_1m_flag
+            FROM rural_safety_net_orgs;
             """
         )
 
@@ -369,6 +500,9 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
         insert_rows("rural_hospitals", rows_bundle["rural_hospitals"])
         insert_rows("rhtp_award_actions", rows_bundle["rhtp_award_actions"])
         insert_rows("state_signals", rows_bundle["state_signals"])
+        insert_rows("rural_fqhcs", rows_bundle.get("rural_fqhcs", []))
+        insert_rows("rural_rhcs", rows_bundle.get("rural_rhcs", []))
+        insert_rows("rural_safety_net_orgs", rows_bundle.get("rural_safety_net_orgs", []))
 
         cur.executescript(
             """
@@ -378,6 +512,9 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
             CREATE INDEX idx_awards_ccn ON rhtp_award_actions (ccn);
             CREATE INDEX idx_awards_alias ON rhtp_award_actions (is_alias_entity, state);
             CREATE INDEX idx_signals_state ON state_signals (state, category);
+            CREATE INDEX idx_fqhcs_state ON rural_fqhcs (state, single_audit_1m_flag);
+            CREATE INDEX idx_rhcs_state ON rural_rhcs (state, clinic_model, single_audit_1m_flag);
+            CREATE INDEX idx_safety_net_state_type ON rural_safety_net_orgs (state, org_type, single_audit_1m_flag);
             """
         )
         con.commit()
@@ -577,6 +714,9 @@ def _build_optional_duckdb_or_parquet(
             "state_signals.parquet",
             "hospital_service_line_deserts.parquet",
             "hospital_supporting_foundations.parquet",
+            "rural_fqhcs.parquet",
+            "rural_rhcs.parquet",
+            "rural_safety_net_orgs.parquet",
         ):
             p = warehouse_dir / name
             if p.is_file():

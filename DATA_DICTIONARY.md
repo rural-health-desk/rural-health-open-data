@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Release: `2026-12-22-v2` (plus v5 supplements) | Toolkit Version: `1.7.0` | API Version: `1.8.0` | Data License: CC BY 4.0
+Release: `2026-12-22-v2` + `2026-12-23-universe-v1` (plus v5 supplements) | Toolkit Version: `2.0.0` | API Version: `2.0.0` | Data License: CC BY 4.0
 
 Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed Apache Parquet, DuckDB, and SQLite) follows a strict missing-value convention: unreported public-filing fields and unmatched hospital award totals remain blank (SQL `NULL`), never coerced to `0`.
 
@@ -119,6 +119,86 @@ Four immutable, zero-PII reference datasets are served directly by the live Clou
 - **2027 Multi-Grant Funding Calendar** (`GET /v1/grant-deadlines`, MCP `get_grant_deadlines`): 85 active and upcoming opportunities spanning state RHTP RFAs, 50-state Year 2 RHTP cycles, HRSA FORHP, HHS-HRSA, USDA Rural Development, FCC RHC, and live Grants.gov postings (`grant_calendar_sha256`: `e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f`).
 - **Rural CAH Single Audit PBC Crosswalk** (`GET /v1/compliance/pbc-crosswalk`, MCP `get_cpa_pbc_checklist`): Canonical 6-folder, 23-item Prepared By Client crosswalk reconciled across 7 rural CPA audit firms (`pbc_crosswalk_sha256`: `f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2`).
 - **Additive CC BY 4.0 Supplements** (`data/supplements/`, `GET /v1/supplements`, verified by `data/supplements/supplements-manifest.json`): `fac-cpa-national-summary.json` (aggregate GSA FAC CPA firm graph), `rhtp-state-delta-watch.json` (post-snapshot OR/WA/VA/CA delta watch), `cah-cpa-pbc-crosswalk.json`, and `national-2027-grant-calendar.csv`.
+
+## 6. Expanded Rural Healthcare Safety-Net Universe Tables (v2.0.0, Release `2026-12-23-universe-v1`)
+
+Three strictly zero-PII ZSTD-compressed Apache Parquet tables are committed in `data/` and mirrored into `warehouse/` alongside a unified `rural_safety_net_universe` DuckDB/SQLite view and `data/rural_universe_summary.json` (`universe_sha256`: `a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757`):
+
+### 6.1 `rural_fqhcs` (`data/rural_fqhcs.parquet`, `warehouse/rural_fqhcs.parquet`)
+
+1,542 rows (covering 11,136 CMS PECOS sites) | 17 Parquet columns | Primary key: `org_key`
+
+| Column | Type | Nullable | Definition |
+| :--- | :--- | :---: | :--- |
+| `org_key` | VARCHAR | No | Deterministic normalized organization key (`name\|state`). |
+| `organization_name` | VARCHAR | No | Cleaned institutional organization name from CMS PECOS FQHC enrollments. |
+| `state` | VARCHAR | No | Primary 2-letter US state or territory postal code (most sites). |
+| `primary_city` | VARCHAR | No | Primary city in the primary state. |
+| `site_count` | INT32 | No | Total CMS PECOS certified FQHC sites operated by the organization. |
+| `states_served` | VARCHAR | No | Comma-separated sorted list of 2-letter states/territories served. |
+| `sample_ccn` | VARCHAR | Yes | Representative 6-character CMS Certification Number. |
+| `sample_npi` | VARCHAR | Yes | Representative 10-digit institutional NPI. |
+| `verified_award_count` | INT32 | No | Count of deduplicated recent FY2024-FY2027 verified public healthcare awards. |
+| `total_disclosed_award_usd` | DOUBLE | Yes | Total disclosed recent public award USD; strictly `NULL` when `verified_award_count = 0`. |
+| `latest_award_date` | VARCHAR | Yes | Latest ISO award date (`YYYY-MM-DD`); `NULL` when source file reports fiscal year only. |
+| `has_rhtp_award` | INT32 | No | `1` if matched to an executed CMS RHTP (`ALN 93.798`) subaward, `0` otherwise. |
+| `has_hrsa_award` | INT32 | No | `1` if matched to a recent HRSA Health Center (`H80`/`93.224`/`93.527`/`93.526`) or FORHP award. |
+| `has_usda_award` | INT32 | No | `1` if matched to a USDA Rural Development healthcare award (`10.766`/`10.855`). |
+| `programs_summary` | VARCHAR | Yes | Comma-separated summary of matched federal/state funding families. |
+| `single_audit_1m_flag` | INT32 | No | `1` if `total_disclosed_award_usd >= 1,000,000`, `0` otherwise (`2 CFR 200.501` indicator). |
+| `source_url` | VARCHAR | No | Primary public `.gov` award or CMS PECOS source URL. |
+
+### 6.2 `rural_rhcs` (`data/rural_rhcs.parquet`, `warehouse/rural_rhcs.parquet`)
+
+2,449 institutional organizations (covering 5,581 CMS-certified Rural Health Clinics; 42 sole-proprietor physician PII records excluded and 88 mapped to institutional clinic DBA names) | 20 Parquet columns | Primary key: `org_key`
+
+| Column | Type | Nullable | Definition |
+| :--- | :--- | :---: | :--- |
+| `org_key` | VARCHAR | No | Deterministic normalized organization key (`name\|state`). |
+| `organization_name` | VARCHAR | No | Cleaned institutional organization or clinic DBA name (zero personal-only physician names). |
+| `clinic_model` | VARCHAR | No | `provider_based` (CMS PB-RHC CCN ranges `3400-3499`/`3975-3999`/`8500-8999` or hospital-matched) vs. `independent_or_group`. |
+| `hospital_affiliated` | INT32 | No | `1` if `provider_based`, `0` otherwise. |
+| `linked_hospital_ccn` | VARCHAR | Yes | Matched CCN in `rural_hospitals` when directly affiliated with a tracked rural hospital (prevents cross-table double counting). |
+| `state` | VARCHAR | No | Primary 2-letter US state or territory postal code. |
+| `primary_city` | VARCHAR | No | Primary clinic city. |
+| `clinic_count` | INT32 | No | Count of CMS-certified RHC sites operated by the organization. |
+| `states_served` | VARCHAR | No | Comma-separated sorted states served. |
+| `sample_ccn` | VARCHAR | Yes | Representative CMS Certification Number. |
+| `sample_npi` | VARCHAR | Yes | Representative institutional NPI. |
+| `verified_award_count` | INT32 | No | Count of deduplicated recent public healthcare awards (non-hospital-linked RHC awards). |
+| `total_disclosed_award_usd` | DOUBLE | Yes | Total disclosed award USD; strictly `NULL` when unmatched. |
+| `latest_award_date` | VARCHAR | Yes | Latest ISO award date; `NULL` if fiscal-year only. |
+| `has_rhtp_award` | INT32 | No | `1` if matched to an executed CMS RHTP award. |
+| `has_hrsa_award` | INT32 | No | `1` if matched to a recent HRSA award. |
+| `has_usda_award` | INT32 | No | `1` if matched to a recent USDA Rural Development award. |
+| `programs_summary` | VARCHAR | Yes | Comma-separated funding families. |
+| `single_audit_1m_flag` | INT32 | No | `1` if `total_disclosed_award_usd >= 1,000,000`, `0` otherwise. |
+| `source_url` | VARCHAR | No | Primary public `.gov` award or CMS PECOS URL. |
+
+### 6.3 `rural_safety_net_orgs` (`data/rural_safety_net_orgs.parquet`, `warehouse/rural_safety_net_orgs.parquet`)
+
+986 curated funded non-hospital, non-FQHC, non-RHC rural healthcare safety-net grantees across 49 states | 18 Parquet columns | Primary key: `org_key`
+
+| Column | Type | Nullable | Definition |
+| :--- | :--- | :---: | :--- |
+| `org_key` | VARCHAR | No | Deterministic normalized organization key (`name\|state`). |
+| `organization_name` | VARCHAR | No | Clean institutional name (excludes urban universities, consulting firms, state prime agencies, commercial chains, K-12 districts, and non-healthcare agencies). |
+| `org_type` | VARCHAR | No | Institutional class: `behavioral_health_cmhc`, `county_public_health`, `rural_ems_fire_medical`, or `tribal_ihs_health`. |
+| `state` | VARCHAR | No | 2-letter US state postal code. |
+| `primary_city` | VARCHAR | Yes | City reported in public award records; `NULL` if absent. |
+| `verified_award_count` | INT32 | No | Count of deduplicated recent verified public healthcare awards. |
+| `total_disclosed_award_usd` | DOUBLE | No | Sum of deduplicated recent verified public awards in USD (`> 0`). |
+| `latest_award_date` | VARCHAR | Yes | Latest ISO award date (`YYYY-MM-DD`). |
+| `has_rhtp_award` | INT32 | No | `1` if funded under CMS RHTP (`ALN 93.798`). |
+| `has_hrsa_award` | INT32 | No | `1` if funded under HRSA programs. |
+| `has_samhsa_award` | INT32 | No | `1` if funded under SAMHSA behavioral health/CCBHC/SUD programs. |
+| `has_ihs_award` | INT32 | No | `1` if funded under Indian Health Service (IHS) compacts or tribal health grants. |
+| `has_cdc_award` | INT32 | No | `1` if funded under CDC public health grants. |
+| `has_usda_award` | INT32 | No | `1` if funded under USDA Rural Development Community Facilities or Telemedicine (`10.766`/`10.855`). |
+| `programs_summary` | VARCHAR | No | Comma-separated funding families. |
+| `single_audit_1m_flag` | INT32 | No | `1` if `total_disclosed_award_usd >= 1,000,000`, `0` otherwise. |
+| `dataset_provenance` | VARCHAR | No | Public registry lineage label (for example, `CMS RHTP / USAspending`, `HRSA Data Warehouse`). |
+| `source_url` | VARCHAR | No | Direct HTTPS public `.gov` or official portal source URL. |
 
 ## Scope and Boundary Notice
 

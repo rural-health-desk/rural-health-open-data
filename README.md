@@ -4,16 +4,24 @@
 
 Native Apache Parquet tables, DuckDB and SQLite local warehouse builders,
 cryptographically verified release files, runnable Python and SQL toolkits, and
-drop-in MCP client configurations (17 read-only tools) for the **Rural Health Desk** public
-rural hospital, Rural Health Transformation Program (RHTP), and `2 CFR Part 200`
-reference dataset.
+drop-in MCP client configurations (21 read-only tools) for the **Rural Health Desk** public
+rural healthcare safety-net universe (Rural Hospitals, FQHCs, Rural Health Clinics,
+Behavioral Health/CMHCs, County Public Health, Rural EMS, and Tribal/IHS Health),
+Rural Health Transformation Program (RHTP), and `2 CFR Part 200` reference dataset.
 
-Built for rural hospital CFOs, healthcare CPAs, State Offices of Rural Health
-(SORHs), state hospital associations, researchers, journalists, and AI
+Built for rural healthcare CFOs, healthcare CPAs, State Offices of Rural Health
+(SORHs), state hospital and primary care associations, researchers, journalists, and AI
 assistants who require reproducible, cryptographically verified public figures
 with zero login and zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22-v2`, Toolkit v1.7.0, API/MCP v1.8.0)
+## Dataset Coverage (Release `2026-12-22-v2` + Universe `2026-12-23-universe-v1`, Toolkit v2.0.0, API/MCP v2.0.0)
+
+- **Expanded Rural Healthcare Safety-Net Universe (`6,816` organizations covering `19,542` facilities and sites, `$11.96B` disclosed recent funding, `2,159` organizations at `$1M+` Single Audit exposure; `universe_sha256`: `a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757`):**
+  - **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`, `warehouse/rural_hospitals.parquet`): 763 funded across 37 states ($1,216,367,842 disclosed USD, 397 at $1M+, 860 independent, 1,384 CAHs).
+  - **1,542 Federally Qualified Health Centers** (`data/rural_fqhcs.parquet`, `warehouse/rural_fqhcs.parquet`): 11,136 CMS PECOS sites across 55 states and territories (1,289 funded totaling $6,782,255,175 in recent FY2024-FY2027 public awards, 1,187 at $1M+).
+  - **2,449 institutional Rural Health Clinics** (`data/rural_rhcs.parquet`, `warehouse/rural_rhcs.parquet`): 5,581 CMS-certified clinics across 46 states and territories (1,827 `provider_based` / 4,292 clinics including 460 linked to tracked rural hospitals; 622 `independent_or_group` / 1,289 clinics; 444 funded non-hospital-linked organizations totaling $1,097,089,227, 219 at $1M+; 42 sole-proprietor physician PII records excluded and 88 remapped to institutional DBA names).
+  - **986 curated Rural Community Safety-Net Grantees** (`data/rural_safety_net_orgs.parquet`, `warehouse/rural_safety_net_orgs.parquet`): non-hospital funded organizations across 49 states totaling $2,860,532,948 (356 at $1M+): `behavioral_health_cmhc` (330 orgs, 98 at $1M+), `county_public_health` (197 orgs, 45 at $1M+), `rural_ems_fire_medical` (149 orgs, 12 at $1M+), and `tribal_ihs_health` (310 orgs, 201 at $1M+).
+  - **Canonical Universe Summary and Manifest** (`data/rural_universe_summary.json`, `data/rural-universe-manifest.json`): exact national and per-state parity across all 5 organization classes.
 
 - **50 US states** (`data/rhtp-50-state-summary.csv`,
   `warehouse/rhtp_states.parquet`): Year 1 and Year 2 RHTP allocations ($20.0B
@@ -63,9 +71,10 @@ citation standards.
 
 ## Apache Parquet and DuckDB Quickstart
 
-Six ZSTD-compressed Apache Parquet tables (~375 KB total) are shipped directly
-in `warehouse/` for instant columnar queries in DuckDB, PyArrow, Polars, or
-Pandas without a build step:
+Nine ZSTD-compressed Apache Parquet tables (~640 KB total) are shipped directly
+in `warehouse/` (with the three expanded safety-net universe source Parquet tables
+committed canonically in `data/`) for instant columnar queries in DuckDB, PyArrow,
+Polars, or Pandas without a build step:
 
 | Parquet Table | Rows | Columns | Size |
 | :--- | ---: | ---: | ---: |
@@ -75,6 +84,9 @@ Pandas without a build step:
 | `warehouse/state_signals.parquet` | 204 | 10 | ~12 KB |
 | `warehouse/hospital_service_line_deserts.parquet` | 1,839 | 52 | ~120 KB |
 | `warehouse/hospital_supporting_foundations.parquet` | 640 | 24 | ~45 KB |
+| `data/rural_fqhcs.parquet` (`warehouse/rural_fqhcs.parquet`) | 1,542 | 17 | ~88 KB |
+| `data/rural_rhcs.parquet` (`warehouse/rural_rhcs.parquet`) | 2,449 | 20 | ~122 KB |
+| `data/rural_safety_net_orgs.parquet` (`warehouse/rural_safety_net_orgs.parquet`) | 986 | 18 | ~53 KB |
 
 ```bash
 pip install -r requirements.txt
@@ -115,8 +127,10 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/06_cpa_single_audit_watch.sql` | External CPAs, CFOs | State-grouped $1M+ Single Audit exposure candidates with alias counts, system awards, and state outlay pace. |
 | `queries/07_year2_rfa_urgent_targets.sql` | Hospital Leaders, SORHs | Unfunded independent CAHs across MO, WY, MS, CO, and KS ranked by Year 2 pool, HPSA score, and operating margin. |
 | `queries/08_state_peer_benchmarks.sql` | Associations, Analysts | 50-state rural hospital peer benchmarks with funded vs. unmatched counts, award ranges, and CMS metric averages. |
+| `queries/09_state_rural_safety_net_ecosystem.sql` | SORHs, Associations | Unified 50-state rural healthcare safety-net ecosystem combining RHTP allocations with Hospitals, FQHCs, RHCs, and Community Safety-Net Grantees. |
+| `queries/10_cross_universe_single_audit_1m.sql` | External CPAs, CFOs | Cross-universe $1,000,000+ Single Audit threshold exposure ranked by state across all rural safety-net organization classes. |
 
-## Public Read-Only REST API and MCP v1.8.0 Server (Toolkit v1.7.0)
+## Public Read-Only REST API and MCP v2.0.0 Server (Toolkit v2.0.0)
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -130,10 +144,13 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
 
-### REST Endpoints (v1.8.0)
+### REST Endpoints (v2.0.0)
 
 - `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
-- `GET /v1/states`, `GET /v1/states/{code}`, `GET /v1/states/{code}/benchmark`
+- `GET /v1/universe/summary` (national and optional state-level totals across Rural Hospitals, FQHCs, RHCs, Behavioral Health, County Public Health, Rural EMS, and Tribal Health)
+- `GET /v1/organizations` (filterable zero-PII directory of non-hospital safety-net orgs by `state`, `org_type`, `clinic_model`, `q`, `funded_only`, `single_audit_only`, `limit`; `no-store` when `q` filtered)
+- `GET /v1/organizations/audit-exposure` (cross-universe `$1M+` Single Audit threshold exposure ranking across hospitals, FQHCs, RHCs, and community grantees by state)
+- `GET /v1/states`, `GET /v1/states/{code}`, `GET /v1/states/{code}/benchmark`, `GET /v1/states/{code}/ecosystem` (unified single-call state rural safety-net briefing)
 - `GET /v1/hospitals`, `GET /v1/hospitals/{id}`, `GET /v1/hospitals/{id}/quality-capital`, `GET /v1/hospitals/{id}/service-lines`, `GET /v1/compare?ccns=...` (2 to 5 hospitals, `no-store`)
 - `GET /v1/multi-grant-match` (164-opportunity 2027 catalog, county-exact Regional Commissions, `no-store`)
 - `GET /v1/grant-deadlines` (filterable 85-opportunity 2027 funding calendar, `no-store`)
@@ -144,9 +161,9 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - `GET /v1/eligibility-check`, `GET /v1/procurement-check` (`no-store`)
 - `GET /v1/national-benchmarks`, `GET /v1/signals`, `GET /v1/supplements`
 
-### MCP v1.8.0 Read-Only Tools (17 Tools, All Annotated Read-Only)
+### MCP v2.0.0 Read-Only Tools (21 Tools, All Annotated Read-Only)
 
-All 17 tools declare `readOnlyHint: true`, `destructiveHint: false`,
+All 21 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 `idempotentHint: true`, and `openWorldHint: false`.
 
 | Tool | Purpose |
@@ -168,8 +185,12 @@ All 17 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 | `match_hospital_grants` | Match a hospital or state/county FIPS against the 164-opportunity 2027 Multi-Grant Catalog (`no-store`). |
 | `get_hospital_quality_and_capital` | Retrieve null-safe CMS Care Compare quality metrics and HCRIS plant-age, RHC, and swing-bed signals. |
 | `get_hospital_service_deserts_and_foundations` | Retrieve null-safe CMS Q3 2026 POS service-line gaps and zero-PII IRS Form 990 supporting hospital foundations. |
+| `get_rural_universe_summary` | National and optional state-level totals across all 5 rural healthcare safety-net organization classes. |
+| `search_rural_organizations` | Search and filter FQHCs, Independent/Provider-Based RHCs, Behavioral Health/CMHCs, County Public Health, Rural EMS, and Tribal Health orgs. |
+| `get_state_rural_ecosystem` | Single-call state rural healthcare safety-net briefing (RHTP + Hospitals + FQHCs + RHCs + Community Safety-Net + top funded orgs). |
+| `get_rural_single_audit_exposure` | Cross-universe `$1,000,000+` Single Audit (`2 CFR 200.501`) threshold exposure ranking across all safety-net classes by state. |
 
-### MCP v1.8.0 Workflow Prompts (5 Prompts)
+### MCP v2.0.0 Workflow Prompts (5 Prompts)
 
 - `hospital_executive_brief`: Board-ready factual brief for one rural hospital (`ccn_or_slug`).
 - `single_audit_risk_assessment`: `2 CFR 200.501` readiness and PBC crosswalk assessment (`ccn_or_slug`, optional `fiscal_year_spend_usd`).
@@ -184,7 +205,7 @@ Read-only MCP resources: `rhd://summary`, `rhd://states`,
 
 | Client | File |
 | :--- | :--- |
-| **Official MCP Registry Descriptor (v1.7.0 / API v1.8.0)** | `mcp/server.json` |
+| **Official MCP Registry Descriptor (v2.0.0 / API v2.0.0)** | `mcp/server.json` |
 | **Claude Desktop** | `mcp/claude-desktop.json` |
 | **Claude Code CLI** | `bash mcp/claude-code.sh` |
 | **Cursor** | `mcp/cursor-mcp.json` |

@@ -93,6 +93,30 @@ def main() -> int:
         """
     ).fetchone()
     print(f"  total_actions={prov[0]} https_verified={prov[1]} alias_entity_matches={prov[2]}")
+
+    fqhcs_pq = (DATA_DIR / "rural_fqhcs.parquet").as_posix()
+    rhcs_pq = (DATA_DIR / "rural_rhcs.parquet").as_posix()
+    sn_pq = (DATA_DIR / "rural_safety_net_orgs.parquet").as_posix()
+    print("\n5. Expanded Rural Healthcare Safety-Net Universe (v2.0.0):")
+    u_rows = con.execute(
+        f"""
+        SELECT 'rural_hospitals' AS cls, COUNT(*) AS orgs, COUNT(*) AS sites,
+               SUM(CASE WHEN total_verified_facility_awards_usd >= 1000000 THEN 1 ELSE 0 END) AS sa_1m
+        FROM read_parquet('{hospitals_pq}')
+        UNION ALL
+        SELECT 'fqhcs', COUNT(*), SUM(site_count), SUM(single_audit_1m_flag)
+        FROM read_parquet('{fqhcs_pq}')
+        UNION ALL
+        SELECT 'rhcs', COUNT(*), SUM(clinic_count), SUM(single_audit_1m_flag)
+        FROM read_parquet('{rhcs_pq}')
+        UNION ALL
+        SELECT org_type, COUNT(*), COUNT(*), SUM(single_audit_1m_flag)
+        FROM read_parquet('{sn_pq}')
+        GROUP BY org_type
+        """
+    ).fetchall()
+    for r in u_rows:
+        print(f"  {r[0]:<25} orgs={r[1]:>5} sites={r[2]:>6} single_audit_1m={r[3]:>4}")
     return 0
 
 

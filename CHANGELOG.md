@@ -3,6 +3,18 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [2.0.0] - Expanded Rural Healthcare Safety-Net Universe (`2026-12-23-universe-v1`, API/MCP v2.0.0)
+
+### Added
+- **Full Rural Healthcare Safety-Net Universe (`data/*.parquet`, `warehouse/*.parquet`):** Expanded the open-data warehouse from rural hospitals alone to `6,816` public organizations covering `19,542` facilities and sites (`$11.96B` disclosed recent funding, `2,159` organizations at `$1M+` Single Audit exposure, `universe_sha256`: `a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757`) while keeping 100% backward compatibility with the immutable Release `2026-12-22-v2` rural hospital baseline (`1,839` hospitals, `763` funded across `37` states, `4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`):
+  - `data/rural_fqhcs.parquet` (`1,542` FQHCs, `11,136` CMS PECOS sites, `1,289` funded, `$6.78B`, `1,187` at `$1M+`)
+  - `data/rural_rhcs.parquet` (`2,449` institutional RHCs, `5,581` clinics: `1,827` `provider_based` and `622` `independent_or_group`; `444` funded non-hospital-linked, `$1.10B`, `219` at `$1M+`; zero personal-only physician names)
+  - `data/rural_safety_net_orgs.parquet` (`986` curated funded non-hospital safety-net orgs across `49` states, `$2.86B`, `356` at `$1M+`: `330` `behavioral_health_cmhc`, `197` `county_public_health`, `149` `rural_ems_fire_medical`, `310` `tribal_ihs_health`)
+  - `data/rural_universe_summary.json` and `data/rural-universe-manifest.json`
+- **4 New REST Endpoints and 4 New Read-Only MCP Tools (17 to 21 Tools):** Deployed live on `rhd-open-data` v2.0.0 (`7 ms` Worker cold startup, `observability: false`, zero DB bindings): `GET /v1/universe/summary` (`get_rural_universe_summary`), `GET /v1/organizations` (`search_rural_organizations`), `GET /v1/states/{code}/ecosystem` (`get_state_rural_ecosystem`), and `GET /v1/organizations/audit-exposure` (`get_rural_single_audit_exposure`).
+- **Unified DuckDB/SQLite View and New Analyst Queries:** Added `rural_safety_net_universe` view in `scripts/build_duckdb.sql` and `scripts/build_warehouse.py`, plus `queries/09_state_rural_safety_net_ecosystem.sql` and `queries/10_cross_universe_single_audit_1m.sql`.
+- **Synchronized MCP Registry & OpenAPI 3.1.0:** Upgraded `mcp/server.json` (21 tools) and `mcp/openapi-chatgpt.json` to v2.0.0, expanded `examples/duckdb_rhtp_analysis.py` and `examples/python_api_quickstart.py`, and extended CI and pytest verification across all 9 Parquet tables.
+
 ## [1.7.0] - Release `2026-12-22-v2` Core + v5 Supplements (API/MCP v1.8.0)
 
 ### Added

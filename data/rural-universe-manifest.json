@@ -1,0 +1,47 @@
+{
+  "schema_version": "2.0.0",
+  "universe_release_id": "2026-12-23-universe-v1",
+  "hospital_baseline_release_id": "2026-12-22-v2",
+  "hospital_worker_snapshot_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
+  "as_of_date": "2026-12-23",
+  "license_data": "CC-BY-4.0",
+  "universe_sha256": "a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757",
+  "national_totals": {
+    "total_organizations": 6816,
+    "total_facilities_and_sites": 19542,
+    "total_funded_organizations": 3482,
+    "total_disclosed_funding_usd": 11956245192.65,
+    "total_single_audit_1m_organizations": 2159
+  },
+  "hygiene_audit": {
+    "zero_personal_pii": true,
+    "zero_personal_emails": true,
+    "zero_service_prices": true,
+    "rhc_sole_proprietor_pii_excluded_orgs": 42,
+    "rhc_sole_proprietor_pii_excluded_sites": 45,
+    "rhc_sole_proprietor_remapped_to_institutional_dba": 88,
+    "optout_ledger_excluded_orgs": 3
+  },
+  "files": {
+    "data/rural_fqhcs.parquet": {
+      "bytes": 87496,
+      "rows": 1542,
+      "sha256": "099872b65a2c7b517a467e1a7daaea5a8f362964feafc861649cf858b9cb6f87"
+    },
+    "data/rural_rhcs.parquet": {
+      "bytes": 122076,
+      "rows": 2449,
+      "sha256": "abb504fd6d376822c1447cdcfd9b38e16c0a2270c40d5ebd90fc586ac56a2acf"
+    },
+    "data/rural_safety_net_orgs.parquet": {
+      "bytes": 52843,
+      "rows": 986,
+      "sha256": "dbe378853144a1292a90cfc9dedf876dd70b2e4e0322072f91470ebdf43b1ba5"
+    },
+    "data/rural_universe_summary.json": {
+      "bytes": 81937,
+      "rows": 55,
+      "sha256": "ae237d7deac4478ea94b8375c89bf7b42db29629c61250618741ba5bf864b5a0"
+    }
+  }
+}

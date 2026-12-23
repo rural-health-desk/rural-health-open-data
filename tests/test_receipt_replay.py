@@ -204,7 +204,7 @@ def test_p0_p1_data_hygiene_and_null_conventions(built_warehouse: dict) -> None:
 def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
     db_path = WAREHOUSE_DIR / "rural_health_desk.sqlite"
     expected_sqls = sorted(QUERIES_DIR.glob("*.sql"))
-    assert len(expected_sqls) == 8
+    assert len(expected_sqls) == 10
 
     results: dict[str, list[dict]] = {}
     for sql_file in expected_sqls:
@@ -865,7 +865,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "1.7.0"
+    assert server_cfg["version"] == "2.0.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url
@@ -896,6 +896,10 @@ def test_mcp_configs_valid() -> None:
         "match_hospital_grants",
         "get_hospital_quality_and_capital",
         "get_hospital_service_deserts_and_foundations",
+        "get_rural_universe_summary",
+        "search_rural_organizations",
+        "get_state_rural_ecosystem",
+        "get_rural_single_audit_exposure",
     ]
     assert len(meta["prompts"]) == 5
     assert len(meta["resources"]) == 5
