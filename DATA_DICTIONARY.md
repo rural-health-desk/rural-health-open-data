@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Release: `2026-12-22-v2` | Toolkit / API Version: `1.5.0` | Data License: CC BY 4.0
+Release: `2026-12-22-v2` | Toolkit Version: `1.6.0` | API Version: `1.7.0` | Data License: CC BY 4.0
 
 Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed Apache Parquet, DuckDB, and SQLite) follows a strict missing-value convention: unreported public-filing fields and unmatched hospital award totals remain blank (SQL `NULL`), never coerced to `0`.
 
@@ -109,9 +109,12 @@ Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed 
 | `rule_id` | VARCHAR | No | Deterministic rule identifier that produced the signal. |
 | `source_url` | VARCHAR | No | Primary public source or state portal URL. |
 
-## 5. Additional Live API Datasets (v1.5.0)
+## 5. Additional Live API Datasets (API v1.7.0 / Toolkit v1.6.0)
 
-Two additional immutable, zero-PII reference datasets are served directly by the live Cloudflare Worker (`https://rhd-open-data.jbrilliant97.workers.dev`) and verified by SHA-256 digests in `/.well-known/mcp.json` and `mcp/server.json`:
+Four immutable, zero-PII reference datasets are served directly by the live Cloudflare Worker (`https://rhd-open-data.jbrilliant97.workers.dev`) alongside the core Release `2026-12-22-v2` bundle:
+
+- **CMS Care Compare Quality & HCRIS Capital Signals** (`GET /v1/hospitals/{id}/quality-capital`, MCP `get_hospital_quality_and_capital`): Null-safe Star Rating, Birthing-Friendly, OP-18b ED median wait, SEP-1, HCAHPS, CEHRT, HRRP, HCRIS Average Age of Plant (`15+` yr modernization flag), provider-based RHC/FQHC counts, swing-bed days, and HIT assets across 1,839 rural hospitals.
+- **164-Opportunity National 2027 Multi-Grant Catalog** (`GET /v1/multi-grant-match`, MCP `match_hospital_grants`): County-exact Federal Regional Commission matching (ARC, DRA, NBRC, SBRC, Denali, SCRC) and 38 rural health foundations (`no-store`).
 
 - **2027 Multi-Grant Funding Calendar** (`GET /v1/grant-deadlines`, MCP `get_grant_deadlines`): 85 active and upcoming opportunities spanning state RHTP RFAs, 50-state Year 2 RHTP cycles, HRSA FORHP, HHS-HRSA, USDA Rural Development, FCC RHC, and live Grants.gov postings (`grant_calendar_sha256`: `e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f`).
 - **Rural CAH Single Audit PBC Crosswalk** (`GET /v1/compliance/pbc-crosswalk`, MCP `get_cpa_pbc_checklist`): Canonical 6-folder, 23-item Prepared By Client crosswalk reconciled across 7 rural CPA audit firms (`pbc_crosswalk_sha256`: `f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2`).

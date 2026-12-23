@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Rural Health Desk Open Data API",
-    "version": "1.5.0",
+    "version": "1.7.0",
     "summary": "Read-only public REST API and Streamable HTTP MCP server for US rural hospital, RHTP, and 2 CFR Part 200 reference datasets.",
     "description": "Serves immutable public-record snapshots compiled from CMS HCRIS Form 2552-10 cost reports, HRSA Data Warehouse shortage designations, USAspending.gov obligation and outlay records, state RHTP agency notices, and deterministic 2 CFR Part 200 / P.L. 119-21 compliance references. Strictly read-only, hospital-side, and free of executive PII. Informational public-record synthesis only. Not a CPA audit opinion or legal advice.",
     "license": {
@@ -124,7 +124,7 @@
                     },
                     "version": {
                       "type": "string",
-                      "example": "1.4.0"
+                      "example": "1.7.0"
                     },
                     "read_only": {
                       "type": "boolean"
@@ -664,6 +664,69 @@
         }
       }
     },
+    "/v1/hospitals/{id}/quality-capital": {
+      "get": {
+        "operationId": "getHospitalQualityAndCapital",
+        "summary": "Retrieve null-safe CMS Care Compare quality and CMS HCRIS capital, plant-age, and RHC signals",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "171362"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CMS Care Compare quality and HCRIS capital signals with SHA-256 receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Hospital quality and capital signals",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid hospital identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Hospital not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/compare": {
       "get": {
         "operationId": "compareHospitals",
@@ -842,6 +905,113 @@
         }
       }
     },
+    "/v1/multi-grant-match": {
+      "get": {
+        "operationId": "matchHospitalGrants",
+        "summary": "Match a rural hospital or county FIPS against the 164-opportunity 2027 Multi-Grant Catalog (no-store)",
+        "parameters": [
+          {
+            "name": "ccn_or_slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9-]+$",
+              "example": "171362"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "example": "IA"
+            }
+          },
+          {
+            "name": "county_fips",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{5}$"
+            }
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "rhtp",
+                "commission",
+                "foundation",
+                "hrsa_hhs",
+                "usda",
+                "fcc",
+                "federal_other"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "open",
+                "dated",
+                "rolling"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 164,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matched 2027 grants with county-exact Regional Commission and foundation filtering (Cache-Control: no-store)."
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Hospital not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/compliance/pbc-crosswalk": {
       "get": {
         "operationId": "getCpaPbcChecklist",
@@ -922,6 +1092,58 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v1/compliance/pbc-readiness": {
+      "get": {
+        "operationId": "checkPbcReadiness",
+        "summary": "Score 6-folder, 23-item Single Audit PBC readiness and open gap list (no-store)",
+        "parameters": [
+          {
+            "name": "cpa_firm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "general",
+                "dza",
+                "forvis_mazars",
+                "wipfli",
+                "eide_bailly",
+                "blue_co",
+                "lutz",
+                "cla"
+              ]
+            }
+          },
+          {
+            "name": "ready_codes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "PBC-01A,PBC-02A"
+            }
+          },
+          {
+            "name": "in_progress_codes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "PBC-03A"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Computed readiness percentages per folder and open gap list with Cache-Control: no-store."
+          },
+          "400": {
+            "description": "Invalid CPA firm or PBC code."
           }
         }
       }
@@ -1745,54 +1967,6 @@
           }
         }
       }
-    },
-    "/v1/compliance/pbc-readiness": {
-      "get": {
-        "operationId": "checkPbcReadiness",
-        "summary": "Score 6-folder, 23-item rural CAH Single Audit PBC readiness and open gaps (no-store, zero retention)",
-        "parameters": [
-          {
-            "name": "cpa_firm",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "ready_codes",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "in_progress_codes",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "na_codes",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Folder-by-folder readiness percentages and open gap summary"
-          },
-          "400": {
-            "description": "Validation error"
-          }
-        }
-      }
     }
   },
   "components": {
@@ -1814,11 +1988,11 @@
         "properties": {
           "release_id": {
             "type": "string",
-            "example": "2026-12-22"
+            "example": "2026-12-22-v2"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba"
+            "example": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
           },
           "query_id": {
             "type": "string"
@@ -1897,7 +2071,7 @@
           },
           "version": {
             "type": "string",
-            "example": "1.4.0"
+            "example": "1.7.0"
           },
           "endpoint": {
             "type": "string",
@@ -1942,11 +2116,11 @@
           },
           "release_id": {
             "type": "string",
-            "example": "2026-12-22"
+            "example": "2026-12-22-v2"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba"
+            "example": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
           },
           "docs_url": {
             "type": "string",
@@ -2513,15 +2687,15 @@
         "properties": {
           "current_version": {
             "type": "string",
-            "example": "1.4.0"
+            "example": "1.7.0"
           },
           "current_release_id": {
             "type": "string",
-            "example": "2026-12-22"
+            "example": "2026-12-22-v2"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "cfd93ef705fb5faa1e206f79f9a38f77feca029cc3be41ce936a029c10d227ba"
+            "example": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
           },
           "architecture": {
             "type": "object",

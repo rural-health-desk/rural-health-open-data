@@ -48,10 +48,12 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
     assert oa_path.is_file()
     oa = json.loads(oa_path.read_text(encoding="utf-8"))
     assert oa["openapi"] == "3.1.0"
-    assert oa["info"]["version"] == "1.5.0"
+    assert oa["info"]["version"] == "1.7.0"
     assert oa["servers"][0]["url"] == "https://rhd-open-data.jbrilliant97.workers.dev"
     for route in (
         "/v1/health",
+        "/v1/hospitals/{id}/quality-capital",
+        "/v1/multi-grant-match",
         "/v1/compare",
         "/v1/grant-deadlines",
         "/v1/compliance/pbc-crosswalk",
@@ -70,11 +72,12 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
 
     server = json.loads((MCP_DIR / "server.json").read_text(encoding="utf-8"))
     meta = server["_meta"]["com.ruralhealthdesk/open-data"]
-    assert server["version"] == "1.5.0"
+    assert server["version"] == "1.6.0"
+    assert meta["api_version"] == "1.7.0"
     assert meta["dataset_sha256"] == EXPECTED_SHA
     assert len(meta["grant_calendar_sha256"]) == 64
     assert len(meta["pbc_crosswalk_sha256"]) == 64
-    assert len(meta["tools"]) == 14
+    assert len(meta["tools"]) == 16
     assert len(meta["prompts"]) == 5
     assert len(meta["resources"]) == 5
 
@@ -118,7 +121,7 @@ def test_python_and_duckdb_examples_execute_cleanly() -> None:
     )
     payload = json.loads(res_quick.stdout)
     assert payload["ok"] is True
-    assert payload["mcp_tools"] == 14
+    assert payload["mcp_tools"] == 16
     assert payload["mcp_prompts"] == 5
 
     res_duck = subprocess.run(
@@ -139,7 +142,7 @@ def test_institutional_docs_completeness_and_hygiene() -> None:
         assert "200.501(h)" not in text.lower(), f"Obsolete 200.501(h) in {doc_name}"
         assert "glenview" not in text.lower(), f"Location tag in {doc_name}"
         assert "san antonio" not in text.lower(), f"Location tag in {doc_name}"
-        assert "1.5.0" in text, f"{doc_name} missing 1.5.0 reference"
+        assert "1.6.0" in text, f"{doc_name} missing 1.6.0 reference"
 
 
 def test_supplements_manifest_sha256_and_hygiene() -> None:

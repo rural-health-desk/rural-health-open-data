@@ -3,6 +3,13 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [1.6.0] - Release `2026-12-22-v2` (API/MCP v1.7.0)
+
+### Added
+- **MCP Tool #16 (`get_hospital_quality_and_capital`) and REST Endpoint (`/v1/hospitals/{id}/quality-capital`):** Documented SHA-verified, strictly null-safe CMS Care Compare quality metrics and CMS HCRIS Form 2552-10 plant-age (`>= 15` yr flag), provider-based RHC/FQHC, and swing-bed capital signals across all 1,839 rural hospitals.
+- **MCP Tool #15 (`match_hospital_grants`) and REST Endpoint (`/v1/multi-grant-match`):** Documented county-exact 164-opportunity National 2027 Multi-Grant Catalog matching (ARC, DRA, NBRC, SBRC, Denali, SCRC) and 38 rural health foundations (`Cache-Control: no-store`).
+- **Companion Public Authority Sync (`ruralhealthdesk.com`):** Updated toolkit docs, `mcp/server.json` (16 read-only tools), and `mcp/openapi-chatgpt.json` (OpenAPI 3.1.0, API v1.7.0) aligned with **50 State Year 2 RFA Prep Guides**, **7 zero-GA CFO tools**, and immutable Release `2026-12-22-v2` (`4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`).
+
 ## [1.5.0] - Release `2026-12-22-v2`
 
 ### Added
