@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Release: `2026-12-22-v2` + `2026-12-23-universe-v1` (plus v5 supplements) | Toolkit Version: `2.0.0` | API Version: `2.0.0` | Data License: CC BY 4.0
+Release: `2026-12-22-v2` + `2026-12-23-universe-v1` + `2026-12-23-deadlines-v1` (plus v5 supplements) | Toolkit Version: `2.1.0` | API Version: `2.1.0` | Data License: CC BY 4.0
 
 Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed Apache Parquet, DuckDB, and SQLite) follows a strict missing-value convention: unreported public-filing fields and unmatched hospital award totals remain blank (SQL `NULL`), never coerced to `0`.
 
@@ -199,6 +199,28 @@ Three strictly zero-PII ZSTD-compressed Apache Parquet tables are committed in `
 | `single_audit_1m_flag` | INT32 | No | `1` if `total_disclosed_award_usd >= 1,000,000`, `0` otherwise. |
 | `dataset_provenance` | VARCHAR | No | Public registry lineage label (for example, `CMS RHTP / USAspending`, `HRSA Data Warehouse`). |
 | `source_url` | VARCHAR | No | Direct HTTPS public `.gov` or official portal source URL. |
+
+## 7. Canonical 2027 Rural Grant Deadlines Table (v2.1.0, Release `2026-12-23-deadlines-v1`)
+
+### 7.1 `rural_grant_deadlines` (`data/rural_grant_deadlines.parquet`, `warehouse/rural_grant_deadlines.parquet`)
+
+95 verified active and upcoming 2027 opportunities (`54` `state_rhtp` covering all 50 states + `41` `federal_nofo`, zero expired dates prior to `2026-12-23`) | 13 Parquet columns | Primary key: `deadline_id` | `deadlines_sha256`: `837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6`
+
+| Column | Type | Nullable | Definition |
+| :--- | :--- | :---: | :--- |
+| `deadline_id` | VARCHAR | No | Deterministic unique opportunity identifier (for example, `RHTP-MO-CAT3-CAT4-2027`, `RHTP-Y2-KS`, `FED-HRSA-27-019`). |
+| `program_scope` | VARCHAR | No | Funding tier scope: `state_rhtp` or `federal_nofo`. |
+| `agency_or_state` | VARCHAR | No | Administering state RHTP agency or federal agency/operating division (for example, `HRSA FORHP`, `USDA Rural Development`). |
+| `state_code` | VARCHAR | No | 2-letter US state postal code for state RHTP RFAs, or `ALL` for national federal NOFOs. |
+| `program_name` | VARCHAR | No | Official funding program or Year 2 RFA title. |
+| `opportunity_number` | VARCHAR | No | Published NOFO / RFA / ALN identifier (empty string if state portal has not yet posted a solicitation number). |
+| `close_date` | VARCHAR | No | Confirmed or projected ISO close date (`YYYY-MM-DD`, strictly `>= 2026-12-23`), or empty string `""` for rolling or quarterly forecast windows. |
+| `window_label` | VARCHAR | No | Plain-English deadline or expected cycle label (for example, `January 13, 2027` or `Q1 2027 Forecast`). |
+| `status` | VARCHAR | No | Verified schedule status: `open_confirmed`, `forecast_2027`, or `rolling_2027`. |
+| `eligible_org_types` | VARCHAR | No | Pipe-delimited subset of tracked rural safety-net classes (`rural_hospital`, `fqhc`, `rhc`, `behavioral_health_cmhc`, `county_public_health`, `rural_ems_fire_medical`, `tribal_ihs_health`). |
+| `estimated_funding_usd` | DOUBLE | Yes | Published total pool or estimated funding amount in USD; `NULL` when unstated in official notice. |
+| `focus_areas` | VARCHAR | No | Concise scope and eligible project summary. |
+| `source_url` | VARCHAR | No | Direct verified HTTPS `.gov` or official administering state portal URL. |
 
 ## Scope and Boundary Notice
 

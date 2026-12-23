@@ -1,4 +1,4 @@
-"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v2.0.0) and toolkit v2.0.0.
+"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v2.1.0) and toolkit v2.1.0.
 
 Uses only the Python standard library (urllib.request and json).
 Run live against the Cloudflare Worker:
@@ -17,7 +17,7 @@ import urllib.request
 from typing import Any
 
 BASE_URL = "https://rhd-open-data.jbrilliant97.workers.dev"
-USER_AGENT = "rural-health-open-data-quickstart/2.0.0"
+USER_AGENT = "rural-health-open-data-quickstart/2.1.0"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -58,13 +58,13 @@ def run_selftest() -> int:
     server = json.loads(server_path.read_text(encoding="utf-8"))
     openapi = json.loads(openapi_path.read_text(encoding="utf-8"))
 
-    assert server["version"] == "2.0.0"
-    assert openapi["info"]["version"] == "2.0.0"
+    assert server["version"] == "2.1.0"
+    assert openapi["info"]["version"] == "2.1.0"
     assert (
         server["_meta"]["com.ruralhealthdesk/open-data"]["dataset_sha256"]
         == manifest["worker_snapshot_sha256"]
     )
-    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]) == 21
+    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]) == 24
     assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["prompts"]) == 5
     print(
         json.dumps(
@@ -87,7 +87,20 @@ def run_live() -> int:
     health = get_json("/v1/health")
     print(
         f"Health: ok={health['ok']} version={health['version']} "
-        f"sha={health['dataset_sha256'][:12]} universe_orgs={health.get('universe_organizations')}"
+        f"sha={health['dataset_sha256'][:12]} universe_orgs={health.get('universe_organizations')} "
+        f"deadlines={health.get('grant_deadlines_tracked')} mcp_tools={health.get('mcp_tools')}"
+    )
+
+    mo_dl = get_json("/v1/deadlines?state=MO&limit=5")
+    print(f"MO 2027 Deadlines ({mo_dl['data']['total_matches']} total matched, showing {mo_dl['data']['returned_count']}):")
+    for row in mo_dl["data"]["deadlines"][:3]:
+        print(f"  {row['deadline_id']} [{row['status']}] {row['window_label']} - {row['program_name']}")
+
+    ks_brief = get_json("/v1/states/KS/rfa-brief")
+    print(
+        f"KS RFA Brief: y2=${ks_brief['data']['state_rhtp_summary']['y2_alloc_m']}M "
+        f"orgs={ks_brief['data']['safety_net_eligible_counts']['total_organizations']} "
+        f"audit_1m={ks_brief['data']['single_audit_1m_exposure']['total_single_audit_1m_organizations']}"
     )
 
     eco = get_json("/v1/states/KS/ecosystem?top_limit=3")

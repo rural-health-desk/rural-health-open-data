@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.1.0",
+  "release_id": "2026-12-23-deadlines-v1",
+  "as_of_date": "2026-12-23",
+  "deadlines_sha256": "837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6",
+  "counts": {
+    "total_deadlines": 95,
+    "state_rhtp": 54,
+    "federal_nofo": 41,
+    "open_confirmed": 6,
+    "forecast_2027": 81,
+    "rolling_2027": 8,
+    "dated_deadlines": 27,
+    "states_covered": 50
+  },
+  "files": {
+    "data/rural_grant_deadlines.parquet": {
+      "rows": 95,
+      "columns": 13,
+      "bytes": 16268,
+      "sha256": "837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6"
+    },
+    "data/rural-grant-deadlines-v1.json": {
+      "rows": 95,
+      "bytes": 73997,
+      "sha256": "b7b3de19507b219fe7438abd06d109453b7c3814fa10171fa45279703e129194"
+    }
+  },
+  "hygiene_audit": {
+    "zero_expired_deadlines": true,
+    "min_active_close_date": "2026-12-23",
+    "zero_personal_pii": true,
+    "zero_em_dashes": true,
+    "zero_double_hyphens": true,
+    "zero_exclamation_marks": true,
+    "all_50_states_covered": true
+  }
+}

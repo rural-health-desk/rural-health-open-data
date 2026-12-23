@@ -4,9 +4,10 @@
 
 Native Apache Parquet tables, DuckDB and SQLite local warehouse builders,
 cryptographically verified release files, runnable Python and SQL toolkits, and
-drop-in MCP client configurations (21 read-only tools) for the **Rural Health Desk** public
+drop-in MCP client configurations (24 read-only tools) for the **Rural Health Desk** public
 rural healthcare safety-net universe (Rural Hospitals, FQHCs, Rural Health Clinics,
 Behavioral Health/CMHCs, County Public Health, Rural EMS, and Tribal/IHS Health),
+2027 rural grant deadlines (50-state RHTP Year 2 RFAs and verified federal rural NOFOs),
 Rural Health Transformation Program (RHTP), and `2 CFR Part 200` reference dataset.
 
 Built for rural healthcare CFOs, healthcare CPAs, State Offices of Rural Health
@@ -14,7 +15,12 @@ Built for rural healthcare CFOs, healthcare CPAs, State Offices of Rural Health
 assistants who require reproducible, cryptographically verified public figures
 with zero login and zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22-v2` + Universe `2026-12-23-universe-v1`, Toolkit v2.0.0, API/MCP v2.0.0)
+## Dataset Coverage (Release `2026-12-22-v2` + Universe `2026-12-23-universe-v1` + Deadlines `2026-12-23-deadlines-v1`, Toolkit v2.1.0, API/MCP v2.1.0)
+
+- **Canonical 2027 Rural Grant Deadlines (`95` verified active/upcoming opportunities across all 50 states, `0` expired records; `deadlines_sha256`: `837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6`):**
+  - **54 State RHTP Year 2 RFA Windows (`data/rural_grant_deadlines.parquet`, `warehouse/rural_grant_deadlines.parquet`):** All 50 state Year 2 RHTP RFA calendars with verified `.gov` / official state portal URLs, state pool USD, and eligible safety-net organization classes, including confirmed January 2027 close dates (MO Jan 13, WY Maternal Jan 15, MS EMS Jan 22, WY Healthy Community Jan 29).
+  - **41 Federal Rural Healthcare NOFOs:** Strictly upcoming or 2027 rolling/forecasted opportunities across HRSA BPHC Section 330 (including posted Dec 30, 2026 and Jan 8, 2027 SAC cohorts), HRSA FORHP, USDA Rural Development Community Facilities and DLT, SAMHSA Behavioral Health/CCBHC/Rural EMS, IHS Tribal Health, CDC Public Health Infrastructure, FCC Rural Health Care, and HHS ASPR HPP (`100%` `.gov` source URLs, zero expired 2025/2026 notices).
+  - **Canonical Manifest and JSON Snapshot** (`data/rural-grant-deadlines-manifest.json`, `data/rural-grant-deadlines-v1.json`): Exact row counts, column counts, and SHA-256 verification digests.
 
 - **Expanded Rural Healthcare Safety-Net Universe (`6,816` organizations covering `19,542` facilities and sites, `$11.96B` disclosed recent funding, `2,159` organizations at `$1M+` Single Audit exposure; `universe_sha256`: `a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757`):**
   - **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`, `warehouse/rural_hospitals.parquet`): 763 funded across 37 states ($1,216,367,842 disclosed USD, 397 at $1M+, 860 independent, 1,384 CAHs).
@@ -71,10 +77,10 @@ citation standards.
 
 ## Apache Parquet and DuckDB Quickstart
 
-Nine ZSTD-compressed Apache Parquet tables (~640 KB total) are shipped directly
-in `warehouse/` (with the three expanded safety-net universe source Parquet tables
-committed canonically in `data/`) for instant columnar queries in DuckDB, PyArrow,
-Polars, or Pandas without a build step:
+Ten ZSTD-compressed Apache Parquet tables (~656 KB total) are shipped directly
+in `warehouse/` (with the four expanded universe and 2027 grant deadlines Parquet
+tables committed canonically in `data/`) for instant columnar queries in DuckDB,
+PyArrow, Polars, or Pandas without a build step:
 
 | Parquet Table | Rows | Columns | Size |
 | :--- | ---: | ---: | ---: |
@@ -87,6 +93,7 @@ Polars, or Pandas without a build step:
 | `data/rural_fqhcs.parquet` (`warehouse/rural_fqhcs.parquet`) | 1,542 | 17 | ~88 KB |
 | `data/rural_rhcs.parquet` (`warehouse/rural_rhcs.parquet`) | 2,449 | 20 | ~122 KB |
 | `data/rural_safety_net_orgs.parquet` (`warehouse/rural_safety_net_orgs.parquet`) | 986 | 18 | ~53 KB |
+| `data/rural_grant_deadlines.parquet` (`warehouse/rural_grant_deadlines.parquet`) | 95 | 13 | ~16 KB |
 
 ```bash
 pip install -r requirements.txt
@@ -129,8 +136,9 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/08_state_peer_benchmarks.sql` | Associations, Analysts | 50-state rural hospital peer benchmarks with funded vs. unmatched counts, award ranges, and CMS metric averages. |
 | `queries/09_state_rural_safety_net_ecosystem.sql` | SORHs, Associations | Unified 50-state rural healthcare safety-net ecosystem combining RHTP allocations with Hospitals, FQHCs, RHCs, and Community Safety-Net Grantees. |
 | `queries/10_cross_universe_single_audit_1m.sql` | External CPAs, CFOs | Cross-universe $1,000,000+ Single Audit threshold exposure ranked by state across all rural safety-net organization classes. |
+| `queries/11_open_2027_rural_grant_deadlines.sql` | CFOs, Grant Writers, SORHs | Chronological 2027 State RHTP Year 2 RFAs and active federal rural healthcare NOFOs joined with state Year 2 pools and outlay pace. |
 
-## Public Read-Only REST API and MCP v2.0.0 Server (Toolkit v2.0.0)
+## Public Read-Only REST API and MCP v2.1.0 Server (Toolkit v2.1.0)
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -144,9 +152,12 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
 
-### REST Endpoints (v2.0.0)
+### REST Endpoints (v2.1.0)
 
 - `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
+- `GET /v1/deadlines` (canonical 95-record 2027 rural healthcare grant deadlines filterable by `state`, `org_type`, `program_scope`, `status`, `q`, `limit`, ordered chronologically with confirmed dates first, `no-store`)
+- `GET /v1/organizations/{id}/match-grants` (tailored open 2027 state RHTP + eligible federal NOFO matching and `$1M` Single Audit readiness across all `6,816` tracked rural hospitals and safety-net orgs, `no-store`)
+- `GET /v1/states/{code}/rfa-brief` (unified single-call 2027 State RHTP Year 2 RFA and Safety-Net Brief combining state RHTP pool, RFA windows, eligible federal NOFOs, safety-net org counts, and cross-universe `$1M+` Single Audit exposure)
 - `GET /v1/universe/summary` (national and optional state-level totals across Rural Hospitals, FQHCs, RHCs, Behavioral Health, County Public Health, Rural EMS, and Tribal Health)
 - `GET /v1/organizations` (filterable zero-PII directory of non-hospital safety-net orgs by `state`, `org_type`, `clinic_model`, `q`, `funded_only`, `single_audit_only`, `limit`; `no-store` when `q` filtered)
 - `GET /v1/organizations/audit-exposure` (cross-universe `$1M+` Single Audit threshold exposure ranking across hospitals, FQHCs, RHCs, and community grantees by state)
@@ -161,9 +172,9 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - `GET /v1/eligibility-check`, `GET /v1/procurement-check` (`no-store`)
 - `GET /v1/national-benchmarks`, `GET /v1/signals`, `GET /v1/supplements`
 
-### MCP v2.0.0 Read-Only Tools (21 Tools, All Annotated Read-Only)
+### MCP v2.1.0 Read-Only Tools (24 Tools, All Annotated Read-Only)
 
-All 21 tools declare `readOnlyHint: true`, `destructiveHint: false`,
+All 24 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 `idempotentHint: true`, and `openWorldHint: false`.
 
 | Tool | Purpose |
@@ -189,8 +200,11 @@ All 21 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 | `search_rural_organizations` | Search and filter FQHCs, Independent/Provider-Based RHCs, Behavioral Health/CMHCs, County Public Health, Rural EMS, and Tribal Health orgs. |
 | `get_state_rural_ecosystem` | Single-call state rural healthcare safety-net briefing (RHTP + Hospitals + FQHCs + RHCs + Community Safety-Net + top funded orgs). |
 | `get_rural_single_audit_exposure` | Cross-universe `$1,000,000+` Single Audit (`2 CFR 200.501`) threshold exposure ranking across all safety-net classes by state. |
+| `search_rural_grant_deadlines` | Search the canonical 95-record 2027 rural healthcare grant deadlines table (50-state RHTP Year 2 RFAs and active federal NOFOs) chronologically. |
+| `match_safety_net_org_grants` | Match any tracked hospital CCN/slug or safety-net org (`6,816` total) to open 2027 state RHTP windows, eligible federal NOFOs, and `$1M` Single Audit readiness. |
+| `get_state_rfa_brief` | Unified single-call 2027 State RHTP Year 2 RFA and Safety-Net Brief combining allocations, RFA windows, federal NOFOs, org counts, and `$1M+` Single Audit exposure. |
 
-### MCP v2.0.0 Workflow Prompts (5 Prompts)
+### MCP v2.1.0 Workflow Prompts (5 Prompts)
 
 - `hospital_executive_brief`: Board-ready factual brief for one rural hospital (`ccn_or_slug`).
 - `single_audit_risk_assessment`: `2 CFR 200.501` readiness and PBC crosswalk assessment (`ccn_or_slug`, optional `fiscal_year_spend_usd`).
@@ -205,7 +219,7 @@ Read-only MCP resources: `rhd://summary`, `rhd://states`,
 
 | Client | File |
 | :--- | :--- |
-| **Official MCP Registry Descriptor (v2.0.0 / API v2.0.0)** | `mcp/server.json` |
+| **Official MCP Registry Descriptor (v2.1.0 / API v2.1.0)** | `mcp/server.json` |
 | **Claude Desktop** | `mcp/claude-desktop.json` |
 | **Claude Code CLI** | `bash mcp/claude-code.sh` |
 | **Cursor** | `mcp/cursor-mcp.json` |

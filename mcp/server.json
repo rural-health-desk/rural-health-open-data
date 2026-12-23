@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
-  "description": "Read-only US rural healthcare safety-net, RHTP, FQHC, RHC, and 2 CFR 200 public data MCP server.",
-  "version": "2.0.0",
+  "description": "Read-only US rural healthcare safety-net, RHTP, 2027 grant deadlines, and 2 CFR 200 MCP server.",
+  "version": "2.1.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -20,11 +20,14 @@
       "server_id": "rural-health-desk-open-data",
       "release_id": "2026-12-22-v2",
       "universe_release_id": "2026-12-23-universe-v1",
+      "deadlines_release_id": "2026-12-23-deadlines-v1",
       "dataset_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
       "universe_sha256": "a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757",
+      "deadlines_sha256": "837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6",
       "grant_calendar_sha256": "e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f",
       "pbc_crosswalk_sha256": "f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2",
-      "api_version": "2.0.0",
+      "grant_deadlines_tracked": 95,
+      "api_version": "2.1.0",
       "read_only": true,
       "authentication": {
         "required": false,
@@ -212,6 +215,30 @@
           "idempotentHint": true,
           "openWorldHint": false,
           "description": "Rank states and organizations crossing the $1,000,000 Single Audit threshold (2 CFR 200.501) across Rural Hospitals, FQHCs, RHCs, and Community Safety-Net grantees. Public-record synthesis only, not a CPA audit opinion."
+        },
+        {
+          "name": "search_rural_grant_deadlines",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Search the canonical 95-record 2027 rural healthcare grant deadlines table (50-state RHTP Year 2 RFAs and verified federal rural healthcare NOFOs) by state, org_type, program_scope, status, or keyword, ordered chronologically with confirmed upcoming dates first."
+        },
+        {
+          "name": "match_safety_net_org_grants",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Match any tracked rural safety-net organization across all 6,816 entities (by hospital CCN/slug, FQHC/RHC sample CCN, or org_key) to its open 2027 state RHTP windows, eligible federal rural healthcare NOFOs, and $1,000,000 Single Audit readiness note."
+        },
+        {
+          "name": "get_state_rfa_brief",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Retrieve a unified single-call 2027 State RHTP Year 2 RFA and Safety-Net Brief combining state RHTP Year 1/Year 2 pools, confirmed/forecasted state RFA deadlines, eligible federal NOFOs, eligible safety-net organization counts across all classes, and cross-universe $1M+ Single Audit exposure."
         }
       ],
       "prompts": [

@@ -3,6 +3,19 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [2.1.0] - Canonical 2027 Rural Grant Deadlines and Opportunity Matching Engine (`2026-12-23-deadlines-v1`, API/MCP v2.1.0)
+
+### Added
+- **10th ZSTD Apache Parquet Table (`data/rural_grant_deadlines.parquet`, `warehouse/rural_grant_deadlines.parquet`):** Curated, deduplicated, zero-PII catalog of `95` strictly active and upcoming 2027 rural healthcare funding deadlines (`deadlines_sha256`: `837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6`, zero expired deadlines prior to `2026-12-23`, zero em dashes, zero double hyphens, zero exclamation marks):
+  - `54` `state_rhtp` entries covering all `50` US states with verified official portals, Year 2 pools, and confirmed January 2027 close dates (MO Jan 13, WY Maternal Jan 15, MS EMS Jan 22, WY Healthy Community Jan 29).
+  - `41` `federal_nofo` entries across HRSA BPHC Section 330 (`open_confirmed` Dec 30, 2026 and Jan 8, 2027 SAC cohorts), HRSA FORHP, USDA Rural Development Community Facilities and DLT, SAMHSA Behavioral Health/CCBHC/Rural EMS, IHS Tribal Health, CDC Public Health Infrastructure, FCC RHC, and HHS ASPR HPP (`100%` `.gov` URLs).
+  - Canonical `data/rural-grant-deadlines-v1.json` and `data/rural-grant-deadlines-manifest.json`.
+- **3 New REST Endpoints and 3 New Read-Only MCP Tools (21 to 24 Live Tools):** Deployed live on `rhd-open-data` v2.1.0 (`8 ms` edge startup via lazy Cloudflare Workers Text modules, `observability: false`, zero DB/KV/R2 bindings):
+  - `GET /v1/deadlines` / MCP `search_rural_grant_deadlines` (chronological deadline search by `state`, `org_type`, `program_scope`, `status`, `q`, `limit`; `no-store`)
+  - `GET /v1/organizations/{id}/match-grants` / MCP `match_safety_net_org_grants` (tailored 2027 state RHTP + federal NOFO matching and `$1M` Single Audit readiness across all `6,816` tracked hospitals and safety-net orgs; `no-store`)
+  - `GET /v1/states/{code}/rfa-brief` / MCP `get_state_rfa_brief` (unified single-call 2027 State RHTP Year 2 RFA and Safety-Net Brief)
+- **Warehouse, SQL Query, and CI Upgrades:** Added `rural_grant_deadlines` table to `scripts/build_duckdb.sql`, `scripts/build_warehouse.py`, and `scripts/run_query.py`, added `queries/11_open_2027_rural_grant_deadlines.sql` (DuckDB and SQLite parity), upgraded `mcp/server.json` (24 tools) and `mcp/openapi-chatgpt.json` (v2.1.0, 37 paths), and expanded CI and pytest verification across all 10 ZSTD Parquet tables while keeping Release `2026-12-22-v2` and Universe `2026-12-23-universe-v1` digests untouched.
+
 ## [2.0.0] - Expanded Rural Healthcare Safety-Net Universe (`2026-12-23-universe-v1`, API/MCP v2.0.0)
 
 ### Added

@@ -48,10 +48,13 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
     assert oa_path.is_file()
     oa = json.loads(oa_path.read_text(encoding="utf-8"))
     assert oa["openapi"] == "3.1.0"
-    assert oa["info"]["version"] == "2.0.0"
+    assert oa["info"]["version"] == "2.1.0"
     assert oa["servers"][0]["url"] == "https://rhd-open-data.jbrilliant97.workers.dev"
     for route in (
         "/v1/health",
+        "/v1/deadlines",
+        "/v1/organizations/{id}/match-grants",
+        "/v1/states/{code}/rfa-brief",
         "/v1/universe/summary",
         "/v1/organizations",
         "/v1/organizations/audit-exposure",
@@ -77,13 +80,15 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
 
     server = json.loads((MCP_DIR / "server.json").read_text(encoding="utf-8"))
     meta = server["_meta"]["com.ruralhealthdesk/open-data"]
-    assert server["version"] == "2.0.0"
-    assert meta["api_version"] == "2.0.0"
+    assert server["version"] == "2.1.0"
+    assert meta["api_version"] == "2.1.0"
     assert meta["dataset_sha256"] == EXPECTED_SHA
     assert len(meta["universe_sha256"]) == 64
+    assert len(meta["deadlines_sha256"]) == 64
     assert len(meta["grant_calendar_sha256"]) == 64
     assert len(meta["pbc_crosswalk_sha256"]) == 64
-    assert len(meta["tools"]) == 21
+    assert meta["grant_deadlines_tracked"] == 95
+    assert len(meta["tools"]) == 24
     assert len(meta["prompts"]) == 5
     assert len(meta["resources"]) == 5
 
@@ -101,6 +106,7 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
         "08_state_peer_benchmarks.sql",
         "09_state_rural_safety_net_ecosystem.sql",
         "10_cross_universe_single_audit_1m.sql",
+        "11_open_2027_rural_grant_deadlines.sql",
     ],
 )
 def test_all_eight_sql_queries_run_in_sqlite_and_duckdb(sql_name: str) -> None:
@@ -119,6 +125,7 @@ def test_all_eight_sql_queries_run_in_sqlite_and_duckdb(sql_name: str) -> None:
         "rural_fqhcs",
         "rural_rhcs",
         "rural_safety_net_orgs",
+        "rural_grant_deadlines",
     ):
         pq_path = (WAREHOUSE_DIR / f"{tbl}.parquet").as_posix()
         con.execute(f"CREATE VIEW {tbl} AS SELECT * FROM read_parquet('{pq_path}')")
@@ -160,7 +167,8 @@ def test_python_and_duckdb_examples_execute_cleanly() -> None:
     )
     payload = json.loads(res_quick.stdout)
     assert payload["ok"] is True
-    assert payload["mcp_tools"] == 21
+    assert payload["api_version"] == "2.1.0"
+    assert payload["mcp_tools"] == 24
     assert payload["mcp_prompts"] == 5
 
     res_duck = subprocess.run(
@@ -171,6 +179,8 @@ def test_python_and_duckdb_examples_execute_cleanly() -> None:
     )
     assert EXPECTED_SHA in res_duck.stdout
     assert "total_actions=1435" in res_duck.stdout
+    assert "state_rhtp" in res_duck.stdout
+    assert "federal_nofo" in res_duck.stdout
 
 
 def test_institutional_docs_completeness_and_hygiene() -> None:
@@ -181,7 +191,7 @@ def test_institutional_docs_completeness_and_hygiene() -> None:
         assert "200.501(h)" not in text.lower(), f"Obsolete 200.501(h) in {doc_name}"
         assert "glenview" not in text.lower(), f"Location tag in {doc_name}"
         assert "san antonio" not in text.lower(), f"Location tag in {doc_name}"
-        assert "2.0.0" in text, f"{doc_name} missing 2.0.0 reference"
+        assert "2.1.0" in text, f"{doc_name} missing 2.1.0 reference"
 
 
 def test_supplements_manifest_sha256_and_hygiene() -> None:
@@ -315,3 +325,73 @@ def test_v200_rural_safety_net_universe_parquets_manifest_and_zero_pii() -> None
         "rural_ems_fire_medical",
         "tribal_ihs_health",
     }
+
+
+def test_v210_rural_grant_deadlines_parquet_manifest_and_hygiene() -> None:
+    import hashlib
+    import pyarrow.parquet as pq
+
+    data_dir = REPO_ROOT / "data"
+    m_path = data_dir / "rural-grant-deadlines-manifest.json"
+    j_path = data_dir / "rural-grant-deadlines-v1.json"
+    dp = data_dir / "rural_grant_deadlines.parquet"
+    wp = WAREHOUSE_DIR / "rural_grant_deadlines.parquet"
+    assert m_path.is_file() and j_path.is_file() and dp.is_file() and wp.is_file()
+
+    manifest = json.loads(m_path.read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == "2.1.0"
+    assert manifest["release_id"] == "2026-12-23-deadlines-v1"
+    assert manifest["counts"]["total_deadlines"] == 95
+    assert manifest["counts"]["state_rhtp"] == 54
+    assert manifest["counts"]["federal_nofo"] == 41
+    assert manifest["counts"]["states_covered"] == 50
+
+    for rel_path, meta in manifest["files"].items():
+        fp = REPO_ROOT / rel_path
+        assert fp.is_file(), f"Missing deadlines file {rel_path}"
+        raw = fp.read_bytes()
+        assert len(raw) == meta["bytes"], f"Byte mismatch on {rel_path}"
+        assert hashlib.sha256(raw).hexdigest() == meta["sha256"], f"SHA mismatch on {rel_path}"
+
+    dtbl = pq.read_table(dp)
+    wtbl = pq.read_table(wp)
+    assert dtbl.num_rows == 95 == wtbl.num_rows
+    assert len(dtbl.column_names) == 13 == len(wtbl.column_names)
+    assert [(f.name, f.type) for f in dtbl.schema] == [(f.name, f.type) for f in wtbl.schema]
+
+    rows = dtbl.to_pylist()
+    allowed_org_types = {
+        "rural_hospital",
+        "fqhc",
+        "rhc",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems_fire_medical",
+        "tribal_ihs_health",
+    }
+    state_rhtp_states = set()
+    for row in rows:
+        assert row["program_scope"] in {"state_rhtp", "federal_nofo"}
+        assert row["status"] in {"open_confirmed", "forecast_2027", "rolling_2027"}
+        cd = row["close_date"]
+        assert cd == "" or cd >= "2026-12-23", f"Expired close_date in {row['deadline_id']}: {cd}"
+        assert row["source_url"].startswith("https://"), f"Non-HTTPS URL in {row['deadline_id']}"
+        if row["program_scope"] == "federal_nofo":
+            assert ".gov" in row["source_url"].lower(), f"Non-.gov federal URL in {row['deadline_id']}"
+        else:
+            state_rhtp_states.add(row["state_code"])
+        org_parts = [p for p in row["eligible_org_types"].split("|") if p]
+        assert org_parts and set(org_parts).issubset(allowed_org_types)
+
+    assert len(state_rhtp_states) == 50
+
+    rows_json = json.dumps(rows, ensure_ascii=False)
+    assert "@" not in rows_json
+    assert "\u2014" not in rows_json
+    assert "--" not in rows_json
+    assert chr(33) not in rows_json
+    assert "reg074" not in rows_json.lower()
+
+    con = duckdb.connect()
+    dk_rows = con.execute(f"SELECT COUNT(*) FROM read_parquet('{dp.as_posix()}')").fetchone()[0]
+    assert dk_rows == 95

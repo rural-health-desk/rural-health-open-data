@@ -23,6 +23,12 @@ PARQUET_TO_TABLE = {
     "'rhtp_states.parquet'": "rhtp_states",
     "'rhtp_award_actions.parquet'": "rhtp_award_actions",
     "'state_signals.parquet'": "state_signals",
+    "read_parquet('data/rural_grant_deadlines.parquet')": "rural_grant_deadlines",
+    "read_parquet('warehouse/rural_grant_deadlines.parquet')": "rural_grant_deadlines",
+    "'rural_grant_deadlines.parquet'": "rural_grant_deadlines",
+    "read_parquet('data/rural_fqhcs.parquet')": "rural_fqhcs",
+    "read_parquet('data/rural_rhcs.parquet')": "rural_rhcs",
+    "read_parquet('data/rural_safety_net_orgs.parquet')": "rural_safety_net_orgs",
 }
 
 

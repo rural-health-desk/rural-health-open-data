@@ -204,7 +204,7 @@ def test_p0_p1_data_hygiene_and_null_conventions(built_warehouse: dict) -> None:
 def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
     db_path = WAREHOUSE_DIR / "rural_health_desk.sqlite"
     expected_sqls = sorted(QUERIES_DIR.glob("*.sql"))
-    assert len(expected_sqls) == 10
+    assert len(expected_sqls) == 11
 
     results: dict[str, list[dict]] = {}
     for sql_file in expected_sqls:
@@ -865,7 +865,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "2.0.0"
+    assert server_cfg["version"] == "2.1.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url
@@ -877,6 +877,7 @@ def test_mcp_configs_valid() -> None:
     assert meta["authentication"]["required"] is False
     assert meta["read_only"] is True
     assert meta["dataset_sha256"] == EXPECTED_WORKER_SNAPSHOT_SHA256
+    assert meta["grant_deadlines_tracked"] == 95
     tool_names = [t["name"] for t in meta["tools"]]
     assert tool_names == [
         "get_hospital",
@@ -900,6 +901,9 @@ def test_mcp_configs_valid() -> None:
         "search_rural_organizations",
         "get_state_rural_ecosystem",
         "get_rural_single_audit_exposure",
+        "search_rural_grant_deadlines",
+        "match_safety_net_org_grants",
+        "get_state_rfa_brief",
     ]
     assert len(meta["prompts"]) == 5
     assert len(meta["resources"]) == 5

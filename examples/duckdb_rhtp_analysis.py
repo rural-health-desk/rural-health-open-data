@@ -117,6 +117,23 @@ def main() -> int:
     ).fetchall()
     for r in u_rows:
         print(f"  {r[0]:<25} orgs={r[1]:>5} sites={r[2]:>6} single_audit_1m={r[3]:>4}")
+
+    dl_pq = (DATA_DIR / "rural_grant_deadlines.parquet").as_posix()
+    print("\n6. Canonical 2027 Rural Grant Deadlines (v2.1.0):")
+    dl_summary = con.execute(
+        f"""
+        SELECT program_scope,
+               COUNT(*) AS total,
+               SUM(CASE WHEN status = 'open_confirmed' THEN 1 ELSE 0 END) AS open_confirmed,
+               SUM(CASE WHEN status = 'rolling_2027' THEN 1 ELSE 0 END) AS rolling_2027,
+               SUM(CASE WHEN status = 'forecast_2027' THEN 1 ELSE 0 END) AS forecast_2027
+        FROM read_parquet('{dl_pq}')
+        GROUP BY program_scope
+        ORDER BY program_scope DESC
+        """
+    ).fetchall()
+    for r in dl_summary:
+        print(f"  {r[0]:<16} total={r[1]:>3} open_confirmed={r[2]:>2} rolling_2027={r[3]:>2} forecast_2027={r[4]:>2}")
     return 0
 
 
