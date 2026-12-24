@@ -1,0 +1,3279 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "2026-12-24-rulebook-v1",
+  "rulebook_sha256": "8a2ac90972b4ac573f1875e09ba6425236d9d420bb4976f8ae3661e99079218f",
+  "owner": "Rural Health Desk",
+  "counts": {
+    "total_rules": 76,
+    "federal_rules": 26,
+    "state_overlays": 50,
+    "verified_state_overrides": 13,
+    "rules_with_policy_conflicts": 30,
+    "federal_rules_with_2024_2025_changes": 13
+  },
+  "thresholds": {
+    "micro_purchase_default_usd": 15000,
+    "micro_purchase_prior_usd": 10000,
+    "micro_purchase_self_cert_max_usd": 50000,
+    "simplified_acquisition_usd": 350000,
+    "simplified_acquisition_prior_usd": 250000,
+    "sam_covered_transaction_usd": 25000,
+    "equipment_tagging_usd": 10000,
+    "equipment_tagging_prior_usd": 5000,
+    "mtdc_subaward_cap_usd": 50000,
+    "mtdc_subaward_cap_prior_usd": 25000,
+    "single_audit_usd": 1000000,
+    "single_audit_prior_usd": 750000,
+    "de_minimis_indirect_pct": 15,
+    "de_minimis_indirect_prior_pct": 10,
+    "rhtp_state_admin_cap_pct": 10,
+    "rhtp_full_ehr_cap_pct": 5,
+    "rhtp_category_b_payments_cap_pct": 15,
+    "rhtp_category_j_capital_cap_pct": 20,
+    "rhtp_ground_up_construction_cap_pct": 0,
+    "rhtp_category_e_workforce_years": 5,
+    "budget_shift_federal_pct": 10,
+    "usda_cf_rural_population_max": 20000
+  },
+  "domains": [
+    "procurement",
+    "single_audit",
+    "budget_and_indirect",
+    "rhtp_caps_and_bars",
+    "pre_award_and_fees",
+    "entity_and_sefa",
+    "program_eligibility",
+    "state_overrides"
+  ],
+  "federal_rules": [
+    {
+      "rule_id": "RHD-PROC-001",
+      "domain": "procurement",
+      "title": "Micro-Purchase Threshold and Stricter Local Policy Override",
+      "plain_english_rule": "Federal grant purchases at or below $15,000 qualify as micro-purchases without competitive quotes, provided the price is reasonable and purchases are spread fairly across suppliers. If a hospital board policy or state law sets a lower limit (such as $5,000 or $10,000), the stricter local limit always controls.",
+      "why_it_trips_hospitals": "Many hospital accounting manuals still list $5,000 or $10,000, while outdated grant guides still cite the old $10,000 federal rule. Applying $15,000 when local board policy caps single-quote buys at $5,000 creates an immediate Single Audit procurement finding.",
+      "authority_citation": "FAR 2.101 (FAC 2025-06); 2 CFR 200.1; 2 CFR 200.320(a)(1); 2 CFR 200.318(a)",
+      "authority_layer": "far_update",
+      "effective_date": "2025-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2018-06-20",
+          "authority": "2 CFR 200.320(a)(1) prior baseline",
+          "prior_value": "$10,000 federal default micro-purchase threshold",
+          "change_summary": "Baseline federal micro-purchase limit prior to 2025 inflation adjustment."
+        },
+        {
+          "effective_date": "2025-10-01",
+          "authority": "FAR 2.101 (FAC 2025-06) and 2 CFR 200.1",
+          "prior_value": "$10,000",
+          "new_value": "$15,000 federal default micro-purchase threshold",
+          "change_summary": "Federal inflation adjustment increased default micro-purchase ceiling from $10,000 to $15,000."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Federal default micro-purchase limit ($15,000 as of Oct 1, 2025)",
+        "layer_b": "Local hospital board policy or state procurement statute (often $5,000 or $10,000)",
+        "controlling_resolution": "Under 2 CFR 200.318(a), the stricter lower threshold always governs."
+      },
+      "binder_folders": [
+        "03_Procurement_Shield_200_320_214_216"
+      ],
+      "pbc_codes": [
+        "PBC-03A",
+        "PBC-03B"
+      ]
+    },
+    {
+      "rule_id": "RHD-PROC-002",
+      "domain": "procurement",
+      "title": "Annual Micro-Purchase Self-Certification Up to $50,000",
+      "plain_english_rule": "A rural hospital or safety-net provider may raise its federal micro-purchase threshold above $15,000 up to $50,000 only if it signs an annual written self-certification backed by low-risk auditee status, an annual internal risk assessment, or a higher state-law limit. Thresholds above $50,000 require formal cognizant federal agency approval.",
+      "why_it_trips_hospitals": "Hospitals sometimes assume they can use a $25,000 or $50,000 threshold informally without filing the signed annual self-certification memo in Folder 03, causing auditors to revert the hospital to $15,000 retroactively.",
+      "authority_citation": "2 CFR 200.320(a)(1)(iv)-(v); 2 CFR 200.520",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.320(a)(1)(iv)",
+          "prior_value": "Self-certification above $10,000 up to $50,000",
+          "new_value": "Self-certification above $15,000 up to $50,000 with annual documented justification",
+          "change_summary": "Documentation must be renewed annually and retained for CPA review."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Hospital claim of higher micro-purchase threshold up to $50,000",
+        "layer_b": "Missing annual written self-certification or stricter state-agency subaward cap",
+        "controlling_resolution": "Without documented annual justification, threshold reverts to $15,000 (or lower local policy)."
+      },
+      "binder_folders": [
+        "03_Procurement_Shield_200_320_214_216"
+      ],
+      "pbc_codes": [
+        "PBC-03A"
+      ]
+    },
+    {
+      "rule_id": "RHD-PROC-003",
+      "domain": "procurement",
+      "title": "Small Purchase Quotes vs. Formal Sealed Bid or RFP ($350,000 SAT)",
+      "plain_english_rule": "Purchases above the effective micro-purchase threshold and up to $350,000 use small purchase procedures requiring written price or rate quotes from an adequate number of qualified suppliers (typically two to three quotes). Purchases above $350,000 require formal sealed bids or a publicly solicited competitive RFP with documented cost or price analysis, unless a stricter state or hospital bidding limit kicks in earlier.",
+      "why_it_trips_hospitals": "Pre-October 2025 grant templates still show $250,000, while many state hospital district statutes mandate formal sealed bidding at $50,000, $100,000, or $250,000. Using the higher federal $350,000 threshold without checking state district bidding law violates 2 CFR 200.318(a).",
+      "authority_citation": "FAR 2.101 (FAC 2025-06); 2 CFR 200.1; 2 CFR 200.320(a)(2), (b), (c); 2 CFR 200.324",
+      "authority_layer": "far_update",
+      "effective_date": "2025-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2018-06-20",
+          "authority": "2 CFR 200.1 prior Simplified Acquisition Threshold",
+          "prior_value": "$250,000 Simplified Acquisition Threshold",
+          "change_summary": "Prior federal ceiling separating small-purchase quotes from formal sealed bids/RFPs."
+        },
+        {
+          "effective_date": "2025-10-01",
+          "authority": "FAR 2.101 (FAC 2025-06) and 2 CFR 200.1",
+          "prior_value": "$250,000",
+          "new_value": "$350,000 Simplified Acquisition Threshold",
+          "change_summary": "Federal inflation adjustment raised SAT from $250,000 to $350,000 for both procurement and 2 CFR 200.308(i) budget transfers."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Federal Simplified Acquisition Threshold ($350,000 as of Oct 1, 2025)",
+        "layer_b": "Stricter state public-district bidding threshold or hospital board RFP policy",
+        "controlling_resolution": "Stricter local or state bidding threshold controls; noncompetitive sole-source is allowed only on documented 2 CFR 200.320(c) grounds."
+      },
+      "binder_folders": [
+        "03_Procurement_Shield_200_320_214_216"
+      ],
+      "pbc_codes": [
+        "PBC-03A",
+        "PBC-03B"
+      ]
+    },
+    {
+      "rule_id": "RHD-PROC-004",
+      "domain": "procurement",
+      "title": "SAM.gov Vendor Suspension and Debarment Verification ($25,000 Covered Rule)",
+      "plain_english_rule": "Before signing any federally funded vendor contract of $25,000 or more, or any federally required audit contract or agency-consent contract at any dollar amount, the organization must verify that the vendor is not suspended or debarred on SAM.gov (or secure a written certification or contract clause) and save dated proof in Folder 03.",
+      "why_it_trips_hospitals": "This is one of the most frequent Single Audit findings at rural hospitals because finance teams verify the vendor after paying the invoice instead of saving a date-stamped SAM.gov exclusion check prior to contract award.",
+      "authority_citation": "2 CFR 180.220(b); 2 CFR 180.300; 2 CFR 200.214",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 180.220(b) and 2 CFR 200.214",
+          "prior_value": "$25,000 threshold (unchanged by Oct 2025 FAR update)",
+          "new_value": "$25,000 covered threshold remains $25,000; audit services require check at any dollar amount",
+          "change_summary": "Unlike MPT ($15K) and SAT ($350K), the $25,000 SAM.gov covered transaction trigger did not increase."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Assumption that micro-purchase self-certification up to $50,000 waives SAM.gov checks",
+        "layer_b": "2 CFR 180.220(b) $25,000 covered transaction threshold",
+        "controlling_resolution": "Even if a hospital self-certifies a $50,000 micro-purchase limit, SAM.gov debarment verification is still mandatory at $25,000 and above."
+      },
+      "binder_folders": [
+        "03_Procurement_Shield_200_320_214_216"
+      ],
+      "pbc_codes": [
+        "PBC-03C"
+      ]
+    },
+    {
+      "rule_id": "RHD-PROC-005",
+      "domain": "procurement",
+      "title": "Zero-Dollar Bar on Prohibited Telecom and Surveillance Hardware",
+      "plain_english_rule": "Federal grant funds cannot be used at any dollar amount to buy or renew equipment, networked devices, cameras, or telecom services containing covered components from Huawei, ZTE, Hytera, Hikvision, or Dahua (or their covered subsidiaries).",
+      "why_it_trips_hospitals": "Telehealth carts, patient monitors, security cameras, and Wi-Fi routers often contain white-labeled Hikvision or Huawei subcomponents. There is no micro-purchase exemption.",
+      "authority_citation": "2 CFR 200.216; NDAA FY2019 Section 889",
+      "authority_layer": "federal_statute",
+      "effective_date": "2020-08-13",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2020-08-13",
+          "authority": "2 CFR 200.216 / NDAA Sec. 889",
+          "prior_value": "No prior Uniform Guidance telecom vendor ban",
+          "new_value": "Absolute prohibition on 5 named entities and covered subcomponents at any dollar level",
+          "change_summary": "Applies to every federal grant purchase regardless of dollar amount."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "03_Procurement_Shield_200_320_214_216"
+      ],
+      "pbc_codes": [
+        "PBC-03C"
+      ]
+    },
+    {
+      "rule_id": "RHD-PROC-006",
+      "domain": "procurement",
+      "title": "Written Conflict-of-Interest Standards and Appendix II Contract Clauses",
+      "plain_english_rule": "Every federally funded purchase requires written conflict-of-interest and no-gratuities standards covering staff and board members. Contracts above the micro-purchase threshold must attach applicable 2 CFR Part 200 Appendix II federal contract clauses (remedies, termination, debarment, Byrd Anti-Lobbying over $100,000, and Clean Air/Water over $150,000).",
+      "why_it_trips_hospitals": "Hospital vendor contracts signed on standard commercial paper omit mandatory Appendix II federal riders, creating preventable CPA procurement findings during Single Audit testing.",
+      "authority_citation": "2 CFR 200.318(c); 2 CFR 200.327; 2 CFR Part 200 Appendix II",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.318(c) and 2 CFR Part 200 Appendix II",
+          "prior_value": "Standard commercial POs lacking federal clauses",
+          "new_value": "Mandatory written COI attestation plus Appendix II contract rider on applicable grant contracts",
+          "change_summary": "Retain signed COI forms and Appendix II rider in Folder 03 prior to executing vendor agreements."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "03_Procurement_Shield_200_320_214_216"
+      ],
+      "pbc_codes": [
+        "PBC-03A",
+        "PBC-03B"
+      ]
+    },
+    {
+      "rule_id": "RHD-AUDIT-001",
+      "domain": "single_audit",
+      "title": "$1,000,000 Federal Single Audit Threshold and Fiscal-Year Timing Rule",
+      "plain_english_rule": "Nonprofit, public-district, and Tribal healthcare organizations that expend $1,000,000 or more in combined direct and state pass-through federal awards during a fiscal year beginning on or after October 1, 2024 require a federal Single Audit under Subpart F. All federal awards (RHTP, HRSA, USDA, SAMHSA, CDC, FEMA) stack together toward the trigger.",
+      "why_it_trips_hospitals": "First, many rural hospitals never crossed $1,000,000 before RHTP and face their very first Single Audit. Second, hospitals often track each grant separately instead of adding every federal grant spent in the same fiscal year together. Third, older checklists still say $750,000.",
+      "authority_citation": "2 CFR 200.501(a)-(b)",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2014-12-26",
+          "authority": "2 CFR 200.501 prior baseline",
+          "prior_value": "$750,000 annual federal expenditure Single Audit threshold",
+          "change_summary": "Applied for fiscal years beginning before October 1, 2024."
+        },
+        {
+          "effective_date": "2024-10-01",
+          "authority": "OMB 2024 Uniform Guidance Revision (89 FR 30046)",
+          "prior_value": "$750,000",
+          "new_value": "$1,000,000 annual federal expenditure Single Audit threshold",
+          "change_summary": "Applies to fiscal years beginning on or after October 1, 2024; prior FYs still used $750,000."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Single-grant view ($650,000 RHTP looks below $1,000,000) or outdated $750,000 guidance",
+        "layer_b": "Aggregate fiscal-year SEFA total across RHTP + HRSA + USDA + SAMHSA ($1,000,000+)",
+        "controlling_resolution": "Aggregate federal expenditures across all programs in the fiscal year control; external CPA confirms final applicability."
+      },
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-02A",
+        "PBC-02B"
+      ]
+    },
+    {
+      "rule_id": "RHD-AUDIT-002",
+      "domain": "single_audit",
+      "title": "Proprietary (For-Profit) Facility Audit Requirements (Not Audit-Exempt)",
+      "plain_english_rule": "For-profit (proprietary) rural hospitals and clinics are excluded from standard Subpart F Single Audits, but they are NOT exempt from federal grant audits. Pass-through states establish compliance and audit clauses under 2 CFR 200.501(i), and direct HHS awards carry proprietary audit requirements under 2 CFR 300.218(d) effective October 1, 2025.",
+      "why_it_trips_hospitals": "Legacy templates mistakenly cite outdated subsection numbering or tell for-profit clinics that they do not need grant audit binders. State RHTP subawards and direct HHS awards still require program-specific or financial-related audit readiness.",
+      "authority_citation": "2 CFR 200.501(i); 2 CFR 300.218(d)",
+      "authority_layer": "hhs_agency_rule",
+      "effective_date": "2025-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "OMB 2024 Uniform Guidance Revision",
+          "prior_value": "Prior Uniform Guidance proprietary subrecipient paragraph numbering",
+          "new_value": "Renumbered to 2 CFR 200.501(i) for proprietary subrecipient compliance rules",
+          "change_summary": "Renumbered Uniform Guidance subsection governing for-profit subrecipients."
+        },
+        {
+          "effective_date": "2025-10-01",
+          "authority": "HHS Adoption of 2 CFR Part 200 (2 CFR 300.218(d))",
+          "prior_value": "45 CFR 75.501(i) HHS legacy proprietary audit rule",
+          "new_value": "2 CFR 300.218(d) direct HHS proprietary audit rule",
+          "change_summary": "HHS transitioned from 45 CFR Part 75 to 2 CFR Part 300 effective Oct 1, 2025."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Subpart F Single Audit scope (nonprofits, states, local governments, Tribes)",
+        "layer_b": "For-profit subrecipient clauses (2 CFR 200.501(i)) and HHS 2 CFR 300.218(d)",
+        "controlling_resolution": "Proprietary entities still need full compliance documentation and audit readiness under state contract or HHS rules."
+      },
+      "binder_folders": [
+        "01_Award_and_Amendments"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-02A"
+      ]
+    },
+    {
+      "rule_id": "RHD-AUDIT-003",
+      "domain": "single_audit",
+      "title": "Subrecipient vs. Contractor Determination Controls SEFA Reporting",
+      "plain_english_rule": "The state pass-through agency makes the controlling 2 CFR 200.331 determination of whether a hospital is a federal subrecipient or a fee-for-service contractor. Subrecipient awards carry federal ALN/FAIN tracking, 2 CFR Part 200 compliance, and SEFA reporting.",
+      "why_it_trips_hospitals": "Some state RHTP notices use contract language even when issuing a federal subaward under ALN 93.798. Failing to confirm subrecipient status in Folder 01 causes hospitals to omit RHTP funds from their SEFA and miss a required Single Audit.",
+      "authority_citation": "2 CFR 200.331; 2 CFR 200.332(a)",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.331 and 2 CFR 200.332",
+          "prior_value": "Pass-through entity must document subrecipient status on award notice",
+          "new_value": "Mandatory pass-through notice of FAIN, ALN, and subrecipient determination",
+          "change_summary": "Hospital management confirms status directly in executed state agreement."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "01_Award_and_Amendments"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-02A"
+      ]
+    },
+    {
+      "rule_id": "RHD-AUDIT-004",
+      "domain": "single_audit",
+      "title": "Federal Equipment Capitalization, Property Tagging, and Supplies ($10,000 Rule)",
+      "plain_english_rule": "Federally funded equipment with a per-unit acquisition cost of $10,000 or more (or the hospital's lower capitalization limit) must be logged in Folder 05 with serial number, FAIN, ALN, location, condition, and biennial physical inventory records, and requires prior agency approval under 2 CFR 200.439 if not already approved in the award budget.",
+      "why_it_trips_hospitals": "OMB raised the federal equipment and unused supplies threshold from $5,000 to $10,000 on October 1, 2024, but hospitals with a $5,000 internal capitalization policy still follow their stricter policy, and missing property tags trigger recurring CPA findings.",
+      "authority_citation": "2 CFR 200.1; 2 CFR 200.313; 2 CFR 200.314; 2 CFR 200.439",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2014-12-26",
+          "authority": "2 CFR 200.313 prior baseline",
+          "prior_value": "$5,000 per-unit equipment and unused supplies threshold",
+          "change_summary": "Prior federal capitalization cutoff before OMB 2024 update."
+        },
+        {
+          "effective_date": "2024-10-01",
+          "authority": "OMB 2024 Uniform Guidance Revision (89 FR 30046)",
+          "prior_value": "$5,000",
+          "new_value": "$10,000 per-unit equipment and unused supplies threshold",
+          "change_summary": "Federal threshold doubled to $10,000 unless hospital uses a lower capitalization policy."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Updated federal equipment threshold ($10,000 as of Oct 1, 2024)",
+        "layer_b": "Hospital financial-statement capitalization threshold (often $5,000)",
+        "controlling_resolution": "The lower of $10,000 or the hospital's capitalization level controls federal equipment tagging."
+      },
+      "binder_folders": [
+        "05_Equipment_Inventory_200_313"
+      ],
+      "pbc_codes": [
+        "PBC-05A",
+        "PBC-05B",
+        "PBC-05C"
+      ]
+    },
+    {
+      "rule_id": "RHD-BUDG-001",
+      "domain": "budget_and_indirect",
+      "title": "Cumulative 10% Direct-Cost Budget Transfer Prior Approval Rule",
+      "plain_english_rule": "When an individual federal award's Federal share exceeds $350,000 and the funding agency applies budget-transfer restrictions, cumulative shifts among direct-cost budget lines exceeding 10.00 percent of the last approved total budget (including cost share) require prior written approval before spending or drawing funds. Stricter state subaward limits (such as 5 percent or zero-tolerance line changes) control.",
+      "why_it_trips_hospitals": "Teams check each transfer one at a time instead of tracking the cumulative total over the life of the award, or they miss that crossing $50,000.01 on a $500,000 budget exceeds 10.00 percent and triggers prior approval.",
+      "authority_citation": "2 CFR 200.308(i); FAR 2.101 (FAC 2025-06)",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2025-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.308(i) prior SAT trigger",
+          "prior_value": "Triggered when award Federal share exceeded $250,000 SAT",
+          "change_summary": "Prior federal SAT threshold before Oct 1, 2025 inflation update."
+        },
+        {
+          "effective_date": "2025-10-01",
+          "authority": "FAR 2.101 (FAC 2025-06) and 2 CFR 200.308(i)",
+          "prior_value": "$250,000 Federal share trigger",
+          "new_value": "$350,000 Federal share trigger; evaluated per individual executed award",
+          "change_summary": "Aligned to the new $350,000 SAT, subject to stricter state pass-through budget-mod clauses."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Federal 2 CFR 200.308(i) baseline (10% cumulative transfer above $350,000 SAT)",
+        "layer_b": "State RHTP subaward agreement budget-modification clause (often 5% or prior approval on any line shift)",
+        "controlling_resolution": "Executed state subaward budget-modification limit always controls when stricter than 10 percent."
+      },
+      "binder_folders": [
+        "02_Budget_and_10pct_Shift_Tracker_200_308"
+      ],
+      "pbc_codes": [
+        "PBC-02C",
+        "PBC-02D"
+      ]
+    },
+    {
+      "rule_id": "RHD-BUDG-002",
+      "domain": "budget_and_indirect",
+      "title": "15% Federal De Minimis Indirect Rate vs. 10% RHTP Administrative Cap",
+      "plain_english_rule": "Under updated 2 CFR 200.414(f), organizations without a negotiated federal indirect cost rate (NICRA) may charge up to 15 percent de minimis indirect costs on Modified Total Direct Costs. However, P.L. 119-21 caps state-level RHTP administrative costs at 10 percent, and many state RFAs cap hospital subrecipient indirect or administrative budgets at 10 percent or lower.",
+      "why_it_trips_hospitals": "This is the #1 budget collision on RHTP applications and draws: CFOs apply the new 15 percent federal de minimis rule to total grant dollars instead of MTDC, or miss that their state RHTP agreement caps subrecipient admin/indirect costs at 10 percent or less.",
+      "authority_citation": "2 CFR 200.414(f); P.L. 119-21 Sec. 71401 (42 U.S.C. 1397ee(h))",
+      "authority_layer": "federal_statute",
+      "effective_date": "2025-07-04",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2014-12-26",
+          "authority": "2 CFR 200.414(f) prior baseline",
+          "prior_value": "10% de minimis indirect rate on MTDC",
+          "change_summary": "Prior de minimis rate before OMB 2024 revision."
+        },
+        {
+          "effective_date": "2024-10-01",
+          "authority": "OMB 2024 Uniform Guidance Revision",
+          "prior_value": "10% de minimis",
+          "new_value": "15% de minimis indirect rate on MTDC",
+          "change_summary": "OMB raised the general federal de minimis rate to 15 percent of MTDC."
+        },
+        {
+          "effective_date": "2025-07-04",
+          "authority": "P.L. 119-21 Sec. 71401 (42 U.S.C. 1397ee(h))",
+          "prior_value": "General 15% de minimis on federal awards",
+          "new_value": "10% statutory state-level RHTP administrative ceiling (state RFA may cap subrecipients lower)",
+          "change_summary": "Statutory RHTP cap limits state administrative spending and drives tighter state subaward ceilings."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "2 CFR 200.414(f) general federal de minimis rate (15% of MTDC)",
+        "layer_b": "P.L. 119-21 Sec. 71401 10% RHTP state admin ceiling and executed state subaward cap",
+        "controlling_resolution": "Confirm the executed state RFA indirect/admin ceiling before budgeting; never apply 15% to excluded equipment or capital lines."
+      },
+      "binder_folders": [
+        "02_Budget_and_10pct_Shift_Tracker_200_308",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-02C",
+        "PBC-04D"
+      ]
+    },
+    {
+      "rule_id": "RHD-BUDG-003",
+      "domain": "budget_and_indirect",
+      "title": "Modified Total Direct Costs (MTDC) Exclusions and $50,000 Subaward Cap",
+      "plain_english_rule": "When calculating indirect costs on MTDC, organizations must exclude equipment ($10,000+), capital expenditures, patient care charges, rental costs, participant support costs, and the portion of each subaward exceeding $50,000.",
+      "why_it_trips_hospitals": "Hospitals frequently multiply an indirect rate against a large imaging equipment purchase or full subcontractor budget, resulting in overstated indirect drawdowns that auditors flag as questioned costs.",
+      "authority_citation": "2 CFR 200.1 (Modified Total Direct Cost definition)",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": true,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2014-12-26",
+          "authority": "2 CFR 200.1 prior MTDC definition",
+          "prior_value": "First $25,000 of each subaward included in MTDC; equipment excluded at $5,000+",
+          "change_summary": "Prior MTDC calculation base."
+        },
+        {
+          "effective_date": "2024-10-01",
+          "authority": "OMB 2024 Uniform Guidance Revision",
+          "prior_value": "$25,000 subaward inclusion / $5,000 equipment exclusion",
+          "new_value": "First $50,000 of each subaward included in MTDC; equipment excluded at $10,000+",
+          "change_summary": "Doubled MTDC subaward inclusion cap to $50,000 and aligned equipment exclusion to $10,000."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "02_Budget_and_10pct_Shift_Tracker_200_308",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-04D"
+      ]
+    },
+    {
+      "rule_id": "RHD-BUDG-004",
+      "domain": "budget_and_indirect",
+      "title": "Cost-Reimbursement Payment Proof, Payroll Time-and-Effort, and Non-Supplanting",
+      "plain_english_rule": "Reimbursement vouchers must cover costs incurred strictly inside the executed award start and end dates, include itemized invoices plus cleared payment proof (ACH or check), tie to the exact penny in a dedicated federal GL cost center, include signed time-and-effort records for payroll, and never supplant existing operating payroll, local tax levies, or Medicare cost-report reimbursed costs.",
+      "why_it_trips_hospitals": "Ordering equipment one week before subaward execution or submitting unpaid vendor quotes for reimbursement causes immediate state voucher rejection and questioned costs.",
+      "authority_citation": "2 CFR 200.302(b); 2 CFR 200.305(b)(3); 2 CFR 200.403(g); 2 CFR 200.430",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.302, 200.305, 200.403, 200.430",
+          "prior_value": "Core federal financial management and allowable cost standards",
+          "new_value": "Dedicated GL cost center, cleared payment proof, time-and-effort logs, zero supplanting",
+          "change_summary": "Applies to every reimbursement packet archived in Folder 04."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-04A",
+        "PBC-04B",
+        "PBC-04C",
+        "PBC-04E"
+      ]
+    },
+    {
+      "rule_id": "RHD-RHTP-001",
+      "domain": "rhtp_caps_and_bars",
+      "title": "CMS RHTP 5% Cap on Full EHR Replacement (Sept 1, 2025 HITECH Cutoff)",
+      "plain_english_rule": "CMS RHTP Program Guidance caps full Electronic Health Record replacement at 5 percent of a state's budget-period allocation when the facility already operated a HITECH-certified EHR on September 1, 2025. Clinical interfaces, interoperability upgrades, cybersecurity, and add-on modules should be verified separately with the state agency so they are not misclassified as full EHR replacement.",
+      "why_it_trips_hospitals": "Hospitals bundle EHR replacement with FHIR interoperability, RPM, or cybersecurity in one line item, risking disqualification under the state's tight 5 percent EHR replacement ceiling.",
+      "authority_citation": "CMS RHTP Program Guidance & FAQ (EHR Replacement 5% Ceiling)",
+      "authority_layer": "cms_rhtp_guidance",
+      "effective_date": "2025-09-01",
+      "programs": [
+        "rhtp"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2025-09-01",
+          "authority": "CMS RHTP Program Guidance & FAQs",
+          "prior_value": "General IT modernization allowed under P.L. 119-21 text",
+          "new_value": "5% state budget-period cap on full EHR replacement where HITECH EHR existed Sept 1, 2025",
+          "change_summary": "CMS FAQ narrowed full EHR replacement funding while preserving targeted IT/cyber/interoperability upgrades."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Broad statutory health IT modernization authority in P.L. 119-21",
+        "layer_b": "CMS RHTP Guidance 5% cap on full EHR replacement (Sept 1, 2025 HITECH baseline)",
+        "controlling_resolution": "Separate full EHR replacement from ONC modules, HIE/FHIR connectivity, and cybersecurity before submitting a budget."
+      },
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "02_Budget_and_10pct_Shift_Tracker_200_308"
+      ],
+      "pbc_codes": [
+        "PBC-01D",
+        "PBC-02C"
+      ]
+    },
+    {
+      "rule_id": "RHD-RHTP-002",
+      "domain": "rhtp_caps_and_bars",
+      "title": "CMS RHTP 15% Cap on Category B Direct Provider Payments",
+      "plain_english_rule": "CMS RHTP Program Guidance caps Category B direct payments to healthcare providers for clinical items and services at 15 percent of the state's budget-period allocation.",
+      "why_it_trips_hospitals": "Applicants sometimes treat RHTP like COVID Provider Relief Funds for general operating revenue replacement, when CMS strictly restricts direct provider service payments to 15 percent.",
+      "authority_citation": "CMS RHTP Program Guidance & FAQ (Category B 15% Ceiling)",
+      "authority_layer": "cms_rhtp_guidance",
+      "effective_date": "2025-09-01",
+      "programs": [
+        "rhtp"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": true,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2025-09-01",
+          "authority": "CMS RHTP Program Guidance & FAQs",
+          "prior_value": "Statutory provider-support categories in P.L. 119-21",
+          "new_value": "15% state budget-period cap on Category B direct provider payments",
+          "change_summary": "Clarified ceiling on direct service payments versus transformation investments."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "02_Budget_and_10pct_Shift_Tracker_200_308"
+      ],
+      "pbc_codes": [
+        "PBC-01D",
+        "PBC-02C"
+      ]
+    },
+    {
+      "rule_id": "RHD-RHTP-003",
+      "domain": "rhtp_caps_and_bars",
+      "title": "CMS RHTP 20% Cap on Category J Minor Alterations and Clinical Equipment",
+      "plain_english_rule": "CMS RHTP Program Guidance caps Category J capital expenditures (eligible minor building alterations requiring CMS prior approval plus replacing or upgrading existing clinical equipment) at 20 percent of the state's budget-period allocation.",
+      "why_it_trips_hospitals": "Minor renovations require explicit CMS prior approval even when they sit under the 20 percent state cap, and states may exhaust their 20 percent capital bucket early in Year 1.",
+      "authority_citation": "CMS RHTP Program Guidance & FAQ (Category J 20% Ceiling)",
+      "authority_layer": "cms_rhtp_guidance",
+      "effective_date": "2025-09-01",
+      "programs": [
+        "rhtp"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2025-09-01",
+          "authority": "CMS RHTP Program Guidance & FAQs",
+          "prior_value": "General rural facility modernization language in P.L. 119-21",
+          "new_value": "20% state budget-period cap on minor alterations (with CMS prior approval) and equipment replacement",
+          "change_summary": "Defined strict ceiling and prior-approval gate for physical alterations."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Eligible minor interior alterations and clinical equipment replacement (up to 20% Category J cap)",
+        "layer_b": "Barred major renovations, building expansions, and ground-up construction (0% allowed)",
+        "controlling_resolution": "Confirm minor-alteration prior approval with state agency and route major construction to USDA Community Facilities."
+      },
+      "binder_folders": [
+        "02_Budget_and_10pct_Shift_Tracker_200_308",
+        "05_Equipment_Inventory_200_313"
+      ],
+      "pbc_codes": [
+        "PBC-01D",
+        "PBC-05A"
+      ]
+    },
+    {
+      "rule_id": "RHD-RHTP-004",
+      "domain": "rhtp_caps_and_bars",
+      "title": "Zero Ground-Up Construction, Major Renovations, or Broadband Infrastructure",
+      "plain_english_rule": "CMS RHTP Program Guidance strictly prohibits new ground-up hospital or clinic construction, major building renovations or expansions, and broadband tower or fiber infrastructure. Hospitals needing new facilities must route capital plans to USDA Community Facilities or non-RHTP capital programs.",
+      "why_it_trips_hospitals": "Rural boards routinely ask to build a new emergency wing or replacement hospital with RHTP funds; submitting a barred scope wastes an entire application cycle or triggers 100 percent cost disallowance.",
+      "authority_citation": "CMS RHTP Program Guidance & FAQ (Barred Category J Capital Scope)",
+      "authority_layer": "cms_rhtp_guidance",
+      "effective_date": "2025-09-01",
+      "programs": [
+        "rhtp"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2025-09-01",
+          "authority": "CMS RHTP Program Guidance & FAQs",
+          "prior_value": "Confusion over whether $50B RHTP funds new hospital construction",
+          "new_value": "0% allowable for ground-up construction, major renovations, expansions, or broadband infrastructure",
+          "change_summary": "Hard prohibition on construction and broadband buildouts under RHTP."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Hospital capital need for new wing, replacement facility, or fiber/broadband",
+        "layer_b": "CMS RHTP 0% hard prohibition on construction and broadband",
+        "controlling_resolution": "Do not submit under RHTP; route public/nonprofit/Tribal rural construction (<=20,000 pop) to USDA Community Facilities and broadband to FCC RHC."
+      },
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01D",
+        "PBC-04B"
+      ]
+    },
+    {
+      "rule_id": "RHD-RHTP-005",
+      "domain": "rhtp_caps_and_bars",
+      "title": "Category E Workforce Recruitment 5-Year Rural Service Commitment",
+      "plain_english_rule": "Workforce recruitment, loan repayment, and retention funding under CMS RHTP Category E carries a 5-year rural service commitment requirement. Category E workforce funding is governed separately from the 15 percent Category B direct provider payments cap.",
+      "why_it_trips_hospitals": "Hospitals either misclassify clinician recruitment stipends under the 15 percent Category B cap or fail to build enforceable 5-year rural service commitment tracking into HR contracts.",
+      "authority_citation": "CMS RHTP Program Guidance & FAQ (Category E Workforce Commitment)",
+      "authority_layer": "cms_rhtp_guidance",
+      "effective_date": "2025-09-01",
+      "programs": [
+        "rhtp"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": true,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2025-09-01",
+          "authority": "CMS RHTP Program Guidance & FAQs",
+          "prior_value": "Confusion combining workforce recruitment with 15% Category B provider payments",
+          "new_value": "Separate Category E workforce track carrying a 5-year rural service commitment",
+          "change_summary": "Clarified workforce commitment tracking separate from Category B."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Category B 15% cap on direct healthcare provider service payments",
+        "layer_b": "Category E workforce recruitment/retention (5-year service commitment)",
+        "controlling_resolution": "Classify eligible clinician recruitment under Category E and document 5-year rural service commitments in Folder 04/06."
+      },
+      "binder_folders": [
+        "04_Reimbursement_Packets_and_GL_TieOut",
+        "06_Progress_Reports_and_Board_Minutes"
+      ],
+      "pbc_codes": [
+        "PBC-01D",
+        "PBC-04C",
+        "PBC-06A"
+      ]
+    },
+    {
+      "rule_id": "RHD-FEE-001",
+      "domain": "pre_award_and_fees",
+      "title": "Non-Contingent Fixed Pre-Award Fees Paid from Unrestricted Operating Funds",
+      "plain_english_rule": "Pre-award grant preparation services are structured as non-contingent fixed fees paid from unrestricted hospital operating funds, never as a percentage of federal grant awards or contingent on award outcome.",
+      "why_it_trips_hospitals": "Percentage-of-grant contingent fees cannot be charged to federal grants and create allowability and compliance problems under 2 CFR 200.459 and 200.460.",
+      "authority_citation": "2 CFR 200.404; 2 CFR 200.459; 2 CFR 200.460",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_1",
+      "has_recent_change": false,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.459 and 2 CFR 200.460",
+          "prior_value": "Proposal preparation costs restricted from direct federal charging without authorization",
+          "new_value": "Keep pre-award preparation non-contingent, fixed-fee, and paid from unrestricted operating funds",
+          "change_summary": "Protects hospital grant allowability from audit disallowance."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Contingent percentage-of-grant fee offers pitched to rural hospitals",
+        "layer_b": "2 CFR 200.459 / 200.460 allowability rules and federal grant terms",
+        "controlling_resolution": "Pay pre-award preparation strictly as a non-contingent fixed fee from unrestricted operating funds."
+      },
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-04B"
+      ]
+    },
+    {
+      "rule_id": "RHD-FEE-002",
+      "domain": "pre_award_and_fees",
+      "title": "Procurement Spec-Writer Exclusion Firewall (Pre-Award vs. Post-Award)",
+      "plain_english_rule": "Any firm that develops or drafts specifications, requirements, statements of work, or RFPs for a federally funded procurement must be excluded from competing for that contract. Pre-award grant writing cannot pre-wire post-award management, and provider-side advisors never accept supplier referral fees on hospital purchases.",
+      "why_it_trips_hospitals": "If a grant writer writes a hospital's post-award consulting SOW or embeds a vendor's proprietary specs into the grant application, federal procurement rules disqualify that party from contracting and put the hospital's grant reimbursement at risk.",
+      "authority_citation": "2 CFR 200.319(b)",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": false,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.319(b)",
+          "prior_value": "Mandatory exclusion of spec/SOW drafters from competing on resulting procurement",
+          "new_value": "Maintained strict firewall between pre-award writing and separately procured post-award operations",
+          "change_summary": "Hospital alone sets budget structure and procures post-award support separately after award."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Bundling pre-award grant writing with pre-wired post-award contracts or supplier referral fees",
+        "layer_b": "2 CFR 200.319(b) full-and-open competition exclusion rule",
+        "controlling_resolution": "Keep pre-award and post-award strictly separate under independent hospital purchasing decisions with zero supplier fees."
+      },
+      "binder_folders": [
+        "03_Procurement_Shield_200_320_214_216"
+      ],
+      "pbc_codes": [
+        "PBC-03A",
+        "PBC-03B"
+      ]
+    },
+    {
+      "rule_id": "RHD-FEE-003",
+      "domain": "pre_award_and_fees",
+      "title": "Operational Compliance Documentation vs. CPA Audit Opinion and Legal Counsel",
+      "plain_english_rule": "Operational grant compliance binders, reimbursement packets, and PBC crosswalks are prepared for hospital management review and external CPA support. Hospital management approves all filings, the independent external CPA renders the Single Audit opinion, and legal counsel addresses statutory or contract interpretations.",
+      "why_it_trips_hospitals": "External auditors must remain independent under GAGAS and AICPA rules; clear role separation lets the hospital's operational desk assemble clean Folder 01-06 documentation without impairing the CPA firm's independence.",
+      "authority_citation": "2 CFR 200.501; 2 CFR 200.508; GAGAS Independence Standards",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.508 Auditee Responsibilities",
+          "prior_value": "Auditee prepares financial statements, SEFA, and audit documentation",
+          "new_value": "Management approves operational compliance binders; independent CPA performs Single Audit",
+          "change_summary": "Protects CPA independence and lowers audit friction."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "06_Progress_Reports_and_Board_Minutes"
+      ],
+      "pbc_codes": [
+        "PBC-02A",
+        "PBC-06B"
+      ]
+    },
+    {
+      "rule_id": "RHD-ENT-001",
+      "domain": "entity_and_sefa",
+      "title": "Hospital District and Foundation Legal-Entity Alias SEFA Reconciliation",
+      "plain_english_rule": "When a state issues an RHTP subaward to a County Health Service District, Hospital District, or affiliated Hospital Foundation rather than the operating hospital DBA, the SAM.gov UEI, vendor purchase orders, inter-entity pass-through memo, and SEFA reporting must reconcile cleanly to the named legal subrecipient.",
+      "why_it_trips_hospitals": "Rural Health Desk's national audit identified dozens of awards (especially in Colorado and Kansas) issued to districts or foundations. Issuing POs under the hospital DBA without an inter-entity memo causes state reimbursement denials and SEFA mismatches.",
+      "authority_citation": "2 CFR 200.332; 2 CFR 200.510(b); 2 CFR Part 25",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "both",
+      "has_recent_change": false,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.510(b) and 2 CFR Part 25",
+          "prior_value": "Operating DBA and governing district/foundation frequently conflated",
+          "new_value": "Exact UEI, payee, inter-entity pass-through memo, and SEFA tie-out required in Folder 01",
+          "change_summary": "Prevents voucher rejections and omitted Single Audit reporting."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "Hospital operating DBA name on vendor invoices and bank accounts",
+        "layer_b": "Named legal subrecipient on state RHTP contract (Health Service District or Foundation)",
+        "controlling_resolution": "Match invoice payee and UEI to the named legal subrecipient or archive a signed inter-entity pass-through memo in Folder 01."
+      },
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01C",
+        "PBC-02A"
+      ]
+    },
+    {
+      "rule_id": "RHD-ENT-002",
+      "domain": "entity_and_sefa",
+      "title": "Segregated Cost Centers for State-Only Funds vs. Federal Pass-Through Awards",
+      "plain_english_rule": "Organizations holding both state-funded rural health grants and federal pass-through awards (such as federal RHTP alongside state appropriations like New Mexico RHCDF) must maintain separate GL cost centers so state-only dollars are never commingled on federal vouchers or miscounted on the federal SEFA.",
+      "why_it_trips_hospitals": "Commingling state-only rural health awards with federal RHTP funds distorts SEFA totals and risks double-charging the same payroll or vendor invoice across two programs.",
+      "authority_citation": "2 CFR 200.302(b)(1)-(4); 2 CFR 200.510(b)",
+      "authority_layer": "uniform_guidance",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "2 CFR 200.302(b)",
+          "prior_value": "Federal funds must be tracked by ALN, FAIN, and federal award year",
+          "new_value": "Maintain distinct GL cost centers separating state-only appropriations from federal pass-through subawards",
+          "change_summary": "Eliminates cross-grant double billing and SEFA distortion."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-02A",
+        "PBC-04A"
+      ]
+    },
+    {
+      "rule_id": "RHD-ELIG-001",
+      "domain": "program_eligibility",
+      "title": "USDA Community Facilities Rural Population (<=20,000) and Ownership Gate",
+      "plain_english_rule": "USDA Rural Development Community Facilities Direct Loans and Grants fund essential rural healthcare capital projects, including ground-up construction that RHTP bars, for public bodies, nonprofits, and Federally recognized Tribes in rural areas of 20,000 or fewer residents. Proprietary (for-profit) facilities are strictly ineligible.",
+      "why_it_trips_hospitals": "For-profit rural hospitals waste staff time pursuing USDA Community Facilities grants they cannot win, while eligible public and nonprofit CAHs miss USDA as the cleanest funding lane for replacement wings and new construction barred under RHTP.",
+      "authority_citation": "7 CFR Part 3570 Subpart B; 7 CFR Part 1942 Subpart A",
+      "authority_layer": "federal_statute",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "usda"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_1",
+      "has_recent_change": false,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "7 CFR Part 3570",
+          "prior_value": "Public, nonprofit, and Tribal rural facilities <=20,000 residents",
+          "new_value": "Primary federal capital lane for rural construction projects barred by CMS RHTP",
+          "change_summary": "Key routing complement to RHTP for public/nonprofit/Tribal capital builds."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "CMS RHTP allows eligible proprietary providers in state RFAs but bans ground-up construction",
+        "layer_b": "USDA Community Facilities funds ground-up construction but excludes proprietary (for-profit) owners",
+        "controlling_resolution": "Route public/nonprofit/Tribal rural construction (<=20,000 pop) to USDA; proprietary facilities use non-USDA financing for ground-up builds."
+      },
+      "binder_folders": [
+        "01_Award_and_Amendments"
+      ],
+      "pbc_codes": [
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-ELIG-002",
+      "domain": "program_eligibility",
+      "title": "HRSA FORHP Designation Gates (CAH / Small Rural / Multi-Entity Network)",
+      "plain_english_rule": "HRSA Medicare Rural Hospital Flexibility (Flex) and Small Rural Hospital Improvement Program (SHIP) require Critical Access Hospital or small rural hospital (49 or fewer beds) status. HRSA Rural Health Network Development grants require a formal consortium of at least three separate healthcare organizations, not a single-hospital application.",
+      "why_it_trips_hospitals": "Independent rural hospitals frequently draft solo applications for HRSA Network grants without realizing a three-entity network MOU is mandatory before filing.",
+      "authority_citation": "42 U.S.C. 254c (HRSA FORHP Section 330A); 42 U.S.C. 1395i-4",
+      "authority_layer": "federal_statute",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "hrsa"
+      ],
+      "org_types": [
+        "rural_hospital_cah",
+        "rural_hospital_pps",
+        "fqhc",
+        "rhc_independent",
+        "rhc_provider_based",
+        "behavioral_health_cmhc",
+        "county_public_health",
+        "rural_ems",
+        "tribal_ihs_health"
+      ],
+      "door": "door_1",
+      "has_recent_change": false,
+      "has_policy_conflict": false,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "HRSA FORHP Statutory Eligibility",
+          "prior_value": "Facility designation and 3-member network structure requirements",
+          "new_value": "Verify CAH/<=49-bed status for Flex/SHIP and 3-entity MOU for HRSA Network NOFOs",
+          "change_summary": "Prevents automatic administrative disqualification on HRSA pre-award screening."
+        }
+      ],
+      "conflict_or_override": null,
+      "binder_folders": [
+        "01_Award_and_Amendments"
+      ],
+      "pbc_codes": [
+        "PBC-01D"
+      ]
+    }
+  ],
+  "state_rules": [
+    {
+      "rule_id": "RHD-STATE-AK",
+      "domain": "state_overrides",
+      "state": "AK",
+      "state_name": "Alaska",
+      "administering_agency": "Alaska Department of Health",
+      "portal_url": "https://health.alaska.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "June 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Alaska (AK) RHTP State Rule Overlay",
+      "plain_english_rule": "Alaska RHTP subawards administered by Alaska Department of Health follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Alaska Department of Health agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Alaska Department of Health RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-AL",
+      "domain": "state_overrides",
+      "state": "AL",
+      "state_name": "Alabama",
+      "administering_agency": "Alabama ADECA",
+      "portal_url": "https://alabamarhtp.com/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "July 31, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Alabama (AL) RHTP State Rule Overlay",
+      "plain_english_rule": "Alabama RHTP subawards administered by Alabama ADECA follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Alabama ADECA agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Alabama ADECA RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-AR",
+      "domain": "state_overrides",
+      "state": "AR",
+      "state_name": "Arkansas",
+      "administering_agency": "Arkansas DFA",
+      "portal_url": "https://arkansasrhtp.com/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Arkansas (AR) RHTP State Rule Overlay",
+      "plain_english_rule": "Arkansas RHTP subawards administered by Arkansas DFA follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Arkansas DFA agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Arkansas DFA RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-AZ",
+      "domain": "state_overrides",
+      "state": "AZ",
+      "state_name": "Arizona",
+      "administering_agency": "Arizona AHCCCS",
+      "portal_url": "https://www.azahcccs.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Arizona (AZ) RHTP State Rule Overlay",
+      "plain_english_rule": "Arizona AHCCCS Year 1 RHTP guidance restricted direct meal costs on subrecipient budgets.",
+      "state_food_rule": "Arizona Year 1 RHTP guidance restricted direct meal costs; confirm current Year 2 RFA terms on the state portal.",
+      "conflict_flags": [
+        "direct_food_bar"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Community health program meal or nutrition expenses",
+        "layer_b": "Arizona AHCCCS Year 1 direct meal restriction",
+        "controlling_resolution": "Remove direct meal charges unless written AHCCCS authorization is archived in Folder 01."
+      },
+      "disallowance_traps": [
+        "HIGH RISK: Arizona Year 1 RHTP guidance restricted direct meal costs.",
+        "Arizona Direct Meal Cost Restriction: Arizona Year 1 RHTP guidance restricted direct meal costs. Remove direct food or patient-meal invoices unless written state RFA authorization is archived in the packet.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs."
+      ],
+      "authority_citation": "Arizona AHCCCS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-CA",
+      "domain": "state_overrides",
+      "state": "CA",
+      "state_name": "California",
+      "administering_agency": "California HCAI / DHCS",
+      "portal_url": "https://hcai.ca.gov/rural-health/calrht/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "California (CA) RHTP State Rule Overlay",
+      "plain_english_rule": "California RHTP subawards administered by California HCAI / DHCS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed California HCAI / DHCS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "California HCAI / DHCS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-CO",
+      "domain": "state_overrides",
+      "state": "CO",
+      "state_name": "Colorado",
+      "administering_agency": "Colorado HCPF",
+      "portal_url": "https://hcpf.colorado.gov/rural-health-transformation-program",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Colorado (CO) RHTP State Rule Overlay",
+      "plain_english_rule": "Colorado HCPF issued numerous RHTP awards to Health Service Districts rather than hospital DBAs and requires non-supplanting separation from local district property-tax mill levies.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "legal_entity_alias_sefa",
+        "mill_levy_non_supplanting"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Hospital operating DBA purchase orders and county mill-levy budgets",
+        "layer_b": "Colorado Health Service District legal-entity UEI/payee rules and non-supplanting mandate",
+        "controlling_resolution": "Ensure vendor POs, UEI, and bank payee align with the named Health Service District and archive mill-levy non-supplanting backup."
+      },
+      "disallowance_traps": [
+        "Avoid issuing vendor POs under hospital DBA if the subaward names the Health Service District.",
+        "Colorado Health Service District Subrecipient Alignment: Colorado HCPF issued numerous awards to Health Service Districts rather than hospital DBAs. Confirm invoice payee, SAM.gov UEI, and GL cost-center mapping match the named legal subrecipient.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs."
+      ],
+      "authority_citation": "Colorado HCPF RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-CT",
+      "domain": "state_overrides",
+      "state": "CT",
+      "state_name": "Connecticut",
+      "administering_agency": "Connecticut DSS",
+      "portal_url": "https://portal.ct.gov/dss/rural-health-transformation-program",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Connecticut (CT) RHTP State Rule Overlay",
+      "plain_english_rule": "Connecticut RHTP subawards administered by Connecticut DSS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Connecticut DSS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Connecticut DSS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-DE",
+      "domain": "state_overrides",
+      "state": "DE",
+      "state_name": "Delaware",
+      "administering_agency": "Delaware DHSS",
+      "portal_url": "https://dhss.delaware.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Delaware (DE) RHTP State Rule Overlay",
+      "plain_english_rule": "Delaware DHSS Year 1 RHTP guidance barred direct food procurement costs.",
+      "state_food_rule": "Delaware Year 1 RHTP guidance barred direct food costs; confirm current Year 2 RFA exclusions on the state portal.",
+      "conflict_flags": [
+        "direct_food_bar"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Nutrition coordination vs. direct food purchase lines",
+        "layer_b": "Delaware DHSS Year 1 direct food cost bar",
+        "controlling_resolution": "Confirm Year 2 DHSS allowability in writing before charging food or pantry lines."
+      },
+      "disallowance_traps": [
+        "HIGH RISK: Delaware Year 1 RHTP guidance barred direct food costs.",
+        "Delaware Direct Food Cost Bar: Delaware Year 1 RHTP guidance barred direct food costs. Confirm current Year 2 RFA exclusions on the state portal before submitting nutrition or community-health invoices.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs."
+      ],
+      "authority_citation": "Delaware DHSS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-FL",
+      "domain": "state_overrides",
+      "state": "FL",
+      "state_name": "Florida",
+      "administering_agency": "Florida AHCA",
+      "portal_url": "https://ahca.myflorida.com/rural-health-transformation-program.html",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Florida (FL) RHTP State Rule Overlay",
+      "plain_english_rule": "Florida RHTP subawards administered by Florida AHCA follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Florida AHCA agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Florida AHCA RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-GA",
+      "domain": "state_overrides",
+      "state": "GA",
+      "state_name": "Georgia",
+      "administering_agency": "Georgia DCH",
+      "portal_url": "https://greathealth.georgia.gov",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Georgia (GA) RHTP State Rule Overlay",
+      "plain_english_rule": "Georgia DCH Great Health Rural awards require verified schedule alignment and clean separation between federal RHTP modernization lines and state capital initiatives.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "state_capital_separation"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Multi-source hospital capital modernization budgets",
+        "layer_b": "Georgia DCH federal RHTP allowable scope vs. state capital programs",
+        "controlling_resolution": "Verify executed DCH project category schedules before drawing funds."
+      },
+      "disallowance_traps": [
+        "Confirm allowable scope separation between rural hospital modernization and state capital initiatives.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i))."
+      ],
+      "authority_citation": "Georgia DCH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-HI",
+      "domain": "state_overrides",
+      "state": "HI",
+      "state_name": "Hawaii",
+      "administering_agency": "Hawaii Office of the Governor and DOH",
+      "portal_url": "https://health.hawaii.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Hawaii (HI) RHTP State Rule Overlay",
+      "plain_english_rule": "Hawaii RHTP subawards administered by Hawaii Office of the Governor and DOH follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Hawaii Office of the Governor and DOH agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Hawaii Office of the Governor and DOH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-IA",
+      "domain": "state_overrides",
+      "state": "IA",
+      "state_name": "Iowa",
+      "administering_agency": "Iowa HHS",
+      "portal_url": "https://hhs.iowa.gov/initiatives/healthy-hometowns-iowas-rural-health-transformation-plan",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Iowa (IA) RHTP State Rule Overlay",
+      "plain_english_rule": "Iowa RHTP subawards administered by Iowa HHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Iowa HHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Iowa HHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-ID",
+      "domain": "state_overrides",
+      "state": "ID",
+      "state_name": "Idaho",
+      "administering_agency": "Idaho DHW",
+      "portal_url": "https://healthandwelfare.idaho.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Idaho (ID) RHTP State Rule Overlay",
+      "plain_english_rule": "Idaho RHTP subawards administered by Idaho DHW follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Idaho DHW agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Idaho DHW RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-IL",
+      "domain": "state_overrides",
+      "state": "IL",
+      "state_name": "Illinois",
+      "administering_agency": "Illinois HFS",
+      "portal_url": "https://hfs.illinois.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Illinois (IL) RHTP State Rule Overlay",
+      "plain_english_rule": "Illinois RHTP subawards administered by Illinois HFS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Illinois HFS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Illinois HFS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-IN",
+      "domain": "state_overrides",
+      "state": "IN",
+      "state_name": "Indiana",
+      "administering_agency": "Indiana FSSA & IDH",
+      "portal_url": "https://www.in.gov/grow-rural-health/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Indiana (IN) RHTP State Rule Overlay",
+      "plain_english_rule": "Indiana RHTP subawards administered by Indiana FSSA & IDH follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Indiana FSSA & IDH agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Indiana FSSA & IDH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-KS",
+      "domain": "state_overrides",
+      "state": "KS",
+      "state_name": "Kansas",
+      "administering_agency": "Kansas KDHE",
+      "portal_url": "https://www.kdhe.ks.gov/",
+      "portal_status": "waf_403_browser_ok",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Kansas (KS) RHTP State Rule Overlay",
+      "plain_english_rule": "Kansas KDHE Year 1 RHTP guidance barred direct food, grocery, and meal purchases, and several Kansas awards were issued to hospital foundations rather than hospital operating entities.",
+      "state_food_rule": "Kansas KDHE Year 1 RHTP guidance barred direct food costs; confirm current Year 2 RFA exclusions on the state portal.",
+      "conflict_flags": [
+        "direct_food_bar",
+        "legal_entity_alias_sefa",
+        "waf_browser_portal"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Federal nutrition outreach and hospital operating DBA invoicing",
+        "layer_b": "Kansas KDHE direct food cost ban and foundation legal-entity payee alignment",
+        "controlling_resolution": "Exclude direct food/meal purchases unless KDHE grants written Year 2 approval, and attach a signed inter-entity pass-through memo for foundation-held awards."
+      },
+      "disallowance_traps": [
+        "HIGH RISK: Kansas KDHE Year 1 barred direct food, grocery, and meal purchases.",
+        "Foundation-held awards must match legal payee and invoice address to avoid draw rejection.",
+        "Kansas KDHE Direct Food Cost Bar: Kansas KDHE Year 1 RHTP guidance barred direct food purchases. Verify whether any nutrition, pantry, or Food is Medicine line items cover clinical staffing and coordination only rather than direct food procurement, and confirm current Year 2 RFA terms.",
+        "Foundation or District Entity Alias Tie-Out: Several Kansas RHTP subawards were issued to hospital foundations rather than hospital operating entities. Attach the signed inter-entity pass-through memo and ensure invoices match the legal subrecipient.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred)."
+      ],
+      "authority_citation": "Kansas KDHE RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-KY",
+      "domain": "state_overrides",
+      "state": "KY",
+      "state_name": "Kentucky",
+      "administering_agency": "Kentucky CHFS",
+      "portal_url": "https://ruralhealthplan.ky.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Kentucky (KY) RHTP State Rule Overlay",
+      "plain_english_rule": "Kentucky RHTP subawards administered by Kentucky CHFS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Kentucky CHFS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Kentucky CHFS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-LA",
+      "domain": "state_overrides",
+      "state": "LA",
+      "state_name": "Louisiana",
+      "administering_agency": "Louisiana LDH",
+      "portal_url": "https://ldh.la.gov/page/rural-health-transformation-program",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Louisiana (LA) RHTP State Rule Overlay",
+      "plain_english_rule": "Louisiana RHTP subawards administered by Louisiana LDH follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Louisiana LDH agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Louisiana LDH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-MA",
+      "domain": "state_overrides",
+      "state": "MA",
+      "state_name": "Massachusetts",
+      "administering_agency": "Massachusetts EOHHS",
+      "portal_url": "https://www.mass.gov/rural-health-transformation-program-rhtp",
+      "portal_status": "waf_403_browser_ok",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Massachusetts (MA) RHTP State Rule Overlay",
+      "plain_english_rule": "Massachusetts RHTP subawards administered by Massachusetts EOHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Massachusetts EOHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "waf_browser_portal"
+      ],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Massachusetts EOHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-MD",
+      "domain": "state_overrides",
+      "state": "MD",
+      "state_name": "Maryland",
+      "administering_agency": "Maryland MDH",
+      "portal_url": "https://health.maryland.gov/pophealth/Pages/Rural-Health-Transformation-Program.aspx",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Maryland (MD) RHTP State Rule Overlay",
+      "plain_english_rule": "Maryland RHTP subawards administered by Maryland MDH follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Maryland MDH agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Maryland MDH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-ME",
+      "domain": "state_overrides",
+      "state": "ME",
+      "state_name": "Maine",
+      "administering_agency": "Maine DHHS",
+      "portal_url": "https://www.maine.gov/dhhs/ruralhealth",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Maine (ME) RHTP State Rule Overlay",
+      "plain_english_rule": "Maine RHTP subawards administered by Maine DHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Maine DHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Maine DHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-MI",
+      "domain": "state_overrides",
+      "state": "MI",
+      "state_name": "Michigan",
+      "administering_agency": "Michigan MDHHS",
+      "portal_url": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid/rural-health-transformation-program",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Michigan (MI) RHTP State Rule Overlay",
+      "plain_english_rule": "Michigan RHTP subawards administered by Michigan MDHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Michigan MDHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Michigan MDHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-MN",
+      "domain": "state_overrides",
+      "state": "MN",
+      "state_name": "Minnesota",
+      "administering_agency": "Minnesota MDH",
+      "portal_url": "https://www.health.state.mn.us/facilities/ruralhealth/ruraltrans/index.html",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Minnesota (MN) RHTP State Rule Overlay",
+      "plain_english_rule": "Minnesota RHTP subawards administered by Minnesota MDH follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Minnesota MDH agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Minnesota MDH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-MO",
+      "domain": "state_overrides",
+      "state": "MO",
+      "state_name": "Missouri",
+      "administering_agency": "Missouri DSS",
+      "portal_url": "https://dss.mo.gov/mhd/rural-health",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Missouri (MO) RHTP State Rule Overlay",
+      "plain_english_rule": "Missouri DSS / MO HealthNet Category 4 Digital Innovation projects require a 20 percent non-federal match ledger plus FHIR R4 or HIE/HIN live connectivity evidence, and must stay segregated from Category 3 RPM and Year 1 Smart Growth / ToRCH Hub funds.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "non_federal_match_20pct",
+        "ehr_module_separation",
+        "non_duplication_y1"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Standard 0% match federal RHTP tracks (such as Category 3 RPM)",
+        "layer_b": "Missouri Category 4 Digital Innovation 20% non-federal match and FHIR/HIE mandate",
+        "controlling_resolution": "Track Missouri Category 4 match in a dedicated ledger and separate ONC modules from the 5 percent full EHR replacement cap."
+      },
+      "disallowance_traps": [
+        "Do not commingle Category 3 RPM and Category 4 Digital Innovation match pools.",
+        "Verify ONC-certified EHR modules are not misclassified under the 5% full EHR cap.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs."
+      ],
+      "authority_citation": "Missouri DSS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-MS",
+      "domain": "state_overrides",
+      "state": "MS",
+      "state_name": "Mississippi",
+      "administering_agency": "Mississippi MSDH",
+      "portal_url": "https://mississippirhtp.com/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Mississippi (MS) RHTP State Rule Overlay",
+      "plain_english_rule": "Mississippi RHTP carries an early July 31, 2027 Year 1 spend window, requires Hospital-County EMS MOUs with zero double-billing against Medicare/Medicaid transport claims, and strictly separates field telehealth hardware from barred broadband tower or fiber buildouts.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "early_spend_window",
+        "ems_non_duplication",
+        "broadband_separation"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Standard Sept 30, 2027 prime window and routine EMS transport billing",
+        "layer_b": "Mississippi July 31, 2027 Year 1 summary window and EMS Treat-in-Place non-duplication rule",
+        "controlling_resolution": "Align obligations to the executed July 31, 2027 cutoff and isolate EMS grant payroll/equipment from billed Medicare/Medicaid claims."
+      },
+      "disallowance_traps": [
+        "Zero duplicate billing between EMS Treat-in-Place grant lines and Medicare/Medicaid transport claims.",
+        "Keep field telehealth hardware clearly separated from barred broadband tower/fiber costs.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs."
+      ],
+      "authority_citation": "Mississippi MSDH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-MT",
+      "domain": "state_overrides",
+      "state": "MT",
+      "state_name": "Montana",
+      "administering_agency": "Montana DPHHS",
+      "portal_url": "https://dphhs.mt.gov",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Montana (MT) RHTP State Rule Overlay",
+      "plain_english_rule": "Montana RHTP subawards administered by Montana DPHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Montana DPHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Montana DPHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-NC",
+      "domain": "state_overrides",
+      "state": "NC",
+      "state_name": "North Carolina",
+      "administering_agency": "North Carolina DHHS",
+      "portal_url": "https://www.ncdhhs.gov/about/department-initiatives/rural-health-transformation-program",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "October 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "North Carolina (NC) RHTP State Rule Overlay",
+      "plain_english_rule": "North Carolina RHTP subawards administered by North Carolina DHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed North Carolina DHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "North Carolina DHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-ND",
+      "domain": "state_overrides",
+      "state": "ND",
+      "state_name": "North Dakota",
+      "administering_agency": "North Dakota HHS",
+      "portal_url": "https://www.hhs.nd.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "North Dakota (ND) RHTP State Rule Overlay",
+      "plain_english_rule": "North Dakota RHTP subawards administered by North Dakota HHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed North Dakota HHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "North Dakota HHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-NE",
+      "domain": "state_overrides",
+      "state": "NE",
+      "state_name": "Nebraska",
+      "administering_agency": "Nebraska DHHS",
+      "portal_url": "https://dhhs.ne.gov/Pages/Rural-Health-Transformation.aspx",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Nebraska (NE) RHTP State Rule Overlay",
+      "plain_english_rule": "Nebraska RHTP subawards administered by Nebraska DHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Nebraska DHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Nebraska DHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-NH",
+      "domain": "state_overrides",
+      "state": "NH",
+      "state_name": "New Hampshire",
+      "administering_agency": "New Hampshire GO-NORTH and DHHS",
+      "portal_url": "https://www.gonorth.nh.gov/",
+      "portal_status": "waf_403_browser_ok",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "New Hampshire (NH) RHTP State Rule Overlay",
+      "plain_english_rule": "New Hampshire RHTP subawards administered by New Hampshire GO-NORTH and DHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed New Hampshire GO-NORTH and DHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "waf_browser_portal"
+      ],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "New Hampshire GO-NORTH and DHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-NJ",
+      "domain": "state_overrides",
+      "state": "NJ",
+      "state_name": "New Jersey",
+      "administering_agency": "New Jersey DHS & DOH",
+      "portal_url": "https://www.nj.gov/rural-health-transformation",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "October 30, 2026",
+      "verification_tier": "verified_state_guidance",
+      "title": "New Jersey (NJ) RHTP State Rule Overlay",
+      "plain_english_rule": "New Jersey DHS/DOH Year 1 published notices carry an early October 30, 2026 summary window flag; confirm executed carryover or extension end dates before incurring Year 1 costs.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "early_spend_window"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Typical 2027 RHTP spend window assumption",
+        "layer_b": "New Jersey published Year 1 summary end date",
+        "controlling_resolution": "Verify written extension or Year 2 award period in Folder 01 before obligating costs."
+      },
+      "disallowance_traps": [
+        "Verify executed extension/carryover date before incurring costs past initial Year 1 summary window.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i))."
+      ],
+      "authority_citation": "New Jersey DHS & DOH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-NM",
+      "domain": "state_overrides",
+      "state": "NM",
+      "state_name": "New Mexico",
+      "administering_agency": "New Mexico HCA",
+      "portal_url": "https://www.hca.nm.gov/rht",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "June 30, 2029",
+      "verification_tier": "verified_state_guidance",
+      "title": "New Mexico (NM) RHTP State Rule Overlay",
+      "plain_english_rule": "New Mexico hospitals often hold both state-funded Rural Health Care Delivery Fund (RHCDF) grants and federal RHTP pass-through subawards, requiring strict GL cost-center separation.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "state_vs_federal_fund_separation"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Combined rural health grant accounting across state and federal pools",
+        "layer_b": "State-only RHCDF funds vs. federal RHTP SEFA reporting and vouchers",
+        "controlling_resolution": "Maintain separate GL cost centers so state RHCDF funds never appear on federal RHTP vouchers or federal SEFA totals."
+      },
+      "disallowance_traps": [
+        "Never commingle state-only Rural Health Care Delivery Fund (RHCDF) invoices with federal RHTP draws.",
+        "Separate State RHCDF vs. Federal RHTP Cost Centers: New Mexico hospitals may hold both state-funded Rural Health Care Delivery Fund (RHCDF) awards and federal RHTP subawards. Maintain distinct GL cost centers so state-only funds and federal pass-through costs never overlap.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs."
+      ],
+      "authority_citation": "New Mexico HCA RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-NV",
+      "domain": "state_overrides",
+      "state": "NV",
+      "state_name": "Nevada",
+      "administering_agency": "Nevada DHHS",
+      "portal_url": "https://www.nvha.nv.gov/RHTP/rht-funded-projects---bp1/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Nevada (NV) RHTP State Rule Overlay",
+      "plain_english_rule": "Nevada RHTP subawards administered by Nevada DHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Nevada DHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Nevada DHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-NY",
+      "domain": "state_overrides",
+      "state": "NY",
+      "state_name": "New York",
+      "administering_agency": "New York NYSDOH",
+      "portal_url": "https://health.ny.gov/facilities/transforming_rural_healthcare/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "July 31, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "New York (NY) RHTP State Rule Overlay",
+      "plain_english_rule": "New York NYSDOH Year 1 summaries note a shorter July 31, 2027 spend window and require State Grants Gateway / SFS voucher alignment plus any contract-mandated MWBE procurement records.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "early_spend_window",
+        "state_procurement_overlay"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Standard Sept 30, 2027 spend window and federal-only procurement steps",
+        "layer_b": "New York July 31, 2027 summary window and NYSDOH SFS / MWBE contract clauses",
+        "controlling_resolution": "Verify exact executed end date and state MWBE purchasing clauses inside the NYSDOH contract."
+      },
+      "disallowance_traps": [
+        "Note shorter summary spend window (July 31, 2027) on published Year 1 summaries; verify exact executed end date.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i))."
+      ],
+      "authority_citation": "New York NYSDOH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-OH",
+      "domain": "state_overrides",
+      "state": "OH",
+      "state_name": "Ohio",
+      "administering_agency": "Ohio ODH / Medicaid",
+      "portal_url": "https://odh.ohio.gov/know-our-programs/rural-health-transformation-program",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "June 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Ohio (OH) RHTP State Rule Overlay",
+      "plain_english_rule": "Ohio RHTP subawards administered by Ohio ODH / Medicaid follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Ohio ODH / Medicaid agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Ohio ODH / Medicaid RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-OK",
+      "domain": "state_overrides",
+      "state": "OK",
+      "state_name": "Oklahoma",
+      "administering_agency": "Oklahoma OSDH",
+      "portal_url": "https://oklahoma.gov/health.html",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Oklahoma (OK) RHTP State Rule Overlay",
+      "plain_english_rule": "Oklahoma RHTP subawards administered by Oklahoma OSDH follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Oklahoma OSDH agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Oklahoma OSDH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-OR",
+      "domain": "state_overrides",
+      "state": "OR",
+      "state_name": "Oregon",
+      "administering_agency": "Oregon OHA",
+      "portal_url": "https://www.oregon.gov/oha/HPA/HP/Pages/rural-health-transformation.aspx",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Oregon (OR) RHTP State Rule Overlay",
+      "plain_english_rule": "Oregon RHTP subawards administered by Oregon OHA follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Oregon OHA agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Oregon OHA RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-PA",
+      "domain": "state_overrides",
+      "state": "PA",
+      "state_name": "Pennsylvania",
+      "administering_agency": "Pennsylvania DHS",
+      "portal_url": "https://www.pa.gov/agencies/dhs",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "July 31, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Pennsylvania (PA) RHTP State Rule Overlay",
+      "plain_english_rule": "Pennsylvania RHTP subawards administered by Pennsylvania DHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Pennsylvania DHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Pennsylvania DHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-RI",
+      "domain": "state_overrides",
+      "state": "RI",
+      "state_name": "Rhode Island",
+      "administering_agency": "Rhode Island EOHHS",
+      "portal_url": "https://eohhs.ri.gov/initiatives/rural-health-transformation-program",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2031",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Rhode Island (RI) RHTP State Rule Overlay",
+      "plain_english_rule": "Rhode Island RHTP subawards administered by Rhode Island EOHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Rhode Island EOHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Rhode Island EOHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-SC",
+      "domain": "state_overrides",
+      "state": "SC",
+      "state_name": "South Carolina",
+      "administering_agency": "South Carolina SCDHHS",
+      "portal_url": "https://www.scdhhs.gov/rural-health-transformation-program-rhtp",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "South Carolina (SC) RHTP State Rule Overlay",
+      "plain_english_rule": "South Carolina RHTP subawards administered by South Carolina SCDHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed South Carolina SCDHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "South Carolina SCDHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-SD",
+      "domain": "state_overrides",
+      "state": "SD",
+      "state_name": "South Dakota",
+      "administering_agency": "South Dakota DOH",
+      "portal_url": "https://doh.sd.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "South Dakota (SD) RHTP State Rule Overlay",
+      "plain_english_rule": "South Dakota RHTP subawards administered by South Dakota DOH follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed South Dakota DOH agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "South Dakota DOH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-TN",
+      "domain": "state_overrides",
+      "state": "TN",
+      "state_name": "Tennessee",
+      "administering_agency": "Tennessee Department of Health",
+      "portal_url": "https://www.tn.gov/health.html",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Tennessee (TN) RHTP State Rule Overlay",
+      "plain_english_rule": "Tennessee RHTP subawards administered by Tennessee Department of Health follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Tennessee Department of Health agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Tennessee Department of Health RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-TX",
+      "domain": "state_overrides",
+      "state": "TX",
+      "state_name": "Texas",
+      "administering_agency": "Texas HHSC / SORH",
+      "portal_url": "https://pfd.hhs.texas.gov/rural-health-transformation-program",
+      "portal_status": "waf_403_browser_ok",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Texas (TX) RHTP State Rule Overlay",
+      "plain_english_rule": "Texas HHSC manages 333+ RHTP filings requiring exact contract-number voucher formatting and verification of Texas state purchasing and HUB rules alongside 2 CFR 200.320.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "state_procurement_overlay",
+        "waf_browser_portal"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Baseline 2 CFR 200.320 federal procurement procedures",
+        "layer_b": "Texas HHSC contract line formatting and state purchasing/HUB overlays",
+        "controlling_resolution": "Confirm state purchasing thresholds and HHSC contract voucher codes in the executed agreement prior to issuing POs."
+      },
+      "disallowance_traps": [
+        "High subaward volume (333+ filings) means strict adherence to exact contract line formatting.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i))."
+      ],
+      "authority_citation": "Texas HHSC / SORH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-UT",
+      "domain": "state_overrides",
+      "state": "UT",
+      "state_name": "Utah",
+      "administering_agency": "Utah DHHS",
+      "portal_url": "https://dhhs.utah.gov/ruralhealth/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Utah (UT) RHTP State Rule Overlay",
+      "plain_english_rule": "Utah RHTP subawards administered by Utah DHHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Utah DHHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Utah DHHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-VA",
+      "domain": "state_overrides",
+      "state": "VA",
+      "state_name": "Virginia",
+      "administering_agency": "Virginia VDH / VHHA",
+      "portal_url": "https://www.vdh.virginia.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Virginia (VA) RHTP State Rule Overlay",
+      "plain_english_rule": "Certain Virginia Year 1 food-as-medicine RFAs restricted direct meal procurement costs.",
+      "state_food_rule": "Certain Virginia Year 1 food-as-medicine RFAs restricted direct meal costs; confirm current Year 2 terms on the state portal.",
+      "conflict_flags": [
+        "direct_food_bar"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Food-as-medicine program design",
+        "layer_b": "Virginia Year 1 RFA direct meal cost restrictions",
+        "controlling_resolution": "Verify executed VDH/VHHA budget-line language before charging direct meal procurement."
+      },
+      "disallowance_traps": [
+        "HIGH RISK: Certain Virginia Year 1 RFAs restricted direct meal procurement.",
+        "Virginia Food-as-Medicine Direct Meal Restriction: Certain Virginia Year 1 food-as-medicine RFAs restricted direct meal costs. Verify approved budget line language before charging meal procurement.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs."
+      ],
+      "authority_citation": "Virginia VDH / VHHA RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-VT",
+      "domain": "state_overrides",
+      "state": "VT",
+      "state_name": "Vermont",
+      "administering_agency": "Vermont AHS",
+      "portal_url": "https://healthcarereform.vermont.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Vermont (VT) RHTP State Rule Overlay",
+      "plain_english_rule": "Vermont RHTP subawards administered by Vermont AHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Vermont AHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Vermont AHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-WA",
+      "domain": "state_overrides",
+      "state": "WA",
+      "state_name": "Washington",
+      "administering_agency": "Washington HCA",
+      "portal_url": "https://www.hca.wa.gov/about-hca/programs-and-initiatives/rural-health-transformation-program",
+      "portal_status": "waf_403_browser_ok",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Washington (WA) RHTP State Rule Overlay",
+      "plain_english_rule": "Washington RHTP subawards administered by Washington HCA follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Washington HCA agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "waf_browser_portal"
+      ],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Washington HCA RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-WI",
+      "domain": "state_overrides",
+      "state": "WI",
+      "state_name": "Wisconsin",
+      "administering_agency": "Wisconsin DHS",
+      "portal_url": "https://www.dhs.wisconsin.gov/rhtp/index.htm",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "Wisconsin (WI) RHTP State Rule Overlay",
+      "plain_english_rule": "Wisconsin RHTP subawards administered by Wisconsin DHS follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed Wisconsin DHS agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "Wisconsin DHS RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-WV",
+      "domain": "state_overrides",
+      "state": "WV",
+      "state_name": "West Virginia",
+      "administering_agency": "West Virginia DHHR / ORH",
+      "portal_url": "https://dhhr.wv.gov/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "federal_baseline_confirm_rfa",
+      "title": "West Virginia (WV) RHTP State Rule Overlay",
+      "plain_english_rule": "West Virginia RHTP subawards administered by West Virginia DHHR / ORH follow federal 2 CFR Part 200 and CMS RHTP Program Guidance baselines; confirm any stricter state RFA cost bars, budget-shift caps, or procurement limits in the executed West Virginia DHHR / ORH agreement.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [],
+      "has_policy_conflict": false,
+      "has_recent_change": false,
+      "conflict_or_override": null,
+      "disallowance_traps": [
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs.",
+        "Cumulative direct-cost budget shifts > 10% without prior written approval where award Federal share > $350,000 SAT (2 CFR 200.308(i)).",
+        "Equipment >= $10,000 lacking federal property tags/inventory entry (2 CFR 200.313) or capital prior approval (2 CFR 200.439)."
+      ],
+      "authority_citation": "West Virginia DHHR / ORH RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "federal_baseline",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    },
+    {
+      "rule_id": "RHD-STATE-WY",
+      "domain": "state_overrides",
+      "state": "WY",
+      "state_name": "Wyoming",
+      "administering_agency": "Wyoming Department of Health",
+      "portal_url": "https://health.wyo.gov/admin/rural-health-transformation-program/",
+      "portal_status": "http_200_verified",
+      "prime_spend_window_label": "September 30, 2027",
+      "verification_tier": "verified_state_guidance",
+      "title": "Wyoming (WY) RHTP State Rule Overlay",
+      "plain_english_rule": "Wyoming DOH RHTP awards require County Hospital District vs. management-operator payee reconciliation, Maternal Care referral MOUs, Category E 5-year service checks on staffing exchange stipends, and written WDH clearance prior to any food or nutrition supplies.",
+      "state_food_rule": "Confirm direct food/meal allowability in executed state RFA before submitting nutrition invoices.",
+      "conflict_flags": [
+        "workforce_5yr_commitment",
+        "legal_entity_alias_sefa",
+        "direct_food_caution"
+      ],
+      "has_policy_conflict": true,
+      "has_recent_change": true,
+      "conflict_or_override": {
+        "layer_a": "Hospital management-company vendor POs and standard staffing stipends",
+        "layer_b": "Wyoming County Hospital District legal payee rules and Category E 5-year workforce obligations",
+        "controlling_resolution": "Match district payee to WDH subaward, verify Category E commitment terms, and confirm zero duplication against Year 1 CAHB/EMS awards."
+      },
+      "disallowance_traps": [
+        "Confirm whether Maternal Care Central Staffing Exchange stipends trigger Cat E 5-year service rules.",
+        "Cross-check Year 1 WDH CAHB / EMS Regionalization awards to prevent duplicate invoices.",
+        "Ground-up construction, major renovations, major expansions, or broadband infrastructure (CMS RHTP Category J barred).",
+        "Expenses incurred before the executed subaward start date or after the executed end date.",
+        "Supplanting existing hospital operating payroll, county tax-levy funding, or Medicare cost-report reimbursable costs."
+      ],
+      "authority_citation": "Wyoming Department of Health RHTP Program Guidance & Executed Subaward; P.L. 119-21 Sec. 71401",
+      "authority_layer": "state_rfa",
+      "effective_date": "2026-12-22",
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-01A",
+        "PBC-01D"
+      ]
+    }
+  ],
+  "notice": "Informational public-record synthesis only. Not a CPA audit opinion or legal advice."
+}

@@ -198,6 +198,7 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
     rhc_rows: list[dict[str, Any]] = []
     safety_net_rows: list[dict[str, Any]] = []
     grant_deadline_rows: list[dict[str, Any]] = []
+    rulebook_rows: list[dict[str, Any]] = []
     if importlib.util.find_spec("pyarrow") is not None:
         import pyarrow.parquet as pq  # type: ignore
 
@@ -206,6 +207,7 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
             ("rural_rhcs.parquet", rhc_rows),
             ("rural_safety_net_orgs.parquet", safety_net_rows),
             ("rural_grant_deadlines.parquet", grant_deadline_rows),
+            ("rural_grant_rulebook.parquet", rulebook_rows),
         ):
             fp = data_dir / fname
             if fp.is_file():
@@ -221,6 +223,7 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
         "rural_rhcs": rhc_rows,
         "rural_safety_net_orgs": safety_net_rows,
         "rural_grant_deadlines": grant_deadline_rows,
+        "rural_grant_rulebook": rulebook_rows,
     }
 
 
@@ -435,6 +438,28 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
                 source_url TEXT NOT NULL
             );
 
+            CREATE TABLE rural_grant_rulebook (
+                rule_id TEXT PRIMARY KEY,
+                domain TEXT NOT NULL,
+                scope_kind TEXT NOT NULL,
+                state TEXT NOT NULL,
+                state_name TEXT NOT NULL,
+                administering_agency TEXT NOT NULL,
+                title TEXT NOT NULL,
+                plain_english_rule TEXT NOT NULL,
+                authority_citation TEXT NOT NULL,
+                authority_layer TEXT NOT NULL,
+                effective_date TEXT NOT NULL,
+                has_policy_conflict INTEGER NOT NULL,
+                has_recent_change INTEGER NOT NULL,
+                conflict_layer_a TEXT NOT NULL,
+                conflict_layer_b TEXT NOT NULL,
+                controlling_resolution TEXT NOT NULL,
+                binder_folders TEXT NOT NULL,
+                pbc_codes TEXT NOT NULL,
+                verification_tier TEXT NOT NULL
+            );
+
             CREATE VIEW rural_safety_net_universe AS
             SELECT
                 ccn AS org_key,
@@ -523,6 +548,7 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
         insert_rows("rural_rhcs", rows_bundle.get("rural_rhcs", []))
         insert_rows("rural_safety_net_orgs", rows_bundle.get("rural_safety_net_orgs", []))
         insert_rows("rural_grant_deadlines", rows_bundle.get("rural_grant_deadlines", []))
+        insert_rows("rural_grant_rulebook", rows_bundle.get("rural_grant_rulebook", []))
 
         cur.executescript(
             """
@@ -537,6 +563,7 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
             CREATE INDEX idx_safety_net_state_type ON rural_safety_net_orgs (state, org_type, single_audit_1m_flag);
             CREATE INDEX idx_deadlines_state_scope_status ON rural_grant_deadlines (state_code, program_scope, status);
             CREATE INDEX idx_deadlines_close ON rural_grant_deadlines (close_date);
+            CREATE INDEX idx_rulebook_domain_state ON rural_grant_rulebook (domain, state, has_policy_conflict);
             """
         )
         con.commit()
@@ -740,6 +767,7 @@ def _build_optional_duckdb_or_parquet(
             "rural_rhcs.parquet",
             "rural_safety_net_orgs.parquet",
             "rural_grant_deadlines.parquet",
+            "rural_grant_rulebook.parquet",
         ):
             p = warehouse_dir / name
             if p.is_file():

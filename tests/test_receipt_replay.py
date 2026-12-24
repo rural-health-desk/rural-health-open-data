@@ -204,7 +204,7 @@ def test_p0_p1_data_hygiene_and_null_conventions(built_warehouse: dict) -> None:
 def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
     db_path = WAREHOUSE_DIR / "rural_health_desk.sqlite"
     expected_sqls = sorted(QUERIES_DIR.glob("*.sql"))
-    assert len(expected_sqls) == 11
+    assert len(expected_sqls) == 12
 
     results: dict[str, list[dict]] = {}
     for sql_file in expected_sqls:
@@ -219,6 +219,7 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
     assert len(results["06_cpa_single_audit_watch.sql"]) == 397
     assert len(results["07_year2_rfa_urgent_targets.sql"]) > 0
     assert len(results["08_state_peer_benchmarks.sql"]) == 50
+    assert len(results["12_grant_rulebook_conflicts.sql"]) >= 30
 
     # Direct replay of exact Worker DuckDB read_csv_auto() SQL receipts (q=Bartlett + subawards_desc)
     _, bart_replay = execute_local_sql(

@@ -282,6 +282,9 @@ SELECT * FROM read_parquet('data/rural_safety_net_orgs.parquet');
 CREATE OR REPLACE TABLE rural_grant_deadlines AS
 SELECT * FROM read_parquet('data/rural_grant_deadlines.parquet');
 
+CREATE OR REPLACE TABLE rural_grant_rulebook AS
+SELECT * FROM read_parquet('data/rural_grant_rulebook.parquet');
+
 CREATE OR REPLACE VIEW rural_safety_net_universe AS
 SELECT
     ccn AS org_key,
@@ -335,3 +338,4 @@ COPY rural_fqhcs TO 'warehouse/rural_fqhcs.parquet' (FORMAT PARQUET, COMPRESSION
 COPY rural_rhcs TO 'warehouse/rural_rhcs.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
 COPY rural_safety_net_orgs TO 'warehouse/rural_safety_net_orgs.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
 COPY rural_grant_deadlines TO 'warehouse/rural_grant_deadlines.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
+COPY rural_grant_rulebook TO 'warehouse/rural_grant_rulebook.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
