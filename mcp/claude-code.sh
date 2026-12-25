@@ -4,11 +4,11 @@
 
 set -eu
 
-MCP_URL="https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+MCP_URL="https://api.ruralhealthdesk.com/mcp"
 SERVER_NAME="rural-health-desk"
 
 claude mcp add --transport http "${SERVER_NAME}" "${MCP_URL}"
 
 echo "Registered ${SERVER_NAME} -> ${MCP_URL}"
 echo "Verify live health endpoint:"
-echo "  curl -s https://rhd-open-data.jbrilliant97.workers.dev/v1/health"
+echo "  curl -s https://api.ruralhealthdesk.com/v1/health"

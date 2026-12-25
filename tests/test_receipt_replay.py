@@ -840,8 +840,8 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
 
 
 def test_mcp_configs_valid() -> None:
-    expected_url = "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
-    expected_well_known = "https://rhd-open-data.jbrilliant97.workers.dev/.well-known/mcp.json"
+    expected_url = "https://api.ruralhealthdesk.com/mcp"
+    expected_well_known = "https://api.ruralhealthdesk.com/.well-known/mcp.json"
     claude_cfg = json.loads((MCP_DIR / "claude-desktop.json").read_text(encoding="utf-8"))
     cursor_cfg = json.loads((MCP_DIR / "cursor-mcp.json").read_text(encoding="utf-8"))
     server_cfg = json.loads((MCP_DIR / "server.json").read_text(encoding="utf-8"))

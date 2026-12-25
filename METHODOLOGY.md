@@ -30,7 +30,7 @@ Independent rural hospitals frequently receive public grants through affiliated 
 Every release bundle and live REST/MCP API response enforces deterministic reproducibility:
 
 1. **Manifest Integrity:** `data/release-manifest.json` records the exact byte size, row count, and SHA-256 digest of every file in the release. Git `.gitattributes` marks `data/* -text` and `warehouse/*.parquet binary` so checkouts on Windows, macOS, and Linux preserve byte-exact hashes.
-2. **Embedded Snapshot Digest:** The live Worker (`https://rhd-open-data.jbrilliant97.workers.dev`) bundles the immutable snapshot directly with zero database, KV, R2, or secret bindings, and exposes `worker_snapshot_sha256` (`4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`) on `/v1/health`, `/.well-known/mcp.json`, and every response `receipt`.
+2. **Embedded Snapshot Digest:** The live Worker (`https://api.ruralhealthdesk.com`) bundles the immutable snapshot directly with zero database, KV, R2, or secret bindings, and exposes `worker_snapshot_sha256` (`4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`) on `/v1/health`, `/.well-known/mcp.json`, and every response `receipt`.
 3. **Executable SQL Receipts:** Every analytical REST and MCP call returns `receipt.equivalent_sql`, which replays natively in DuckDB inside `data/` with zero SQL translation (for example, `QUANTILE_CONT`, `COUNT(*) FILTER`, and `LIKE ... ESCAPE '\'`).
 4. **Exact Integer-Cent Math:** Compliance evaluators (`/v1/budget-shift-check` and `/v1/admin-cap-check`) perform all dollar and percentage comparisons in `BigInt` integer cents using half-up rounding, preventing IEEE 754 binary floating-point boundary errors.
 

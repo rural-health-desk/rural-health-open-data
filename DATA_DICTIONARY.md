@@ -111,7 +111,7 @@ Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed 
 
 ## 5. Additional Live API Datasets (API v1.7.0 / Toolkit v1.6.0)
 
-Four immutable, zero-PII reference datasets are served directly by the live Cloudflare Worker (`https://rhd-open-data.jbrilliant97.workers.dev`) alongside the core Release `2026-12-22-v2` bundle:
+Four immutable, zero-PII reference datasets are served directly by the live Cloudflare Worker (`https://api.ruralhealthdesk.com`) alongside the core Release `2026-12-22-v2` bundle:
 
 - **CMS Care Compare Quality & HCRIS Capital Signals** (`GET /v1/hospitals/{id}/quality-capital`, MCP `get_hospital_quality_and_capital`): Null-safe Star Rating, Birthing-Friendly, OP-18b ED median wait, SEP-1, HCAHPS, CEHRT, HRRP, HCRIS Average Age of Plant (`15+` yr modernization flag), provider-based RHC/FQHC counts, swing-bed days, and HIT assets across 1,839 rural hospitals.
 - **164-Opportunity National 2027 Multi-Grant Catalog** (`GET /v1/multi-grant-match`, MCP `match_hospital_grants`): County-exact Federal Regional Commission matching (ARC, DRA, NBRC, SBRC, Denali, SCRC) and 38 rural health foundations (`no-store`).

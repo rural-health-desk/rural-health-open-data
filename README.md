@@ -146,11 +146,11 @@ Every response from the live public API includes a `receipt` object with
 natively in DuckDB against the immutable CSVs in `data/`.
 
 - **Open Data Portal:** `https://ruralhealthdesk.com/open-data/`
-- **Interactive-Free API Docs (strict CSP):** `https://rhd-open-data.jbrilliant97.workers.dev/docs`
-- **OpenAPI 3.1.0 Spec:** `https://rhd-open-data.jbrilliant97.workers.dev/openapi.json` (alias: `/v1/openapi.json`)
-- **MCP Discovery Card:** `https://rhd-open-data.jbrilliant97.workers.dev/.well-known/mcp.json`
+- **Interactive-Free API Docs (strict CSP):** `https://api.ruralhealthdesk.com/docs`
+- **OpenAPI 3.1.0 Spec:** `https://api.ruralhealthdesk.com/openapi.json` (alias: `/v1/openapi.json`)
+- **MCP Discovery Card:** `https://api.ruralhealthdesk.com/.well-known/mcp.json`
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
-  `https://rhd-open-data.jbrilliant97.workers.dev/mcp`
+  `https://api.ruralhealthdesk.com/mcp`
 
 ### REST Endpoints (v2.1.0)
 

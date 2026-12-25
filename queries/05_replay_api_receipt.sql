@@ -3,7 +3,7 @@
 -- rural-hospitals-benchmark.csv / SQLite rural_hospitals schema.
 --
 -- Live Public API and MCP Server:
---   https://rhd-open-data.jbrilliant97.workers.dev
+--   https://api.ruralhealthdesk.com
 --
 -- Missing-value convention:
 --   Unmatched hospitals (verified_facility_award_count = 0) store NULL (blank in
@@ -12,7 +12,7 @@
 --
 -- How to verify any API response locally:
 --   1. Call any endpoint, for example:
---      GET https://rhd-open-data.jbrilliant97.workers.dev/v1/hospitals?state=KS&independent=true&sort=award_desc&limit=25
+--      GET https://api.ruralhealthdesk.com/v1/hospitals?state=KS&independent=true&sort=award_desc&limit=25
 --   2. Confirm receipt.release_id ("2026-12-22") and receipt.dataset_sha256
 --      match data/release-manifest.json worker_snapshot_sha256.
 --   3. Run this query via scripts/run_query.py queries/05_replay_api_receipt.sql

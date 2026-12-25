@@ -16,7 +16,7 @@ import sys
 import urllib.request
 from typing import Any
 
-BASE_URL = "https://rhd-open-data.jbrilliant97.workers.dev"
+BASE_URL = "https://api.ruralhealthdesk.com"
 USER_AGENT = "rural-health-open-data-quickstart/2.1.0"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 

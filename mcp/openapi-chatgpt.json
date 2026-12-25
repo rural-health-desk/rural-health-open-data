@@ -16,7 +16,7 @@
   },
   "servers": [
     {
-      "url": "https://rhd-open-data.jbrilliant97.workers.dev",
+      "url": "https://api.ruralhealthdesk.com",
       "description": "Rural Health Desk Open Data Worker"
     }
   ],
@@ -2836,7 +2836,7 @@
           "endpoint": {
             "type": "string",
             "format": "uri",
-            "example": "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+            "example": "https://api.ruralhealthdesk.com/mcp"
           },
           "protocol": {
             "type": "string",

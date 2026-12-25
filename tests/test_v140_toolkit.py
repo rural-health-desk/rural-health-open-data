@@ -21,7 +21,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from run_query import execute_local_sql
 
-CANONICAL_MCP_URL = "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+CANONICAL_MCP_URL = "https://api.ruralhealthdesk.com/mcp"
 EXPECTED_SHA = "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
 
 
@@ -49,7 +49,7 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
     oa = json.loads(oa_path.read_text(encoding="utf-8"))
     assert oa["openapi"] == "3.1.0"
     assert oa["info"]["version"] == "2.1.0"
-    assert oa["servers"][0]["url"] == "https://rhd-open-data.jbrilliant97.workers.dev"
+    assert oa["servers"][0]["url"] == "https://api.ruralhealthdesk.com"
     for route in (
         "/v1/health",
         "/v1/deadlines",
@@ -395,3 +395,17 @@ def test_v210_rural_grant_deadlines_parquet_manifest_and_hygiene() -> None:
     con = duckdb.connect()
     dk_rows = con.execute(f"SELECT COUNT(*) FROM read_parquet('{dp.as_posix()}')").fetchone()[0]
     assert dk_rows == 95
+
+
+def test_zero_stale_workers_dev_urls() -> None:
+    forbidden = "jbrilliant97" + ".workers.dev"
+    exts = {".md", ".json", ".py", ".sh", ".sql", ".txt", ".yml", ".yaml", ".toml"}
+    hits: list[str] = []
+    for p in REPO_ROOT.rglob("*"):
+        if not p.is_file() or any(part in {".git", "__pycache__", ".pytest_cache"} for part in p.parts):
+            continue
+        if p.suffix.lower() not in exts:
+            continue
+        if forbidden in p.read_text(encoding="utf-8", errors="ignore"):
+            hits.append(str(p.relative_to(REPO_ROOT)))
+    assert hits == [], f"Stale workers.dev URLs found: {hits}"

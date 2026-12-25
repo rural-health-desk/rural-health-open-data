@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "rural-health-desk": {
-      "url": "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+      "url": "https://api.ruralhealthdesk.com/mcp"
     }
   }
 }

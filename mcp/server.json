@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://rhd-open-data.jbrilliant97.workers.dev/mcp"
+      "url": "https://api.ruralhealthdesk.com/mcp"
     }
   ],
   "_meta": {
@@ -34,10 +34,10 @@
         "type": "none",
         "description": "Public read-only dataset. Zero API keys, zero OAuth, and zero user accounts required."
       },
-      "endpoint": "https://rhd-open-data.jbrilliant97.workers.dev/mcp",
-      "discovery_url": "https://rhd-open-data.jbrilliant97.workers.dev/.well-known/mcp.json",
-      "docs_url": "https://rhd-open-data.jbrilliant97.workers.dev/docs",
-      "openapi_url": "https://rhd-open-data.jbrilliant97.workers.dev/openapi.json",
+      "endpoint": "https://api.ruralhealthdesk.com/mcp",
+      "discovery_url": "https://api.ruralhealthdesk.com/.well-known/mcp.json",
+      "docs_url": "https://api.ruralhealthdesk.com/docs",
+      "openapi_url": "https://api.ruralhealthdesk.com/openapi.json",
       "protocol": "streamable-http",
       "protocol_versions": [
         "2025-06-18",

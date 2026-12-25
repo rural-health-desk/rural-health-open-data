@@ -23,7 +23,7 @@ SHA-256 parity on every release and CI run.
 ## Read-Only API and MCP Server Posture
 
 The public REST API and Streamable HTTP MCP server
-(`https://rhd-open-data.jbrilliant97.workers.dev`) operate in strictly
+(`https://api.ruralhealthdesk.com`) operate in strictly
 read-only mode with zero authentication required, bounded request sizes,
 immutable embedded release snapshots, and zero client IP or user-agent logging.
 
