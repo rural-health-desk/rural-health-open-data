@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "release_id": "2026-12-24-rulebook-v1",
-  "rulebook_sha256": "c343ac809081b6e69d42b7b3d2d5b1fc6cfe00e86afb8dd05afac5da3913b000",
+  "rulebook_sha256": "37d5c9d1df4db335b098140009a5288846c5a17d475903bff59a5a6b49182a86",
   "owner": "Rural Health Desk",
   "counts": {
     "total_rules": 77,
@@ -575,10 +575,10 @@
     {
       "rule_id": "RHD-AUDIT-005",
       "domain": "single_audit",
-      "title": "CAH Medicare Cost Report Worksheet A-8 Restricted Grant Cost-Offset Alignment",
-      "plain_english_rule": "Critical Access Hospitals reimbursed at 101 percent of reasonable Medicare costs must evaluate every restricted federal operating grant for Form CMS-2552-10 Worksheet A-8 cost offsets. Charging the same operating payroll or supply expense to both a restricted federal grant and unadjusted Medicare cost-based reimbursement creates double-recovery exposure across both the Medicare Administrative Contractor and the Single Audit.",
-      "why_it_trips_hospitals": "Grant teams and Medicare cost-report preparers often work in separate silos. When a CAH draws restricted federal grant money for operating expenses without coordinating Worksheet A-8 adjustments, auditors flag both a Medicare cost-report disallowance and a federal grant questioned cost.",
-      "authority_citation": "42 CFR 413.70; CMS Pub. 15-1 Sec. 600; Form CMS-2552-10 Worksheet A-8; 2 CFR 200.403",
+      "title": "CAH Grant and Medicare Cost Report Reconciliation Review",
+      "plain_english_rule": "Under CMS Provider Reimbursement Manual Part 1 Section 600 (Transmittal 453), restricted and unrestricted grants for cost-reporting periods beginning on or after October 1, 1983 generally do not reduce Medicare reimbursable operating costs. However, Critical Access Hospitals must still reconcile federal grant cost centers with their Medicare Cost Report (Form CMS-2552-10) preparer to evaluate grant-specific non-supplanting terms, applicable credits under 2 CFR 200.406, capital depreciation treatment, and any warranted Worksheet A-8 adjustment.",
+      "why_it_trips_hospitals": "Grant accounting and Medicare cost reporting often operate in separate silos. Failing to route overlapping grant and cost-report lines to the hospital's Medicare cost-report preparer creates misapplied offsets or unverified non-supplanting exposure across the SEFA and Form CMS-2552-10.",
+      "authority_citation": "CMS PRM Part 1 Sec. 600 (Transmittal 453); 42 CFR 413.70; 42 CFR 413.98; 2 CFR 200.403; 2 CFR 200.406",
       "authority_layer": "federal_statute",
       "effective_date": "2024-10-01",
       "programs": [
@@ -595,17 +595,17 @@
       "has_policy_conflict": true,
       "change_history": [
         {
-          "effective_date": "2024-10-01",
-          "authority": "42 CFR 413.70 and CMS Pub. 15-1 Sec. 600",
-          "prior_value": "CAH 101 percent reasonable-cost rules require offset review for restricted operating grants",
-          "new_value": "Mandatory Worksheet A-8 tie-out inside Folder 01/04 alongside SEFA and GL reconciliation",
-          "change_summary": "Protects CAHs from dual MAC Medicare Cost Report clawback and Single Audit questioned-cost findings."
+          "effective_date": "1983-10-01",
+          "authority": "CMS PRM Part 1 Sec. 600 (Transmittal 453)",
+          "prior_value": "Pre-1983 restricted grant operating cost offset requirement",
+          "new_value": "Grants generally do not reduce Medicare operating costs; route overlapping grant/cost-report items to cost-report preparer for independent determination",
+          "change_summary": "Clarifies that Worksheet A-8 adjustments are applied only when independently warranted under grant terms, applicable credits, or MAC guidance."
         }
       ],
       "conflict_or_override": {
-        "layer_a": "CAH 101 percent Medicare reasonable-cost reimbursement (Form CMS-2552-10)",
-        "layer_b": "Restricted federal grant cost reimbursement under 2 CFR Part 200 (zero double recovery)",
-        "controlling_resolution": "Coordinate restricted grant GL cost centers with the hospital's Medicare cost-report preparer and external CPA on Worksheet A-8 prior to cost-report and SEFA filing."
+        "layer_a": "CMS PRM Part 1 Sec. 600 general rule (grants generally do not offset Medicare operating costs)",
+        "layer_b": "Specific grant non-supplanting rules, 2 CFR 200.406 applicable credits, and capital/MAC cost-report determinations",
+        "controlling_resolution": "Route overlapping federal grant and Medicare cost-report lines to the hospital's cost-report preparer and archive their written determination in Folder 01/04 (PBC-02C)."
       },
       "binder_folders": [
         "01_Award_and_Amendments",
