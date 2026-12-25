@@ -4,7 +4,7 @@
 
 Native Apache Parquet tables, DuckDB and SQLite local warehouse builders,
 cryptographically verified release files, runnable Python and SQL toolkits, and
-drop-in MCP client configurations (24 read-only tools) for the **Rural Health Desk** public
+drop-in MCP client configurations (26 read-only tools) for the **Rural Health Desk** public
 rural healthcare safety-net universe (Rural Hospitals, FQHCs, Rural Health Clinics,
 Behavioral Health/CMHCs, County Public Health, Rural EMS, and Tribal/IHS Health),
 2027 rural grant deadlines (50-state RHTP Year 2 RFAs and verified federal rural NOFOs),
@@ -15,7 +15,10 @@ Built for rural healthcare CFOs, healthcare CPAs, State Offices of Rural Health
 assistants who require reproducible, cryptographically verified public figures
 with zero login and zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22-v2` + Universe `2026-12-23-universe-v1` + Deadlines `2026-12-23-deadlines-v1`, Toolkit v2.1.0, API/MCP v2.1.0)
+## Dataset Coverage (Release `2026-12-22-v2` + Universe `2026-12-23-universe-v1` + Deadlines `2026-12-23-deadlines-v1` + Rulebook `2026-12-24-rulebook-v1`, Toolkit v2.2.0, API/MCP v2.2.0)
+
+- **Plain-English Rural Healthcare Grant Rulebook (`77` atomic rules: `27` federal/cross-program rules incl. CAH Worksheet A-8 `RHD-AUDIT-005` + `50` state RHTP overlays; `rulebook_sha256`: `37d5c9d1df4db335b098140009a5288846c5a17d475903bff59a5a6b49182a86`):**
+  - Searchable rule table (`warehouse/rural_grant_rulebook.parquet`, `data/rhd-rulebook-v1.json`) pairing plain-English rules with exact CFR/CMS FAQ citations, 2024 to 2026 threshold change histories, policy conflict resolutions, and CPA Single Audit PBC codes.
 
 - **Canonical 2027 Rural Grant Deadlines (`95` verified active/upcoming opportunities across all 50 states, `0` expired records; `deadlines_sha256`: `837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6`):**
   - **54 State RHTP Year 2 RFA Windows (`data/rural_grant_deadlines.parquet`, `warehouse/rural_grant_deadlines.parquet`):** All 50 state Year 2 RHTP RFA calendars with verified `.gov` / official state portal URLs, state pool USD, and eligible safety-net organization classes, including confirmed January 2027 close dates (MO Jan 13, WY Maternal Jan 15, MS EMS Jan 22, WY Healthy Community Jan 29).
@@ -77,9 +80,9 @@ citation standards.
 
 ## Apache Parquet and DuckDB Quickstart
 
-Ten ZSTD-compressed Apache Parquet tables (~656 KB total) are shipped directly
-in `warehouse/` (with the four expanded universe and 2027 grant deadlines Parquet
-tables committed canonically in `data/`) for instant columnar queries in DuckDB,
+Eleven ZSTD-compressed Apache Parquet tables (~569 KB total) are shipped directly
+in `warehouse/` (with the expanded universe, 2027 grant deadlines, and rulebook
+Parquet tables also mirrored in `data/`) for instant columnar queries in DuckDB,
 PyArrow, Polars, or Pandas without a build step:
 
 | Parquet Table | Rows | Columns | Size |
@@ -94,6 +97,7 @@ PyArrow, Polars, or Pandas without a build step:
 | `data/rural_rhcs.parquet` (`warehouse/rural_rhcs.parquet`) | 2,449 | 20 | ~122 KB |
 | `data/rural_safety_net_orgs.parquet` (`warehouse/rural_safety_net_orgs.parquet`) | 986 | 18 | ~53 KB |
 | `data/rural_grant_deadlines.parquet` (`warehouse/rural_grant_deadlines.parquet`) | 95 | 13 | ~16 KB |
+| `warehouse/rural_grant_rulebook.parquet` (`data/rural_grant_rulebook.parquet`) | 77 | 19 | ~21 KB |
 
 ```bash
 pip install -r requirements.txt
@@ -137,8 +141,9 @@ duckdb warehouse/rural_health_desk.duckdb < scripts/build_duckdb.sql
 | `queries/09_state_rural_safety_net_ecosystem.sql` | SORHs, Associations | Unified 50-state rural healthcare safety-net ecosystem combining RHTP allocations with Hospitals, FQHCs, RHCs, and Community Safety-Net Grantees. |
 | `queries/10_cross_universe_single_audit_1m.sql` | External CPAs, CFOs | Cross-universe $1,000,000+ Single Audit threshold exposure ranked by state across all rural safety-net organization classes. |
 | `queries/11_open_2027_rural_grant_deadlines.sql` | CFOs, Grant Writers, SORHs | Chronological 2027 State RHTP Year 2 RFAs and active federal rural healthcare NOFOs joined with state Year 2 pools and outlay pace. |
+| `queries/12_grant_rulebook_conflicts.sql` | CFOs, CPAs, Grant Writers | Multi-layer federal/state grant rule conflicts, Worksheet A-8 offsets, and 2024 to 2026 threshold changes. |
 
-## Public Read-Only REST API and MCP v2.1.0 Server (Toolkit v2.1.0)
+## Public Read-Only REST API and MCP v2.2.0 Server (Toolkit v2.2.0)
 
 Every response from the live public API includes a `receipt` object with
 `release_id`, `dataset_sha256`, `query_id`, `params`, `row_count`, and
@@ -152,9 +157,10 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - **Read-Only MCP Endpoint (Streamable HTTP, zero API key):**
   `https://api.ruralhealthdesk.com/mcp`
 
-### REST Endpoints (v2.1.0)
+### REST Endpoints (v2.2.0)
 
 - `GET /v1/health`, `GET /v1/summary`, `GET /v1/changelog`, `GET /v1/corrections`
+- `GET /v1/rulebook`, `GET /v1/rulebook/evaluate` (77-rule plain-English federal/50-state grant rulebook and deterministic scenario conflict evaluator, `no-store`)
 - `GET /v1/deadlines` (canonical 95-record 2027 rural healthcare grant deadlines filterable by `state`, `org_type`, `program_scope`, `status`, `q`, `limit`, ordered chronologically with confirmed dates first, `no-store`)
 - `GET /v1/organizations/{id}/match-grants` (tailored open 2027 state RHTP + eligible federal NOFO matching and `$1M` Single Audit readiness across all `6,816` tracked rural hospitals and safety-net orgs, `no-store`)
 - `GET /v1/states/{code}/rfa-brief` (unified single-call 2027 State RHTP Year 2 RFA and Safety-Net Brief combining state RHTP pool, RFA windows, eligible federal NOFOs, safety-net org counts, and cross-universe `$1M+` Single Audit exposure)
@@ -172,9 +178,9 @@ natively in DuckDB against the immutable CSVs in `data/`.
 - `GET /v1/eligibility-check`, `GET /v1/procurement-check` (`no-store`)
 - `GET /v1/national-benchmarks`, `GET /v1/signals`, `GET /v1/supplements`
 
-### MCP v2.1.0 Read-Only Tools (24 Tools, All Annotated Read-Only)
+### MCP v2.2.0 Read-Only Tools (26 Tools, All Annotated Read-Only)
 
-All 24 tools declare `readOnlyHint: true`, `destructiveHint: false`,
+All 26 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 `idempotentHint: true`, and `openWorldHint: false`.
 
 | Tool | Purpose |
@@ -203,8 +209,10 @@ All 24 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 | `search_rural_grant_deadlines` | Search the canonical 95-record 2027 rural healthcare grant deadlines table (50-state RHTP Year 2 RFAs and active federal NOFOs) chronologically. |
 | `match_safety_net_org_grants` | Match any tracked hospital CCN/slug or safety-net org (`6,816` total) to open 2027 state RHTP windows, eligible federal NOFOs, and `$1M` Single Audit readiness. |
 | `get_state_rfa_brief` | Unified single-call 2027 State RHTP Year 2 RFA and Safety-Net Brief combining allocations, RFA windows, federal NOFOs, org counts, and `$1M+` Single Audit exposure. |
+| `search_grant_rulebook` | Search the 77-rule Plain-English Grant & Compliance Rulebook (incl. CAH Worksheet A-8 `RHD-AUDIT-005` and 50 state overlays). |
+| `evaluate_grant_rulebook` | Evaluate a rural grant scenario deterministically for policy conflicts, state overrides, threshold changes, auditable Rule IDs, and CPA PBC codes (`no-store`). |
 
-### MCP v2.1.0 Workflow Prompts (5 Prompts)
+### MCP v2.2.0 Workflow Prompts (5 Prompts)
 
 - `hospital_executive_brief`: Board-ready factual brief for one rural hospital (`ccn_or_slug`).
 - `single_audit_risk_assessment`: `2 CFR 200.501` readiness and PBC crosswalk assessment (`ccn_or_slug`, optional `fiscal_year_spend_usd`).
@@ -213,13 +221,13 @@ All 24 tools declare `readOnlyHint: true`, `destructiveHint: false`,
 - `cpa_rural_client_scan`: State scan of $1M+ funded rural hospitals and CFO-signoff PBC requests (`state`, optional `min_award_usd`).
 
 Read-only MCP resources: `rhd://summary`, `rhd://states`,
-`rhd://statutory-rules`, `rhd://corrections`, and `rhd://changelog`.
+`rhd://statutory-rules`, `rhd://corrections`, `rhd://changelog`, and `rhd://rulebook`.
 
 ### 1-Click AI Client Starter Configs (`mcp/`)
 
 | Client | File |
 | :--- | :--- |
-| **Official MCP Registry Descriptor (v2.1.0 / API v2.1.0)** | `mcp/server.json` |
+| **Official MCP Registry Descriptor (v2.2.0 / API v2.2.0)** | `mcp/server.json` |
 | **Claude Desktop** | `mcp/claude-desktop.json` |
 | **Claude Code CLI** | `bash mcp/claude-code.sh` |
 | **Cursor** | `mcp/cursor-mcp.json` |

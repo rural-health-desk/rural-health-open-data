@@ -3,6 +3,13 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [2.2.0] - Plain-English Grant Rulebook, Worksheet A-8 & Custom Domain Cutover (`2026-12-24-rulebook-v1`, API/MCP v2.2.0)
+
+### Added & Changed
+- **11th ZSTD Apache Parquet Table (`warehouse/rural_grant_rulebook.parquet`, `data/rural_grant_rulebook.parquet`):** `77` atomic federal and 50-state rules (`27` federal/cross-program rules incl. CAH Medicare Cost Report Worksheet A-8 `RHD-AUDIT-005` + `50` state RHTP overlays; `rulebook_sha256`: `37d5c9d1df4db335b098140009a5288846c5a17d475903bff59a5a6b49182a86`), paired with `queries/12_grant_rulebook_conflicts.sql`.
+- **2 New REST Endpoints, 2 New Read-Only MCP Tools (24 to 26), & 6th Resource (`rhd://rulebook`):** Synced `mcp/server.json`, `mcp/openapi-chatgpt.json` (`39` paths), `examples/python_api_quickstart.py`, and `README.md` to live `https://api.ruralhealthdesk.com` v2.2.0 (`/v1/rulebook`, `/v1/rulebook/evaluate`, `search_grant_rulebook`, `evaluate_grant_rulebook`, `rhd://rulebook`).
+- **Custom Domain Cutover & Regression Guard:** All public MCP configs, docs, SQL queries, and examples point exclusively to `https://api.ruralhealthdesk.com` (enforced by `test_zero_stale_workers_dev_urls`).
+
 ## [2.1.0] - Canonical 2027 Rural Grant Deadlines and Opportunity Matching Engine (`2026-12-23-deadlines-v1`, API/MCP v2.1.0)
 
 ### Added

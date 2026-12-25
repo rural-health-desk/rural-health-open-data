@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Release: `2026-12-22-v2` + `2026-12-23-universe-v1` + `2026-12-23-deadlines-v1` (plus v5 supplements) | Toolkit Version: `2.1.0` | API Version: `2.1.0` | Data License: CC BY 4.0
+Release: `2026-12-22-v2` + `2026-12-23-universe-v1` + `2026-12-23-deadlines-v1` + `2026-12-24-rulebook-v1` (plus v5 supplements) | Toolkit Version: `2.2.0` | API Version: `2.2.0` | Data License: CC BY 4.0
 
 Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed Apache Parquet, DuckDB, and SQLite) follows a strict missing-value convention: unreported public-filing fields and unmatched hospital award totals remain blank (SQL `NULL`), never coerced to `0`.
 

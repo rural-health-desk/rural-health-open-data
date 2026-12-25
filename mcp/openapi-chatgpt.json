@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Rural Health Desk Open Data API",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "summary": "Read-only public REST API and Streamable HTTP MCP server for US rural hospital, RHTP, and 2 CFR Part 200 reference datasets.",
     "description": "Serves immutable public-record snapshots compiled from CMS HCRIS Form 2552-10 cost reports, HRSA Data Warehouse shortage designations, USAspending.gov obligation and outlay records, state RHTP agency notices, and deterministic 2 CFR Part 200 / P.L. 119-21 compliance references. Strictly read-only, hospital-side, and free of executive PII. Informational public-record synthesis only. Not a CPA audit opinion or legal advice.",
     "license": {
@@ -124,7 +124,7 @@
                     },
                     "version": {
                       "type": "string",
-                      "example": "2.1.0"
+                      "example": "2.2.0"
                     },
                     "read_only": {
                       "type": "boolean"
@@ -2656,6 +2656,341 @@
         }
       }
     },
+    "/v1/rulebook": {
+      "get": {
+        "operationId": "searchGrantRulebook",
+        "summary": "Search the Plain-English Rural Healthcare Grant and Compliance Rulebook (76 atomic federal and 50-state rules)",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "procurement",
+                "single_audit",
+                "budget_and_indirect",
+                "rhtp_caps_and_bars",
+                "pre_award_and_fees",
+                "entity_and_sefa",
+                "program_eligibility",
+                "state_overrides"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          },
+          {
+            "name": "program",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "rhtp",
+                "hrsa",
+                "usda",
+                "federal_general"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "conflicts_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "recent_changes_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered plain-English rules with exact authority citations, 2024 to 2026 change histories, policy conflict resolutions, and CPA PBC folder mappings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Plain-English Grant Rulebook search results",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rulebook/evaluate": {
+      "get": {
+        "operationId": "evaluateGrantRulebook",
+        "summary": "Deterministically evaluate a rural healthcare grant scenario and return a traceable rule audit trail and conflict alerts",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "default": "KS"
+            }
+          },
+          {
+            "name": "org_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "rural_hospital_cah",
+                "rural_hospital_pps",
+                "fqhc",
+                "rhc_independent",
+                "rhc_provider_based",
+                "behavioral_health_cmhc",
+                "county_public_health",
+                "rural_ems",
+                "tribal_ihs_health"
+              ],
+              "default": "rural_hospital_cah"
+            }
+          },
+          {
+            "name": "ownership",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "nonprofit_public",
+                "proprietary",
+                "tribal"
+              ],
+              "default": "nonprofit_public"
+            }
+          },
+          {
+            "name": "program",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "rhtp",
+                "hrsa",
+                "usda",
+                "federal_general"
+              ],
+              "default": "rhtp"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "clinical_equipment",
+                "telehealth_it_rpm",
+                "full_ehr_replacement",
+                "facility_minor_alteration",
+                "ground_up_construction",
+                "workforce_recruitment",
+                "direct_provider_payment",
+                "food_or_meals",
+                "consulting_or_grant_writing",
+                "budget_transfer",
+                "indirect_or_admin_cost",
+                "general_purchase"
+              ],
+              "default": "clinical_equipment"
+            }
+          },
+          {
+            "name": "purchase_amount_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 85000
+            }
+          },
+          {
+            "name": "award_amount_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 1250000
+            }
+          },
+          {
+            "name": "annual_federal_spend_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 1100000
+            }
+          },
+          {
+            "name": "local_micro_threshold_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 50000,
+              "default": 15000
+            }
+          },
+          {
+            "name": "micro_self_cert_documented",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "cumulative_budget_shift_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "had_hitech_ehr_sept_2025",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "line_description",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Auditable scenario rule trace, active policy conflicts and state overrides, recent change alerts, and required CPA binder folders (no-store).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Auditable Grant Rulebook evaluation trace",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid scenario input parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/mcp": {
       "post": {
         "operationId": "invokeMcpJsonRpc",
@@ -2831,7 +3166,7 @@
           },
           "version": {
             "type": "string",
-            "example": "2.1.0"
+            "example": "2.2.0"
           },
           "endpoint": {
             "type": "string",
@@ -3447,7 +3782,7 @@
         "properties": {
           "current_version": {
             "type": "string",
-            "example": "2.1.0"
+            "example": "2.2.0"
           },
           "current_release_id": {
             "type": "string",

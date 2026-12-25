@@ -1,4 +1,4 @@
-"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v2.1.0) and toolkit v2.1.0.
+"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v2.2.0) and toolkit v2.2.0.
 
 Uses only the Python standard library (urllib.request and json).
 Run live against the Cloudflare Worker:
@@ -17,7 +17,7 @@ import urllib.request
 from typing import Any
 
 BASE_URL = "https://api.ruralhealthdesk.com"
-USER_AGENT = "rural-health-open-data-quickstart/2.1.0"
+USER_AGENT = "rural-health-open-data-quickstart/2.2.0"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -58,13 +58,15 @@ def run_selftest() -> int:
     server = json.loads(server_path.read_text(encoding="utf-8"))
     openapi = json.loads(openapi_path.read_text(encoding="utf-8"))
 
-    assert server["version"] == "2.1.0"
-    assert openapi["info"]["version"] == "2.1.0"
+    assert server["version"] == "2.2.0"
+    assert openapi["info"]["version"] == "2.2.0"
     assert (
         server["_meta"]["com.ruralhealthdesk/open-data"]["dataset_sha256"]
         == manifest["worker_snapshot_sha256"]
     )
-    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]) == 24
+    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]) == 26
+    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["resources"]) == 6
+    assert server["_meta"]["com.ruralhealthdesk/open-data"]["rulebook_rules_tracked"] == 77
     assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["prompts"]) == 5
     print(
         json.dumps(
@@ -75,6 +77,8 @@ def run_selftest() -> int:
                 "api_version": openapi["info"]["version"],
                 "openapi_paths": len(openapi["paths"]),
                 "mcp_tools": len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]),
+                "mcp_resources": len(server["_meta"]["com.ruralhealthdesk/open-data"]["resources"]),
+                "rulebook_rules_tracked": server["_meta"]["com.ruralhealthdesk/open-data"]["rulebook_rules_tracked"],
                 "mcp_prompts": len(server["_meta"]["com.ruralhealthdesk/open-data"]["prompts"]),
             },
             indent=2,

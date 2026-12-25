@@ -866,7 +866,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "2.1.0"
+    assert server_cfg["version"] == "2.2.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url
@@ -905,9 +905,12 @@ def test_mcp_configs_valid() -> None:
         "search_rural_grant_deadlines",
         "match_safety_net_org_grants",
         "get_state_rfa_brief",
+        "search_grant_rulebook",
+        "evaluate_grant_rulebook",
     ]
     assert len(meta["prompts"]) == 5
-    assert len(meta["resources"]) == 5
+    assert len(meta["resources"]) == 6
+    assert meta["rulebook_rules_tracked"] == 77
     stat_res = next(r for r in meta["resources"] if r["uri"] == "rhd://statutory-rules")
     assert "10%" in stat_res["description"]
     assert "CMS RHTP Program Guidance" in stat_res["description"]

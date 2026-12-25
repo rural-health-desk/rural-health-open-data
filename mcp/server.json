@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
-  "description": "Read-only US rural healthcare safety-net, RHTP, 2027 grant deadlines, and 2 CFR 200 MCP server.",
-  "version": "2.1.0",
+  "description": "Read-only rural health safety-net, RHTP, 2027 deadlines, 77-rule grant rulebook, and 2 CFR 200 MCP.",
+  "version": "2.2.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -27,7 +27,7 @@
       "grant_calendar_sha256": "e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f",
       "pbc_crosswalk_sha256": "f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2",
       "grant_deadlines_tracked": 95,
-      "api_version": "2.1.0",
+      "api_version": "2.2.0",
       "read_only": true,
       "authentication": {
         "required": false,
@@ -239,6 +239,22 @@
           "idempotentHint": true,
           "openWorldHint": false,
           "description": "Retrieve a unified single-call 2027 State RHTP Year 2 RFA and Safety-Net Brief combining state RHTP Year 1/Year 2 pools, confirmed/forecasted state RFA deadlines, eligible federal NOFOs, eligible safety-net organization counts across all classes, and cross-universe $1M+ Single Audit exposure."
+        },
+        {
+          "name": "search_grant_rulebook",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Search and browse the Plain-English Rural Healthcare Grant and Compliance Rulebook (77 atomic rules: 27 federal and cross-program rules including CAH Worksheet A-8 grant cost-offset rules with 2024 to 2026 amendment histories plus 50 state RHTP rule overlays). Filter by domain, state, program, policy conflicts only, recent changes, or keyword."
+        },
+        {
+          "name": "evaluate_grant_rulebook",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Run a rural hospital or safety-net grant scenario deterministically through the Plain-English Grant and Compliance Rulebook. Returns a controlling verdict, policy conflicts and state overrides, 2024 to 2026 threshold change alerts, an auditable rule trace with exact Rule IDs, and required 6-folder CPA PBC artifacts. Never cached and never logs caller inputs."
         }
       ],
       "prompts": [
@@ -289,6 +305,12 @@
           "uri": "rhd://changelog",
           "name": "Open Data API and Dataset Release Changelog",
           "mimeType": "application/json"
+        },
+        {
+          "uri": "rhd://rulebook",
+          "name": "Plain-English Rural Grant and Compliance Rulebook",
+          "description": "All 77 canonical RHTP, 2 CFR Part 200, HRSA, USDA, CMS Worksheet A-8, and 50-state rules with 2024 to 2026 change histories, policy conflict resolutions, and CPA PBC codes.",
+          "mimeType": "application/json"
         }
       ],
       "privacy": {
@@ -296,7 +318,10 @@
         "zero_executive_pii": true,
         "zero_credentials": true,
         "notice": "Informational public-record synthesis only. Not a CPA audit opinion or legal advice."
-      }
+      },
+      "rulebook_release_id": "2026-12-24-rulebook-v1",
+      "rulebook_sha256": "37d5c9d1df4db335b098140009a5288846c5a17d475903bff59a5a6b49182a86",
+      "rulebook_rules_tracked": 77
     }
   }
 }

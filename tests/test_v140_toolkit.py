@@ -48,10 +48,12 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
     assert oa_path.is_file()
     oa = json.loads(oa_path.read_text(encoding="utf-8"))
     assert oa["openapi"] == "3.1.0"
-    assert oa["info"]["version"] == "2.1.0"
+    assert oa["info"]["version"] == "2.2.0"
     assert oa["servers"][0]["url"] == "https://api.ruralhealthdesk.com"
     for route in (
         "/v1/health",
+        "/v1/rulebook",
+        "/v1/rulebook/evaluate",
         "/v1/deadlines",
         "/v1/organizations/{id}/match-grants",
         "/v1/states/{code}/rfa-brief",
@@ -80,17 +82,19 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
 
     server = json.loads((MCP_DIR / "server.json").read_text(encoding="utf-8"))
     meta = server["_meta"]["com.ruralhealthdesk/open-data"]
-    assert server["version"] == "2.1.0"
-    assert meta["api_version"] == "2.1.0"
+    assert server["version"] == "2.2.0"
+    assert meta["api_version"] == "2.2.0"
     assert meta["dataset_sha256"] == EXPECTED_SHA
     assert len(meta["universe_sha256"]) == 64
     assert len(meta["deadlines_sha256"]) == 64
+    assert len(meta["rulebook_sha256"]) == 64
+    assert meta["rulebook_rules_tracked"] == 77
     assert len(meta["grant_calendar_sha256"]) == 64
     assert len(meta["pbc_crosswalk_sha256"]) == 64
     assert meta["grant_deadlines_tracked"] == 95
-    assert len(meta["tools"]) == 24
+    assert len(meta["tools"]) == 26
     assert len(meta["prompts"]) == 5
-    assert len(meta["resources"]) == 5
+    assert len(meta["resources"]) == 6
 
 
 @pytest.mark.parametrize(
@@ -167,8 +171,10 @@ def test_python_and_duckdb_examples_execute_cleanly() -> None:
     )
     payload = json.loads(res_quick.stdout)
     assert payload["ok"] is True
-    assert payload["api_version"] == "2.1.0"
-    assert payload["mcp_tools"] == 24
+    assert payload["api_version"] == "2.2.0"
+    assert payload["mcp_tools"] == 26
+    assert payload["mcp_resources"] == 6
+    assert payload["rulebook_rules_tracked"] == 77
     assert payload["mcp_prompts"] == 5
 
     res_duck = subprocess.run(
@@ -191,7 +197,7 @@ def test_institutional_docs_completeness_and_hygiene() -> None:
         assert "200.501(h)" not in text.lower(), f"Obsolete 200.501(h) in {doc_name}"
         assert "glenview" not in text.lower(), f"Location tag in {doc_name}"
         assert "san antonio" not in text.lower(), f"Location tag in {doc_name}"
-        assert "2.1.0" in text, f"{doc_name} missing 2.1.0 reference"
+        assert "2.2.0" in text, f"{doc_name} missing 2.2.0 reference"
 
 
 def test_supplements_manifest_sha256_and_hygiene() -> None:
