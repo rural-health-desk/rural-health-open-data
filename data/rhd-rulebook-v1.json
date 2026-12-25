@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
   "release_id": "2026-12-24-rulebook-v1",
-  "rulebook_sha256": "8a2ac90972b4ac573f1875e09ba6425236d9d420bb4976f8ae3661e99079218f",
+  "rulebook_sha256": "c343ac809081b6e69d42b7b3d2d5b1fc6cfe00e86afb8dd05afac5da3913b000",
   "owner": "Rural Health Desk",
   "counts": {
-    "total_rules": 76,
-    "federal_rules": 26,
+    "total_rules": 77,
+    "federal_rules": 27,
     "state_overlays": 50,
     "verified_state_overrides": 13,
-    "rules_with_policy_conflicts": 30,
+    "rules_with_policy_conflicts": 31,
     "federal_rules_with_2024_2025_changes": 13
   },
   "thresholds": {
@@ -570,6 +570,50 @@
         "PBC-05A",
         "PBC-05B",
         "PBC-05C"
+      ]
+    },
+    {
+      "rule_id": "RHD-AUDIT-005",
+      "domain": "single_audit",
+      "title": "CAH Medicare Cost Report Worksheet A-8 Restricted Grant Cost-Offset Alignment",
+      "plain_english_rule": "Critical Access Hospitals reimbursed at 101 percent of reasonable Medicare costs must evaluate every restricted federal operating grant for Form CMS-2552-10 Worksheet A-8 cost offsets. Charging the same operating payroll or supply expense to both a restricted federal grant and unadjusted Medicare cost-based reimbursement creates double-recovery exposure across both the Medicare Administrative Contractor and the Single Audit.",
+      "why_it_trips_hospitals": "Grant teams and Medicare cost-report preparers often work in separate silos. When a CAH draws restricted federal grant money for operating expenses without coordinating Worksheet A-8 adjustments, auditors flag both a Medicare cost-report disallowance and a federal grant questioned cost.",
+      "authority_citation": "42 CFR 413.70; CMS Pub. 15-1 Sec. 600; Form CMS-2552-10 Worksheet A-8; 2 CFR 200.403",
+      "authority_layer": "federal_statute",
+      "effective_date": "2024-10-01",
+      "programs": [
+        "rhtp",
+        "hrsa",
+        "usda",
+        "federal_general"
+      ],
+      "org_types": [
+        "rural_hospital_cah"
+      ],
+      "door": "door_2",
+      "has_recent_change": false,
+      "has_policy_conflict": true,
+      "change_history": [
+        {
+          "effective_date": "2024-10-01",
+          "authority": "42 CFR 413.70 and CMS Pub. 15-1 Sec. 600",
+          "prior_value": "CAH 101 percent reasonable-cost rules require offset review for restricted operating grants",
+          "new_value": "Mandatory Worksheet A-8 tie-out inside Folder 01/04 alongside SEFA and GL reconciliation",
+          "change_summary": "Protects CAHs from dual MAC Medicare Cost Report clawback and Single Audit questioned-cost findings."
+        }
+      ],
+      "conflict_or_override": {
+        "layer_a": "CAH 101 percent Medicare reasonable-cost reimbursement (Form CMS-2552-10)",
+        "layer_b": "Restricted federal grant cost reimbursement under 2 CFR Part 200 (zero double recovery)",
+        "controlling_resolution": "Coordinate restricted grant GL cost centers with the hospital's Medicare cost-report preparer and external CPA on Worksheet A-8 prior to cost-report and SEFA filing."
+      },
+      "binder_folders": [
+        "01_Award_and_Amendments",
+        "04_Reimbursement_Packets_and_GL_TieOut"
+      ],
+      "pbc_codes": [
+        "PBC-02C",
+        "PBC-05A"
       ]
     },
     {
