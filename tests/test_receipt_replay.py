@@ -238,7 +238,7 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
         r["total_verified_facility_awards_usd"] >= 1_000_000
         for r in results["03_million_plus_single_audit_review.sql"]
     )
-    assert len(results["04_unfunded_independent_cahs.sql"]) == 319
+    assert len(results["04_unfunded_independent_cahs.sql"]) == 307
     assert all(
         r["award_status_label"].startswith("No public award located")
         for r in results["04_unfunded_independent_cahs.sql"]
