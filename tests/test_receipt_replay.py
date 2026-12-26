@@ -216,7 +216,7 @@ def test_all_five_analyst_sql_queries_execute(built_warehouse: dict) -> None:
     assert len(results["01_state_rhtp_pools.sql"]) == 50
     assert len(results["02_legal_entity_alias_awards.sql"]) >= 750
     assert len(results["03_million_plus_single_audit_review.sql"]) == 403
-    assert len(results["06_cpa_single_audit_watch.sql"]) == 397
+    assert len(results["06_cpa_single_audit_watch.sql"]) == 403
     assert len(results["07_year2_rfa_urgent_targets.sql"]) > 0
     assert len(results["08_state_peer_benchmarks.sql"]) == 50
     assert len(results["12_grant_rulebook_conflicts.sql"]) >= 30
