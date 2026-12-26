@@ -2659,7 +2659,7 @@
     "/v1/rulebook": {
       "get": {
         "operationId": "searchGrantRulebook",
-        "summary": "Search the Plain-English Rural Healthcare Grant and Compliance Rulebook (76 atomic federal and 50-state rules)",
+        "summary": "Search the Plain-English Rural Healthcare Grant and Compliance Rulebook (77 atomic rules: 27 federal and 50 state overlays)",
         "parameters": [
           {
             "name": "domain",
