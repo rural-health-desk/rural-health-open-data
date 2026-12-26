@@ -1,53 +1,59 @@
 {
-  "release_id": "2026-12-26-batch4",
-  "generated_at": "2026-12-26T11:20:00Z",
+  "release_id": "2026-12-26-batch56",
+  "generated_at": "2026-12-26T13:15:00Z",
   "schema_version": "1.0.0",
   "license_data": "CC-BY-4.0",
   "license_code": "MIT",
-  "worker_snapshot_sha256": "407fd0eedf0f3a5fad9065a575f401517affddc78572b46d1cb3c87bfe1e127e",
+  "worker_snapshot_sha256": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613",
   "notice": "Zero-PII public rural hospital benchmark and RHTP award evidence bundle compiled from CMS Medicare Cost Reports, HRSA Data Warehouse, USAspending, and public state RHTP notices. Operational reference only; not legal advice or a CPA audit opinion.",
   "counts": {
     "states": 50,
     "hospitals": 1839,
-    "independent_hospitals": 859,
+    "independent_hospitals": 858,
     "cah_hospitals": 1384,
-    "awarded_hospitals": 763,
+    "awarded_hospitals": 762,
     "parent_system_only_hospitals": 20,
     "indexable_profiles": 962,
-    "verified_award_actions": 1435,
-    "verified_facility_award_actions": 1415,
-    "verified_source_url_actions": 1435,
+    "verified_award_actions": 1434,
+    "verified_facility_award_actions": 1414,
+    "verified_source_url_actions": 1434,
     "pending_direct_url_actions": 0,
     "spend_by_verified_actions": 0,
     "seed_reconciled_system_awards": 20,
     "seed_pending_direct_url_awards": 0,
     "state_signals": 204,
-    "awarded_hospitals_disclosed_usd": 738,
+    "awarded_hospitals_disclosed_usd": 737,
     "obligated_pool_participants_undisclosed": 25,
     "states_with_funded_hospitals": 37
   },
   "corrections_applied": {
     "schema_version": "1.0.0",
-    "registered_count": 3,
-    "applied_count": 3,
+    "registered_count": 9,
+    "applied_count": 9,
     "correction_ids": [
       "RHD-CORR-20261226-01",
       "RHD-CORR-20261226-02",
-      "RHD-CORR-20261226-03"
+      "RHD-CORR-20261226-03",
+      "RHD-CORR-20261226-04",
+      "RHD-CORR-20261226-05",
+      "RHD-CORR-20261226-06",
+      "RHD-CORR-20261226-07",
+      "RHD-CORR-20261226-08",
+      "RHD-CORR-20261226-09"
     ]
   },
   "files": {
     "src/data/rhd-public-data.json": {
-      "bytes": 33133562,
+      "bytes": 27463165,
       "rows": 1839,
       "format": "json",
-      "sha256": "2ec57e02cbebcb624f59dd361a23c9b85c015ccb590b965461dabd1baed58f27"
+      "sha256": "da0cc36a881f9eb47790da7d42dfe4dea3227dfb86ee12f9fe1911034b5d48ed"
     },
     "public/data/lookup-index.json": {
-      "bytes": 746264,
+      "bytes": 746265,
       "rows": 1839,
       "format": "json",
-      "sha256": "980024f62ac4f2b72c27440272574d6a9297d0f348b6d10de2ffc8e699c93321"
+      "sha256": "a6232a88eef6abee2bad448fe4cfef273d995b11ff3c868a33dc369dfca28225"
     },
     "public/rhtp/rhtp-50-state-summary.csv": {
       "bytes": 6960,
@@ -56,16 +62,16 @@
       "sha256": "dcae496f006489d7e41268ca44b16e403485a62d95da62871e0feaef08b78266"
     },
     "public/data/rural-hospitals-benchmark.csv": {
-      "bytes": 595451,
+      "bytes": 595462,
       "rows": 1839,
       "format": "csv",
-      "sha256": "2ac1ee138f83760bc6600e19d310d460a2ff44e4860ad80e176d4cdb2954489c"
+      "sha256": "c2d0e066bffa632b3c9ec6718a82ed069a7d8a2a6709eaa73782b29342e90dc6"
     },
     "public/data/rhtp-award-actions.csv": {
-      "bytes": 651415,
-      "rows": 1435,
+      "bytes": 651483,
+      "rows": 1434,
       "format": "csv",
-      "sha256": "1325c33a7d144b473a88a9247fb5c02329f115739b4fde8215d07ca0b502bcd4"
+      "sha256": "f9babfa28775f96b55065ffc9d2c98b5821436ba39b56b3719978309a0a66dcf"
     },
     "public/data/state-signals.json": {
       "bytes": 189020,
@@ -74,16 +80,16 @@
       "sha256": "6f090d3e4c10d0064be68ffa7822a9d66c9265aaca63ac6be1bcf747f6fdf39b"
     },
     "public/data/rhd-worker-snapshot.json": {
-      "bytes": 2985728,
+      "bytes": 2990174,
       "rows": 1839,
       "format": "json",
-      "sha256": "407fd0eedf0f3a5fad9065a575f401517affddc78572b46d1cb3c87bfe1e127e"
+      "sha256": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613"
     },
     "src/data/corrections.json": {
-      "bytes": 2708,
-      "rows": 3,
+      "bytes": 6398,
+      "rows": 9,
       "format": "json",
-      "sha256": "cd210e2dc4e04d747d839a695612a533cfae3ffd79a64ca3ffbb6767aebba601"
+      "sha256": "d45f02e6d4f290fff1169ce0c53aa70a18cdaa2ca74613d885b67155961b7b32"
     }
   }
 }

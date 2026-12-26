@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "universe_release_id": "2026-12-23-universe-v1",
   "hospital_baseline_release_id": "2026-12-26-batch4",
-  "hospital_worker_snapshot_sha256": "407fd0eedf0f3a5fad9065a575f401517affddc78572b46d1cb3c87bfe1e127e",
+  "hospital_worker_snapshot_sha256": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613",
   "as_of_date": "2026-12-23",
   "license_data": "CC-BY-4.0",
   "universe_sha256": "1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89",
@@ -2591,5 +2591,6 @@
       }
     }
   },
-  "notice": "Strictly public institutional organization-level federal and state records (CMS PECOS, CMS HCRIS, HRSA Data Warehouse, USAspending, SAMHSA, IHS, CDC, USDA Rural Development, and state RHTP portals). Zero personal PII or officer contact details. Single Audit ($1,000,000 threshold under 2 CFR 200.501) applicability depends on actual aggregate federal expenditures in a single fiscal year verified by organization management and its external CPA."
+  "notice": "Strictly public institutional organization-level federal and state records (CMS PECOS, CMS HCRIS, HRSA Data Warehouse, USAspending, SAMHSA, IHS, CDC, USDA Rural Development, and state RHTP portals). Zero personal PII or officer contact details. Single Audit ($1,000,000 threshold under 2 CFR 200.501) applicability depends on actual aggregate federal expenditures in a single fiscal year verified by organization management and its external CPA.",
+  "hospital_release_id": "2026-12-26-batch56"
 }
