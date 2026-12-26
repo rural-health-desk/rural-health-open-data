@@ -1,0 +1,48 @@
+{
+  "schema_version": "3.1.0",
+  "release_id": "2026-12-26-v3.1-intel",
+  "as_of_date": "2026-12-26",
+  "license_data": "CC-BY-4.0",
+  "core_dataset_release_id": "2026-12-26-batch56",
+  "core_worker_snapshot_sha256": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613",
+  "counts": {
+    "active_stress_hospitals": 1838,
+    "canonical_cpa_firms": 117,
+    "state_vouchers_total": 50,
+    "state_vouchers_verified": 50,
+    "state_vouchers_baseline_pending": 0
+  },
+  "hygiene_audit": {
+    "zero_personal_pii": true,
+    "zero_personal_emails": true,
+    "zero_phone_numbers": true,
+    "zero_negative_days_cash": true,
+    "zero_suppressed_facilities": true,
+    "zero_em_dashes": true,
+    "zero_exclamation_marks": true,
+    "all_50_states_verified": true
+  },
+  "files": {
+    "data/hospital_financial_stress_v1.parquet": {
+      "rows": 1838,
+      "columns": 52,
+      "bytes": 251514,
+      "sha256": "828212d6b782f0caaef229336ea509cd837896e3e9ddcf652ba8f194a2865d8d",
+      "source_json_sha256": "75f3131081592a9a09bcebbd9ea80ce577d235a0459b09e3fc5c34298c571910"
+    },
+    "data/rural_cpa_audit_market_v1.parquet": {
+      "rows": 117,
+      "columns": 21,
+      "bytes": 12617,
+      "sha256": "4269f0cc537f71a32c5fd9dbabef67f910cd9a1cf113ec735d1b582ca05e09fd",
+      "source_json_sha256": "f4475bdad933441819d0631886c1219d7fadcfd437560d7dc066c3b011313ef5"
+    },
+    "data/state_rhtp_vouchers_50of50_v1.parquet": {
+      "rows": 50,
+      "columns": 27,
+      "bytes": 136472,
+      "sha256": "bed226a2831ac0b53b92252598799cef5a6dcd0574a850429d3a67bf550e8d56",
+      "source_json_sha256": "3979eb0c8b7b8e7cda03ba209dd3abf86c2b4fb07cc41951ab40a2dbee8f5eb3"
+    }
+  }
+}

@@ -199,6 +199,9 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
     safety_net_rows: list[dict[str, Any]] = []
     grant_deadline_rows: list[dict[str, Any]] = []
     rulebook_rows: list[dict[str, Any]] = []
+    stress_rows: list[dict[str, Any]] = []
+    cpa_market_rows: list[dict[str, Any]] = []
+    state_voucher_rows: list[dict[str, Any]] = []
     if importlib.util.find_spec("pyarrow") is not None:
         import pyarrow.parquet as pq  # type: ignore
 
@@ -208,6 +211,9 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
             ("rural_safety_net_orgs.parquet", safety_net_rows),
             ("rural_grant_deadlines.parquet", grant_deadline_rows),
             ("rural_grant_rulebook.parquet", rulebook_rows),
+            ("hospital_financial_stress_v1.parquet", stress_rows),
+            ("rural_cpa_audit_market_v1.parquet", cpa_market_rows),
+            ("state_rhtp_vouchers_50of50_v1.parquet", state_voucher_rows),
         ):
             fp = data_dir / fname
             if fp.is_file():
@@ -224,6 +230,9 @@ def _load_source_rows(data_dir: pathlib.Path) -> dict[str, Any]:
         "rural_safety_net_orgs": safety_net_rows,
         "rural_grant_deadlines": grant_deadline_rows,
         "rural_grant_rulebook": rulebook_rows,
+        "hospital_financial_stress_v1": stress_rows,
+        "rural_cpa_audit_market_v1": cpa_market_rows,
+        "state_rhtp_vouchers_50of50_v1": state_voucher_rows,
     }
 
 
@@ -460,6 +469,115 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
                 verification_tier TEXT NOT NULL
             );
 
+            CREATE TABLE hospital_financial_stress_v1 (
+                ccn TEXT PRIMARY KEY,
+                slug TEXT NOT NULL,
+                name TEXT NOT NULL,
+                city TEXT NOT NULL,
+                county TEXT NOT NULL,
+                state TEXT NOT NULL,
+                hospital_type TEXT NOT NULL,
+                is_cah INTEGER NOT NULL,
+                is_independent INTEGER NOT NULL,
+                is_public_district INTEGER NOT NULL,
+                is_for_profit INTEGER NOT NULL,
+                beds INTEGER,
+                stress_tier TEXT NOT NULL,
+                composite_stress_score INTEGER NOT NULL,
+                margin_and_deficit_pts INTEGER NOT NULL,
+                liquidity_and_peer_rank_pts INTEGER NOT NULL,
+                aging_plant_and_grant_gap_pts INTEGER NOT NULL,
+                contract_labor_pts INTEGER NOT NULL,
+                clinical_deserts_pts INTEGER NOT NULL,
+                operating_margin_latest_pct REAL,
+                operating_margin_5yr_avg_pct REAL,
+                operating_margin_change_bps INTEGER,
+                total_margin_latest_pct REAL,
+                negative_margin_years_count INTEGER NOT NULL,
+                chronic_negative_margin INTEGER NOT NULL,
+                margin_trajectory TEXT NOT NULL,
+                latest_fy INTEGER,
+                filing_years_count INTEGER NOT NULL,
+                days_cash_on_hand REAL,
+                days_cash_status TEXT NOT NULL,
+                days_cash_trend_days REAL,
+                days_cash_state_percentile REAL,
+                days_cash_national_peer_percentile REAL,
+                state_median_days_cash REAL,
+                national_peer_median_days_cash REAL,
+                avg_age_of_plant_years REAL,
+                avg_age_of_plant_trend_yrs REAL,
+                accum_depr_ratio_pct REAL,
+                aging_plant_15yr_plus INTEGER NOT NULL,
+                aging_plant_unfunded_mismatch INTEGER NOT NULL,
+                has_facility_award INTEGER NOT NULL,
+                verified_rhtp_award_usd REAL,
+                contract_labor_latest_usd REAL,
+                contract_labor_pct_op_exp REAL,
+                contract_labor_spike INTEGER NOT NULL,
+                contract_labor_stress_level TEXT NOT NULL,
+                active_desert_flags TEXT NOT NULL,
+                active_desert_count INTEGER NOT NULL,
+                door_recommendation TEXT NOT NULL,
+                tax_subsidy_offset_applied INTEGER NOT NULL,
+                cfo_diagnostic_sentence TEXT NOT NULL,
+                profile_url TEXT NOT NULL
+            );
+
+            CREATE TABLE rural_cpa_audit_market_v1 (
+                direct_rank INTEGER PRIMARY KEY,
+                cpa_firm TEXT NOT NULL,
+                states TEXT NOT NULL,
+                states_count INTEGER NOT NULL,
+                direct_rural_hospitals INTEGER NOT NULL,
+                consolidated_parent_hospitals INTEGER NOT NULL,
+                total_matched_hospitals INTEGER NOT NULL,
+                independent_direct_hospitals INTEGER NOT NULL,
+                funded_direct_hospitals INTEGER NOT NULL,
+                funded_total_hospitals INTEGER NOT NULL,
+                verified_rhtp_direct_usd INTEGER NOT NULL,
+                verified_rhtp_total_usd INTEGER NOT NULL,
+                hospitals_with_findings INTEGER NOT NULL,
+                finding_rate_pct REAL,
+                unique_findings_total INTEGER NOT NULL,
+                material_weakness_findings INTEGER NOT NULL,
+                significant_deficiency_findings INTEGER NOT NULL,
+                questioned_cost_findings INTEGER NOT NULL,
+                repeat_findings INTEGER NOT NULL,
+                modified_opinion_findings INTEGER NOT NULL,
+                top_compliance_areas_summary TEXT NOT NULL
+            );
+
+            CREATE TABLE state_rhtp_vouchers_50of50_v1 (
+                state_code TEXT PRIMARY KEY,
+                state_name TEXT NOT NULL,
+                verification_status TEXT NOT NULL,
+                verification_wave TEXT NOT NULL,
+                administering_agency TEXT NOT NULL,
+                official_rhtp_url TEXT,
+                reimbursement_portal_name TEXT NOT NULL,
+                portal_url TEXT,
+                portal_status TEXT NOT NULL,
+                draw_cadence TEXT NOT NULL,
+                progress_report_cadence TEXT,
+                admin_cap_federal_pct REAL NOT NULL,
+                admin_cap_subrecipient_pct REAL,
+                indirect_allowed INTEGER,
+                admin_indirect_guidance TEXT,
+                match_cost_share_rule TEXT,
+                budget_mod_guidance TEXT,
+                prime_spend_window_label TEXT NOT NULL,
+                executed_subaward_pop_dates TEXT,
+                executed_subaward_template_url TEXT,
+                state_food_rule TEXT,
+                capital_exclusions TEXT NOT NULL,
+                rubric_summary TEXT,
+                foia_law TEXT,
+                foia_portal_url TEXT,
+                foia_note TEXT,
+                source_urls TEXT NOT NULL
+            );
+
             CREATE VIEW rural_safety_net_universe AS
             SELECT
                 ccn AS org_key,
@@ -549,6 +667,9 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
         insert_rows("rural_safety_net_orgs", rows_bundle.get("rural_safety_net_orgs", []))
         insert_rows("rural_grant_deadlines", rows_bundle.get("rural_grant_deadlines", []))
         insert_rows("rural_grant_rulebook", rows_bundle.get("rural_grant_rulebook", []))
+        insert_rows("hospital_financial_stress_v1", rows_bundle.get("hospital_financial_stress_v1", []))
+        insert_rows("rural_cpa_audit_market_v1", rows_bundle.get("rural_cpa_audit_market_v1", []))
+        insert_rows("state_rhtp_vouchers_50of50_v1", rows_bundle.get("state_rhtp_vouchers_50of50_v1", []))
 
         cur.executescript(
             """
@@ -564,6 +685,9 @@ def _build_sqlite(rows_bundle: dict[str, Any], manifest_sha: str, db_path: pathl
             CREATE INDEX idx_deadlines_state_scope_status ON rural_grant_deadlines (state_code, program_scope, status);
             CREATE INDEX idx_deadlines_close ON rural_grant_deadlines (close_date);
             CREATE INDEX idx_rulebook_domain_state ON rural_grant_rulebook (domain, state, has_policy_conflict);
+            CREATE INDEX idx_stress_state_tier ON hospital_financial_stress_v1 (state, stress_tier, composite_stress_score DESC);
+            CREATE INDEX idx_cpa_rank ON rural_cpa_audit_market_v1 (direct_rural_hospitals DESC);
+            CREATE INDEX idx_vouchers_status ON state_rhtp_vouchers_50of50_v1 (verification_status, indirect_allowed);
             """
         )
         con.commit()
@@ -768,6 +892,9 @@ def _build_optional_duckdb_or_parquet(
             "rural_safety_net_orgs.parquet",
             "rural_grant_deadlines.parquet",
             "rural_grant_rulebook.parquet",
+            "hospital_financial_stress_v1.parquet",
+            "rural_cpa_audit_market_v1.parquet",
+            "state_rhtp_vouchers_50of50_v1.parquet",
         ):
             p = warehouse_dir / name
             if p.is_file():

@@ -48,10 +48,17 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
     assert oa_path.is_file()
     oa = json.loads(oa_path.read_text(encoding="utf-8"))
     assert oa["openapi"] == "3.1.0"
-    assert oa["info"]["version"] == "2.3.0"
+    assert oa["info"]["version"] == "3.1.0"
+    assert len(oa["paths"]) == 45
     assert oa["servers"][0]["url"] == "https://api.ruralhealthdesk.com"
     for route in (
         "/v1/health",
+        "/v1/stress-index",
+        "/v1/hospitals/{ccn}/stress",
+        "/v1/cpa-market",
+        "/v1/state-vouchers",
+        "/v1/state-vouchers/{state}",
+        "/v1/benchmarks/peer-cohort/{ccn}",
         "/v1/rulebook",
         "/v1/rulebook/evaluate",
         "/v1/deadlines",
@@ -82,19 +89,27 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
 
     server = json.loads((MCP_DIR / "server.json").read_text(encoding="utf-8"))
     meta = server["_meta"]["com.ruralhealthdesk/open-data"]
-    assert server["version"] == "2.3.0"
-    assert meta["api_version"] == "2.3.0"
+    assert server["version"] == "3.1.0"
+    assert meta["api_version"] == "3.1.0"
     assert meta["dataset_sha256"] == EXPECTED_SHA
     assert len(meta["universe_sha256"]) == 64
     assert len(meta["deadlines_sha256"]) == 64
     assert len(meta["rulebook_sha256"]) == 64
+    assert len(meta["stress_index_sha256"]) == 64
+    assert len(meta["cpa_market_sha256"]) == 64
+    assert len(meta["state_vouchers_sha256"]) == 64
+    assert meta["stress_hospitals_count"] == 1838
+    assert meta["cpa_firms_tracked"] == 117
+    assert meta["state_vouchers_count"] == 50
+    assert meta["verified_state_vouchers_count"] == 50
+    assert meta["baseline_pending_state_vouchers_count"] == 0
     assert meta["rulebook_rules_tracked"] == 77
     assert len(meta["grant_calendar_sha256"]) == 64
     assert len(meta["pbc_crosswalk_sha256"]) == 64
     assert meta["grant_deadlines_tracked"] == 95
-    assert len(meta["tools"]) == 26
+    assert len(meta["tools"]) == 31
     assert len(meta["prompts"]) == 5
-    assert len(meta["resources"]) == 6
+    assert len(meta["resources"]) == 7
 
 
 @pytest.mark.parametrize(
@@ -171,10 +186,12 @@ def test_python_and_duckdb_examples_execute_cleanly() -> None:
     )
     payload = json.loads(res_quick.stdout)
     assert payload["ok"] is True
-    assert payload["api_version"] == "2.3.0"
-    assert payload["mcp_tools"] == 26
-    assert payload["mcp_resources"] == 6
+    assert payload["api_version"] == "3.1.0"
+    assert payload["openapi_paths"] == 45
+    assert payload["mcp_tools"] == 31
+    assert payload["mcp_resources"] == 7
     assert payload["rulebook_rules_tracked"] == 77
+    assert payload["verified_state_vouchers_count"] == 50
     assert payload["mcp_prompts"] == 5
 
     res_duck = subprocess.run(
@@ -197,7 +214,7 @@ def test_institutional_docs_completeness_and_hygiene() -> None:
         assert "200.501(h)" not in text.lower(), f"Obsolete 200.501(h) in {doc_name}"
         assert "glenview" not in text.lower(), f"Location tag in {doc_name}"
         assert "san antonio" not in text.lower(), f"Location tag in {doc_name}"
-        assert "2.3.0" in text, f"{doc_name} missing 2.3.0 reference"
+        assert "3.1.0" in text, f"{doc_name} missing 3.1.0 reference"
 
 
 def test_supplements_manifest_sha256_and_hygiene() -> None:
@@ -401,6 +418,127 @@ def test_v210_rural_grant_deadlines_parquet_manifest_and_hygiene() -> None:
     con = duckdb.connect()
     dk_rows = con.execute(f"SELECT COUNT(*) FROM read_parquet('{dp.as_posix()}')").fetchone()[0]
     assert dk_rows == 95
+
+
+def test_v310_intelligence_parquets_manifest_and_hygiene() -> None:
+    import hashlib
+    import re
+    import pyarrow.parquet as pq
+
+    data_dir = REPO_ROOT / "data"
+    m_path = data_dir / "v3-intelligence-manifest.json"
+    assert m_path.is_file()
+    manifest = json.loads(m_path.read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == "3.1.0"
+    assert manifest["core_worker_snapshot_sha256"] == EXPECTED_SHA
+    assert manifest["counts"] == {
+        "active_stress_hospitals": 1838,
+        "canonical_cpa_firms": 117,
+        "state_vouchers_total": 50,
+        "state_vouchers_verified": 50,
+        "state_vouchers_baseline_pending": 0,
+    }
+
+    for rel_path, meta in manifest["files"].items():
+        fp = REPO_ROOT / rel_path
+        assert fp.is_file(), f"Missing v3.1.0 Parquet {rel_path}"
+        raw = fp.read_bytes()
+        assert len(raw) == meta["bytes"], f"Byte mismatch on {rel_path}"
+        assert hashlib.sha256(raw).hexdigest() == meta["sha256"], f"SHA mismatch on {rel_path}"
+
+    phone_re = re.compile(r"\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b")
+    con = duckdb.connect()
+
+    # 1. hospital_financial_stress_v1.parquet: 1,838 rows, 0 Mobridge/431325, 0 negative DCOH
+    for root_dir in (data_dir, WAREHOUSE_DIR):
+        sp = root_dir / "hospital_financial_stress_v1.parquet"
+        assert sp.is_file()
+        stbl = pq.read_table(sp)
+        assert stbl.num_rows == 1838
+        assert len(stbl.column_names) == 52
+    st_dp = data_dir / "hospital_financial_stress_v1.parquet"
+    st_wp = WAREHOUSE_DIR / "hospital_financial_stress_v1.parquet"
+    assert [(f.name, f.type) for f in pq.read_table(st_dp).schema] == [
+        (f.name, f.type) for f in pq.read_table(st_wp).schema
+    ]
+    st_rows = pq.read_table(st_dp).to_pylist()
+    st_blob = json.dumps(st_rows, ensure_ascii=False)
+    assert "431325" not in st_blob
+    assert "mobridge" not in st_blob.lower()
+    assert "@" not in st_blob
+    assert "\u2014" not in st_blob
+    assert chr(33) not in st_blob
+    assert "<=" not in st_blob and ">=" not in st_blob
+    assert phone_re.search(st_blob) is None
+    neg_dcoh = con.execute(
+        f"SELECT COUNT(*) FROM read_parquet('{st_dp.as_posix()}') WHERE days_cash_on_hand < 0"
+    ).fetchone()[0]
+    assert neg_dcoh == 0
+
+    # 2. rural_cpa_audit_market_v1.parquet: 117 firms, 0 @, 0 phone numbers, zero partner PII
+    for root_dir in (data_dir, WAREHOUSE_DIR):
+        cp = root_dir / "rural_cpa_audit_market_v1.parquet"
+        assert cp.is_file()
+        ctbl = pq.read_table(cp)
+        assert ctbl.num_rows == 117
+        assert len(ctbl.column_names) == 21
+    cp_dp = data_dir / "rural_cpa_audit_market_v1.parquet"
+    cp_wp = WAREHOUSE_DIR / "rural_cpa_audit_market_v1.parquet"
+    assert [(f.name, f.type) for f in pq.read_table(cp_dp).schema] == [
+        (f.name, f.type) for f in pq.read_table(cp_wp).schema
+    ]
+    cpa_rows = pq.read_table(cp_dp).to_pylist()
+    assert cpa_rows[0]["cpa_firm"] == "Eide Bailly LLP"
+    cpa_blob = json.dumps(cpa_rows, ensure_ascii=False)
+    assert "@" not in cpa_blob
+    assert phone_re.search(cpa_blob) is None
+    assert "431325" not in cpa_blob
+    assert "mobridge" not in cpa_blob.lower()
+    assert "\u2014" not in cpa_blob
+    assert chr(33) not in cpa_blob
+    assert "<=" not in cpa_blob and ">=" not in cpa_blob
+
+    # 3. state_rhtp_vouchers_50of50_v1.parquet: 50/50 verified states, 0 baseline_pending
+    for root_dir in (data_dir, WAREHOUSE_DIR):
+        vp = root_dir / "state_rhtp_vouchers_50of50_v1.parquet"
+        assert vp.is_file()
+        vtbl = pq.read_table(vp)
+        assert vtbl.num_rows == 50
+        assert len(vtbl.column_names) == 27
+    vp_dp = data_dir / "state_rhtp_vouchers_50of50_v1.parquet"
+    vp_wp = WAREHOUSE_DIR / "state_rhtp_vouchers_50of50_v1.parquet"
+    assert [(f.name, f.type) for f in pq.read_table(vp_dp).schema] == [
+        (f.name, f.type) for f in pq.read_table(vp_wp).schema
+    ]
+    v_rows = pq.read_table(vp_dp).to_pylist()
+    v_by_st = {r["state_code"]: r for r in v_rows}
+    assert len(v_by_st) == 50
+    assert all(r["verification_status"] == "verified" for r in v_rows)
+    assert sum(1 for r in v_rows if r["verification_wave"] == "wave3_verified") == 13
+    assert v_by_st["SC"]["admin_cap_subrecipient_pct"] == 0.0
+    assert v_by_st["SC"]["indirect_allowed"] == 0
+    assert "$1,000" in v_by_st["OH"]["capital_exclusions"]
+    assert v_by_st["FL"]["admin_cap_subrecipient_pct"] == 3.0
+    assert v_by_st["MD"]["admin_cap_subrecipient_pct"] == 8.5
+    assert v_by_st["MA"]["admin_cap_subrecipient_pct"] == 10.0
+    assert v_by_st["CA"]["admin_cap_subrecipient_pct"] == 10.0
+    v_blob = json.dumps(v_rows, ensure_ascii=False)
+    assert "@" not in v_blob
+    assert phone_re.search(v_blob) is None
+    assert "431325" not in v_blob
+    assert "mobridge" not in v_blob.lower()
+    assert "\u2014" not in v_blob
+    assert chr(33) not in v_blob
+    assert "<=" not in v_blob and ">=" not in v_blob
+
+    # 4. Committed warehouse contains all 14 ZSTD Parquet tables (and manifest matches when built)
+    committed_parquets = sorted(p.name for p in WAREHOUSE_DIR.glob("*.parquet"))
+    assert len(committed_parquets) == 14
+    wh_manifest_path = WAREHOUSE_DIR / "manifest.json"
+    if wh_manifest_path.is_file():
+        wh_manifest = json.loads(wh_manifest_path.read_text(encoding="utf-8"))
+        parquet_keys = [k for k in wh_manifest["files"] if k.endswith(".parquet")]
+        assert len(parquet_keys) == 14
 
 
 def test_zero_stale_workers_dev_urls() -> None:

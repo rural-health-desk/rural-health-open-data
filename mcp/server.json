@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
-  "description": "Read-only rural health safety-net, RHTP, 2027 deadlines, 77-rule grant rulebook, and 2 CFR 200 MCP.",
-  "version": "2.3.0",
+  "description": "Read-only rural health safety-net, stress index, CPA audit, 50-state RHTP, and 2 CFR 200 MCP.",
+  "version": "3.1.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -18,16 +18,25 @@
   "_meta": {
     "com.ruralhealthdesk/open-data": {
       "server_id": "rural-health-desk-open-data",
-      "release_id": "2026-12-25-fy25",
+      "release_id": "2026-12-26-batch56",
       "universe_release_id": "2026-12-23-universe-v1",
       "deadlines_release_id": "2026-12-23-deadlines-v1",
+      "v3_intel_release_id": "2026-12-26-v3.1-intel",
       "dataset_sha256": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613",
       "universe_sha256": "1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89",
       "deadlines_sha256": "837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6",
+      "stress_hospitals_count": 1838,
+      "stress_index_sha256": "75f3131081592a9a09bcebbd9ea80ce577d235a0459b09e3fc5c34298c571910",
+      "cpa_firms_tracked": 117,
+      "cpa_market_sha256": "f4475bdad933441819d0631886c1219d7fadcfd437560d7dc066c3b011313ef5",
+      "state_vouchers_count": 50,
+      "verified_state_vouchers_count": 50,
+      "baseline_pending_state_vouchers_count": 0,
+      "state_vouchers_sha256": "3979eb0c8b7b8e7cda03ba209dd3abf86c2b4fb07cc41951ab40a2dbee8f5eb3",
       "grant_calendar_sha256": "e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f",
       "pbc_crosswalk_sha256": "f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2",
       "grant_deadlines_tracked": 95,
-      "api_version": "2.3.0",
+      "api_version": "3.1.0",
       "read_only": true,
       "authentication": {
         "required": false,
@@ -255,6 +264,46 @@
           "idempotentHint": true,
           "openWorldHint": false,
           "description": "Run a rural hospital or safety-net grant scenario deterministically through the Plain-English Grant and Compliance Rulebook. Returns a controlling verdict, policy conflicts and state overrides, 2024 to 2026 threshold change alerts, an auditable rule trace with exact Rule IDs, and required 6-folder CPA PBC artifacts. Never cached and never logs caller inputs."
+        },
+        {
+          "name": "search_hospital_financial_stress",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Search and rank 1,838 active US rural hospitals by 5-year CMS HCRIS financial stress diagnostics, liquidity percentile (with negative days-cash anomalies suppressed as artifact_suppressed), aging plant unfunded mismatch, clinical care deserts (OB maternity, behavioral health, CT, MRI), and strategic door recommendation. Maximum 100 rows per call."
+        },
+        {
+          "name": "get_hospital_stress_diagnostic",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Retrieve the full 5-year CMS HCRIS financial stress diagnostic for one active US rural hospital by CCN or URL slug, including composite stress score breakdown, 5-year operating margin trajectory, verified days cash and peer percentile (negative artifacts suppressed), plant age and unfunded capital gap, contract labor stress, and CMS POS care deserts."
+        },
+        {
+          "name": "get_rural_cpa_audit_market",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Query aggregated public GSA Federal Audit Clearinghouse (FAC) rural hospital Single Audit market benchmarks across 117 canonical CPA firms, including states covered, direct rural hospital Single Audit counts, funded hospital counts, verified RHTP exposure USD, finding rates, and top Uniform Guidance compliance areas. Strictly firm-level statistics with zero personal PII."
+        },
+        {
+          "name": "get_state_rhtp_voucher_spec",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Retrieve verified 50-state RHTP reimbursement portal URLs, draw cadence, subrecipient administrative and indirect cost caps, match and cost-share rules, period-of-performance notes, and scoring rubric summaries (50 of 50 US states verified with zero fallback stubs). Pass state for a single-state spec or omit state to list all 50 states."
+        },
+        {
+          "name": "compare_hospital_peer_cohort",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "description": "Compute a live deterministic peer-cohort benchmark comparing one active US rural hospital by CCN or slug against its exact state + facility class (CAH or Rural PPS) + independence cohort across latest operating margin, verified days cash, average age of plant, composite stress score, and verified RHTP award, alongside national same-class medians."
         }
       ],
       "prompts": [
@@ -310,6 +359,12 @@
           "uri": "rhd://rulebook",
           "name": "Plain-English Rural Grant and Compliance Rulebook",
           "description": "All 77 canonical RHTP, 2 CFR Part 200, HRSA, USDA, CMS Worksheet A-8, and 50-state rules with 2024 to 2026 change histories, policy conflict resolutions, and CPA PBC codes.",
+          "mimeType": "application/json"
+        },
+        {
+          "uri": "rhd://stress-index-summary",
+          "name": "National and 50-State Rural Hospital Financial Stress Summary",
+          "description": "National and 50-state financial stress tier distribution, aging-plant unfunded mismatch counts, verified days-cash medians, and clinical care desert totals across 1,838 active rural hospitals.",
           "mimeType": "application/json"
         }
       ],

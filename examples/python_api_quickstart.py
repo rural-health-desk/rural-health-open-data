@@ -1,4 +1,4 @@
-"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v2.3.0) and toolkit v2.2.0.
+"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v3.1.0) and toolkit v3.1.0.
 
 Uses only the Python standard library (urllib.request and json).
 Run live against the Cloudflare Worker:
@@ -17,7 +17,7 @@ import urllib.request
 from typing import Any
 
 BASE_URL = "https://api.ruralhealthdesk.com"
-USER_AGENT = "rural-health-open-data-quickstart/2.3.0"
+USER_AGENT = "rural-health-open-data-quickstart/3.1.0"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -58,16 +58,17 @@ def run_selftest() -> int:
     server = json.loads(server_path.read_text(encoding="utf-8"))
     openapi = json.loads(openapi_path.read_text(encoding="utf-8"))
 
-    assert server["version"] == "2.3.0"
-    assert openapi["info"]["version"] == "2.3.0"
-    assert (
-        server["_meta"]["com.ruralhealthdesk/open-data"]["dataset_sha256"]
-        == manifest["worker_snapshot_sha256"]
-    )
-    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]) == 26
-    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["resources"]) == 6
-    assert server["_meta"]["com.ruralhealthdesk/open-data"]["rulebook_rules_tracked"] == 77
-    assert len(server["_meta"]["com.ruralhealthdesk/open-data"]["prompts"]) == 5
+    assert server["version"] == "3.1.0"
+    assert openapi["info"]["version"] == "3.1.0"
+    assert len(openapi["paths"]) == 45
+    meta = server["_meta"]["com.ruralhealthdesk/open-data"]
+    assert meta["dataset_sha256"] == manifest["worker_snapshot_sha256"]
+    assert len(meta["tools"]) == 31
+    assert len(meta["resources"]) == 7
+    assert meta["rulebook_rules_tracked"] == 77
+    assert meta["verified_state_vouchers_count"] == 50
+    assert meta["baseline_pending_state_vouchers_count"] == 0
+    assert len(meta["prompts"]) == 5
     print(
         json.dumps(
             {
@@ -76,10 +77,11 @@ def run_selftest() -> int:
                 "release_id": manifest["release_id"],
                 "api_version": openapi["info"]["version"],
                 "openapi_paths": len(openapi["paths"]),
-                "mcp_tools": len(server["_meta"]["com.ruralhealthdesk/open-data"]["tools"]),
-                "mcp_resources": len(server["_meta"]["com.ruralhealthdesk/open-data"]["resources"]),
-                "rulebook_rules_tracked": server["_meta"]["com.ruralhealthdesk/open-data"]["rulebook_rules_tracked"],
-                "mcp_prompts": len(server["_meta"]["com.ruralhealthdesk/open-data"]["prompts"]),
+                "mcp_tools": len(meta["tools"]),
+                "mcp_resources": len(meta["resources"]),
+                "rulebook_rules_tracked": meta["rulebook_rules_tracked"],
+                "verified_state_vouchers_count": meta["verified_state_vouchers_count"],
+                "mcp_prompts": len(meta["prompts"]),
             },
             indent=2,
         )

@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Release: `2026-12-22-v2` + `2026-12-23-universe-v1` + `2026-12-23-deadlines-v1` + `2026-12-24-rulebook-v1` (plus v5 supplements) | Toolkit Version: `2.3.0` | API Version: `2.3.0` | Data License: CC BY 4.0
+Release: `2026-12-26-batch56` + `2026-12-23-universe-v1` + `2026-12-23-deadlines-v1` + `2026-12-24-rulebook-v1` + `2026-12-26-v3.1-intel` (plus v5 supplements) | Toolkit Version: `3.1.0` | API Version: `3.1.0` | Data License: CC BY 4.0
 
 Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed Apache Parquet, DuckDB, and SQLite) follows a strict missing-value convention: unreported public-filing fields and unmatched hospital award totals remain blank (SQL `NULL`), never coerced to `0`.
 
@@ -221,6 +221,28 @@ Three strictly zero-PII ZSTD-compressed Apache Parquet tables are committed in `
 | `estimated_funding_usd` | DOUBLE | Yes | Published total pool or estimated funding amount in USD; `NULL` when unstated in official notice. |
 | `focus_areas` | VARCHAR | No | Concise scope and eligible project summary. |
 | `source_url` | VARCHAR | No | Direct verified HTTPS `.gov` or official administering state portal URL. |
+
+## 8. v3.1.0 National Intelligence Tables (Release `2026-12-26-v3.1-intel`, Manifest `data/v3-intelligence-manifest.json`)
+
+Three strictly zero-PII ZSTD-compressed Apache Parquet tables are committed in `data/` and mirrored into `warehouse/`, SQLite, and DuckDB (`14` total ZSTD Parquet tables):
+
+### 8.1 `hospital_financial_stress_v1` (`data/hospital_financial_stress_v1.parquet`, `warehouse/hospital_financial_stress_v1.parquet`)
+
+1,838 active rural hospitals | 52 Parquet columns | Primary key: `ccn`
+
+- Covers 5-year CMS HCRIS Form 2552-10 operating margin trajectories (`operating_margin_latest_pct`, `operating_margin_5yr_avg_pct`, `operating_margin_change_bps`, `negative_margin_years_count`, `chronic_negative_margin`, `margin_trajectory`), composite stress scoring (`stress_tier`, `composite_stress_score`, plus 5 component point columns), verified liquidity (`days_cash_on_hand`, strictly `NULL` when `days_cash_status` is not `verified`; zero negative days-cash artifacts), aging plant and capital gap (`avg_age_of_plant_years`, `aging_plant_15yr_plus`, `aging_plant_unfunded_mismatch`, `has_facility_award`, `verified_rhtp_award_usd`), contract labor stress (`contract_labor_latest_usd`, `contract_labor_pct_op_exp`, `contract_labor_spike`, `contract_labor_stress_level`), CMS POS clinical care deserts (`active_desert_flags`, `active_desert_count`), strategic door track (`door_recommendation`), and plain-English diagnostic (`cfo_diagnostic_sentence`).
+
+### 8.2 `rural_cpa_audit_market_v1` (`data/rural_cpa_audit_market_v1.parquet`, `warehouse/rural_cpa_audit_market_v1.parquet`)
+
+117 canonical public GSA Federal Audit Clearinghouse (FAC) rural CPA firms | 21 Parquet columns | Primary key: `direct_rank`
+
+- Strictly firm-level public GSA FAC aggregates (`direct_rank`, `cpa_firm`, `states`, `states_count`, `direct_rural_hospitals`, `consolidated_parent_hospitals`, `total_matched_hospitals`, `independent_direct_hospitals`, `funded_direct_hospitals`, `funded_total_hospitals`, `verified_rhtp_direct_usd`, `verified_rhtp_total_usd`, `hospitals_with_findings`, `finding_rate_pct`, `unique_findings_total`, `material_weakness_findings`, `significant_deficiency_findings`, `questioned_cost_findings`, `repeat_findings`, `modified_opinion_findings`, `top_compliance_areas_summary`). Strictly zero individual partner names, emails, phone numbers, or hospital-level client lists.
+
+### 8.3 `state_rhtp_vouchers_50of50_v1` (`data/state_rhtp_vouchers_50of50_v1.parquet`, `warehouse/state_rhtp_vouchers_50of50_v1.parquet`)
+
+50 of 50 US states verified (zero fallback stubs) | 27 Parquet columns | Primary key: `state_code`
+
+- Covers all 50 US states (`state_code`, `state_name`, `verification_status` = `verified` across all 50 states, `verification_wave` across `core6_deep_spec`, `baseline_verified`, `wave1_verified`, `wave2_verified`, and `wave3_verified`), `administering_agency`, `official_rhtp_url`, `reimbursement_portal_name`, `portal_url`, `portal_status`, `draw_cadence`, `progress_report_cadence`, `admin_cap_federal_pct`, `admin_cap_subrecipient_pct` (strictly `NULL` when no state cap below 10 percent is posted), `indirect_allowed` (`1` allowed, `0` disallowed, `NULL` where unstated), `admin_indirect_guidance`, `match_cost_share_rule`, `budget_mod_guidance`, `prime_spend_window_label`, `executed_subaward_pop_dates`, `executed_subaward_template_url`, `state_food_rule`, `capital_exclusions`, `rubric_summary`, `foia_law`, `foia_portal_url`, `foia_note`, and `source_urls`.
 
 ## Scope and Boundary Notice
 

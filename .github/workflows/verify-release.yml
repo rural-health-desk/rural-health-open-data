@@ -40,7 +40,7 @@ jobs:
           import duckdb, pathlib, pyarrow.parquet as pq
           expected = {
               'rural_hospitals.parquet': 1839,
-              'rhtp_award_actions.parquet': 1435,
+              'rhtp_award_actions.parquet': 1434,
               'rhtp_states.parquet': 50,
               'state_signals.parquet': 204,
               'hospital_service_line_deserts.parquet': 1839,
@@ -49,7 +49,10 @@ jobs:
               'rural_rhcs.parquet': 2449,
               'rural_safety_net_orgs.parquet': 986,
               'rural_grant_deadlines.parquet': 95,
-              'rural_grant_rulebook.parquet': 76,
+              'rural_grant_rulebook.parquet': 77,
+              'hospital_financial_stress_v1.parquet': 1838,
+              'rural_cpa_audit_market_v1.parquet': 117,
+              'state_rhtp_vouchers_50of50_v1.parquet': 50,
           }
           con = duckdb.connect()
           for fname, exp_rows in expected.items():
@@ -59,15 +62,24 @@ jobs:
               assert t.num_rows == exp_rows, f'{fname}: arrow rows {t.num_rows} vs {exp_rows}'
               n = con.execute(f\"SELECT COUNT(*) FROM read_parquet('{p.as_posix()}')\").fetchone()[0]
               assert n == exp_rows, f'{fname}: duckdb rows {n} vs {exp_rows}'
-          for fname, exp_rows in (('rural_fqhcs.parquet', 1542), ('rural_rhcs.parquet', 2449), ('rural_safety_net_orgs.parquet', 986), ('rural_grant_deadlines.parquet', 95), ('rural_grant_rulebook.parquet', 76)):
+          for fname, exp_rows in (
+              ('rural_fqhcs.parquet', 1542),
+              ('rural_rhcs.parquet', 2449),
+              ('rural_safety_net_orgs.parquet', 986),
+              ('rural_grant_deadlines.parquet', 95),
+              ('rural_grant_rulebook.parquet', 77),
+              ('hospital_financial_stress_v1.parquet', 1838),
+              ('rural_cpa_audit_market_v1.parquet', 117),
+              ('state_rhtp_vouchers_50of50_v1.parquet', 50),
+          ):
               dp = pathlib.Path('data', fname)
               assert dp.is_file() and dp.stat().st_size > 0, f'Missing committed data/{fname}'
               assert pq.read_table(dp).num_rows == exp_rows
           unmatched, nulls, zeros = con.execute(
               \"SELECT COUNT(*), SUM(CASE WHEN total_verified_facility_awards_usd IS NULL THEN 1 ELSE 0 END), SUM(CASE WHEN total_verified_facility_awards_usd = 0 THEN 1 ELSE 0 END) FROM read_parquet('warehouse/rural_hospitals.parquet') WHERE has_facility_award = 0\"
           ).fetchone()
-          assert (unmatched, nulls, zeros) == (1076, 1076, 0), (unmatched, nulls, zeros)
-          print('Committed data/*.parquet and warehouse/*.parquet (11 tables) verified before rebuild.')
+          assert (unmatched, nulls, zeros) == (1077, 1077, 0), (unmatched, nulls, zeros)
+          print('Committed data/*.parquet and warehouse/*.parquet (14 tables) verified before rebuild.')
           "
 
       - name: Rebuild warehouse into temporary directory and verify parity with committed Parquet
@@ -75,13 +87,28 @@ jobs:
           python scripts/build_warehouse.py --out-dir /tmp/ci-warehouse
           python -c "
           import pathlib, pyarrow.parquet as pq
-          for fname in ('rural_hospitals.parquet', 'rhtp_award_actions.parquet', 'rhtp_states.parquet', 'state_signals.parquet', 'hospital_service_line_deserts.parquet', 'hospital_supporting_foundations.parquet', 'rural_fqhcs.parquet', 'rural_rhcs.parquet', 'rural_safety_net_orgs.parquet', 'rural_grant_deadlines.parquet', 'rural_grant_rulebook.parquet'):
+          for fname in (
+              'rural_hospitals.parquet',
+              'rhtp_award_actions.parquet',
+              'rhtp_states.parquet',
+              'state_signals.parquet',
+              'hospital_service_line_deserts.parquet',
+              'hospital_supporting_foundations.parquet',
+              'rural_fqhcs.parquet',
+              'rural_rhcs.parquet',
+              'rural_safety_net_orgs.parquet',
+              'rural_grant_deadlines.parquet',
+              'rural_grant_rulebook.parquet',
+              'hospital_financial_stress_v1.parquet',
+              'rural_cpa_audit_market_v1.parquet',
+              'state_rhtp_vouchers_50of50_v1.parquet',
+          ):
               committed = pq.read_table(pathlib.Path('warehouse', fname))
               rebuilt = pq.read_table(pathlib.Path('/tmp/ci-warehouse', fname))
               assert committed.num_rows == rebuilt.num_rows, f'Row count mismatch for {fname}'
               assert committed.column_names == rebuilt.column_names, f'Column name mismatch for {fname}'
               assert committed.schema.equals(rebuilt.schema), f'Arrow schema mismatch for {fname}: {committed.schema} vs {rebuilt.schema}'
-          print('Fresh rebuild in /tmp/ci-warehouse matches committed warehouse/*.parquet row counts, columns, and Arrow schemas.')
+          print('Fresh rebuild in /tmp/ci-warehouse matches committed warehouse/*.parquet row counts, columns, and Arrow schemas (14 tables).')
           "
 
       - name: Run initial baseline release checksum report

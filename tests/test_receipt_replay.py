@@ -866,7 +866,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "2.3.0"
+    assert server_cfg["version"] == "3.1.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url
@@ -907,9 +907,16 @@ def test_mcp_configs_valid() -> None:
         "get_state_rfa_brief",
         "search_grant_rulebook",
         "evaluate_grant_rulebook",
+        "search_hospital_financial_stress",
+        "get_hospital_stress_diagnostic",
+        "get_rural_cpa_audit_market",
+        "get_state_rhtp_voucher_spec",
+        "compare_hospital_peer_cohort",
     ]
     assert len(meta["prompts"]) == 5
-    assert len(meta["resources"]) == 6
+    assert len(meta["resources"]) == 7
+    assert meta["verified_state_vouchers_count"] == 50
+    assert meta["baseline_pending_state_vouchers_count"] == 0
     assert meta["rulebook_rules_tracked"] == 77
     stat_res = next(r for r in meta["resources"] if r["uri"] == "rhd://statutory-rules")
     assert "10%" in stat_res["description"]

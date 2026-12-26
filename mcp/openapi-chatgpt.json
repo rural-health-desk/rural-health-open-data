@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Rural Health Desk Open Data API",
-    "version": "2.3.0",
+    "version": "3.1.0",
     "summary": "Read-only public REST API and Streamable HTTP MCP server for US rural hospital, RHTP, and 2 CFR Part 200 reference datasets.",
     "description": "Serves immutable public-record snapshots compiled from CMS HCRIS Form 2552-10 cost reports, HRSA Data Warehouse shortage designations, USAspending.gov obligation and outlay records, state RHTP agency notices, and deterministic 2 CFR Part 200 / P.L. 119-21 compliance references. Strictly read-only, hospital-side, and free of executive PII. Informational public-record synthesis only. Not a CPA audit opinion or legal advice.",
     "license": {
@@ -124,7 +124,7 @@
                     },
                     "version": {
                       "type": "string",
-                      "example": "2.3.0"
+                      "example": "3.1.0"
                     },
                     "read_only": {
                       "type": "boolean"
@@ -1362,7 +1362,7 @@
             "name": "award_federal_share_usd",
             "in": "query",
             "required": true,
-            "description": "Individual executed award Federal share in USD (> 0 and <= 500000000, parsed to exact integer cents).",
+            "description": "Individual executed award Federal share in USD (greater than 0 and at most 500000000, parsed to exact integer cents).",
             "schema": {
               "type": "number",
               "exclusiveMinimum": 0,
@@ -1374,7 +1374,7 @@
             "name": "last_approved_total_budget_usd",
             "in": "query",
             "required": true,
-            "description": "Last approved total award budget in USD including cost share (> 0, >= award_federal_share_usd, <= 500000000).",
+            "description": "Last approved total award budget in USD including cost share (greater than 0, at least award_federal_share_usd, and at most 500000000).",
             "schema": {
               "type": "number",
               "exclusiveMinimum": 0,
@@ -1697,7 +1697,7 @@
             "name": "amount_usd",
             "in": "query",
             "required": true,
-            "description": "Estimated or actual procurement amount in USD (> 0 and <= 500000000).",
+            "description": "Estimated or actual procurement amount in USD (greater than 0 and at most 500000000).",
             "schema": {
               "type": "number",
               "exclusiveMinimum": 0,
@@ -2991,6 +2991,501 @@
         }
       }
     },
+    "/v1/stress-index": {
+      "get": {
+        "operationId": "searchHospitalFinancialStress",
+        "summary": "Search 1,838 active US rural hospitals by 5-year CMS HCRIS financial stress diagnostics, liquidity percentile, aging plant gap, and care deserts",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "ACUTE_STRESS",
+                "ELEVATED_STRESS",
+                "WATCH",
+                "STABLE"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "independent_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "aging_plant_unfunded",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "care_desert",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "any",
+                "ob_maternity_gap",
+                "behavioral_health_gap",
+                "ct_imaging_gap",
+                "mri_imaging_gap"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "door",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "DOOR_1_URGENT_CAPITAL",
+                "DOOR_2_SINGLE_AUDIT_SHIELD",
+                "MONITOR"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked active rural hospital financial stress records with zero negative days-cash artifacts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Hospital financial stress search results",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/hospitals/{ccn}/stress": {
+      "get": {
+        "operationId": "getHospitalStressDiagnostic",
+        "summary": "Retrieve full 5-year CMS HCRIS financial stress diagnostic for one active rural hospital by CCN or URL slug",
+        "parameters": [
+          {
+            "name": "ccn",
+            "in": "path",
+            "required": true,
+            "description": "6-character CMS Certification Number (for example, 171370) or hospital URL slug.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9-]+$",
+              "maxLength": 140
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full 5-year hospital stress diagnostic, margin trajectory, liquidity peer rank, plant age gap, contract labor, and care deserts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Single-hospital 5-year stress diagnostic",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed hospital identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Hospital not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cpa-market": {
+      "get": {
+        "operationId": "getRuralCpaAuditMarket",
+        "summary": "Query aggregated public GSA FAC rural hospital Single Audit market benchmarks across 117 CPA firms (strictly zero PII)",
+        "parameters": [
+          {
+            "name": "firm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            }
+          },
+          {
+            "name": "min_hospitals",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 500,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 117,
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aggregated firm-level GSA FAC rural hospital audit counts, RHTP exposure USD, finding rates, and compliance areas (zero PII).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "GSA FAC rural CPA audit market benchmarks",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/state-vouchers": {
+      "get": {
+        "operationId": "listStateVouchers",
+        "summary": "List 50-state RHTP reimbursement portals, draw cadences, indirect/admin caps, match rules, PoP notes, and scoring rubrics",
+        "parameters": [
+          {
+            "name": "verification_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "verified",
+                "baseline_pending"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "indirect_allowed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "50-state RHTP voucher, cap, and scoring rubric specifications (50 of 50 US states verified, zero fallback stubs).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "50-state RHTP voucher and rubric specifications",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/state-vouchers/{state}": {
+      "get": {
+        "operationId": "getStateVoucherSpec",
+        "summary": "Retrieve one state's RHTP reimbursement portal, draw cadence, indirect cap, match rules, PoP dates, and scoring rubric summary",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "path",
+            "required": true,
+            "description": "2-letter US state code (for example, TX or WV) or lowercase state slug.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z-]+$",
+              "maxLength": 32
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Single-state RHTP voucher, cap, match, PoP, and scoring rubric specification.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Single-state RHTP voucher specification",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed state parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "State voucher specification not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/benchmarks/peer-cohort/{ccn}": {
+      "get": {
+        "operationId": "compareHospitalPeerCohort",
+        "summary": "Compute live deterministic peer-cohort benchmark for one active rural hospital against its exact state + CAH/PPS + independence cohort",
+        "parameters": [
+          {
+            "name": "ccn",
+            "in": "path",
+            "required": true,
+            "description": "6-character CMS Certification Number (for example, 171370) or hospital URL slug.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9-]+$",
+              "maxLength": 140
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live peer-cohort benchmark across operating margin, verified days cash, plant age, stress score, and verified RHTP award.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "receipt",
+                    "data"
+                  ],
+                  "properties": {
+                    "receipt": {
+                      "$ref": "#/components/schemas/Receipt"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Live hospital peer-cohort benchmark",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed hospital identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Hospital not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/mcp": {
       "post": {
         "operationId": "invokeMcpJsonRpc",
@@ -3083,11 +3578,11 @@
         "properties": {
           "release_id": {
             "type": "string",
-            "example": "2026-12-25-fy25"
+            "example": "2026-12-26-batch56"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
+            "example": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613"
           },
           "query_id": {
             "type": "string"
@@ -3166,7 +3661,7 @@
           },
           "version": {
             "type": "string",
-            "example": "2.3.0"
+            "example": "3.1.0"
           },
           "endpoint": {
             "type": "string",
@@ -3211,11 +3706,11 @@
           },
           "release_id": {
             "type": "string",
-            "example": "2026-12-25-fy25"
+            "example": "2026-12-26-batch56"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
+            "example": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613"
           },
           "docs_url": {
             "type": "string",
@@ -3782,15 +4277,15 @@
         "properties": {
           "current_version": {
             "type": "string",
-            "example": "2.3.0"
+            "example": "3.1.0"
           },
           "current_release_id": {
             "type": "string",
-            "example": "2026-12-25-fy25"
+            "example": "2026-12-26-batch56"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
+            "example": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613"
           },
           "architecture": {
             "type": "object",

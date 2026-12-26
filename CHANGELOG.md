@@ -3,6 +3,17 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## [3.1.0] - 50-of-50 Verified National Open-Data & Intelligence Pack (`2026-12-26-v3.1-intel`, API/MCP v3.1.0)
+
+### Added & Changed
+- **3 New ZSTD Apache Parquet Tables (`14` Total in `warehouse/`, Mirrored in `data/`, Manifest `data/v3-intelligence-manifest.json`):**
+  - `hospital_financial_stress_v1.parquet` (`1,838` active rural hospitals, `52` columns, 5-year CMS HCRIS financial stress diagnostics, zero negative days-cash artifacts, fail-closed suppression).
+  - `rural_cpa_audit_market_v1.parquet` (`117` canonical public GSA FAC rural CPA firms, `21` columns, firm-level aggregates only, strictly zero PII).
+  - `state_rhtp_vouchers_50of50_v1.parquet` (`50` of `50` US states verified, `0` fallback stubs, `27` columns covering reimbursement portals, draw cadences, subrecipient administrative/indirect caps, match rules, period-of-performance dates, capital exclusions, and scoring rubric summaries; completes Wave 3 states OH, RI, HI, CA, FL, AR, LA, NH, WI, SC, MI, MD, MA).
+- **Live API & MCP v3.1.0 Sync (`31` Read-Only Tools, `7` Resources, `45` OpenAPI 3.1.0 Paths):**
+  - Synced `mcp/openapi-chatgpt.json` verbatim from live `https://api.ruralhealthdesk.com/v1/openapi.json` (`45` paths, `v3.1.0`) and upgraded `mcp/server.json` (`31` tools including `search_hospital_financial_stress`, `get_hospital_stress_diagnostic`, `get_rural_cpa_audit_market`, `get_state_rhtp_voucher_spec`, and `compare_hospital_peer_cohort`; `7` resources adding `rhd://stress-index-summary`).
+- **Byte-Exact Core Parity Preserved:** Kept all `11` existing Parquet tables and `data/release-manifest.json` (`2026-12-26-batch56`, `worker_snapshot_sha256`: `a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613`) 100% untouched.
+
 ## 2026-12-25 (v2.3.0)
 
 - Synced `rhd-worker-snapshot.json`, `rural-hospitals-benchmark.csv`, SQLite/DuckDB warehouse, and `rural_hospitals.parquet` to canonical FY 2025 full-year CMS HCRIS parity (`2026-12-25-fy25`: 1,740 FY 2025, 87 FY 2024, 12 NONE; 979 hospitals upgraded; negative Days Cash artifacts suppressed; explicit `fy_label` carried).
