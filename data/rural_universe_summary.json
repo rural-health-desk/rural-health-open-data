@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "universe_release_id": "2026-12-23-universe-v1",
-  "hospital_baseline_release_id": "2026-12-22-v2",
-  "hospital_worker_snapshot_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
+  "hospital_baseline_release_id": "2026-12-25-fy25",
+  "hospital_worker_snapshot_sha256": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba",
   "as_of_date": "2026-12-23",
   "license_data": "CC-BY-4.0",
-  "universe_sha256": "a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757",
+  "universe_sha256": "1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89",
   "national_totals": {
     "total_organizations": 6816,
     "total_facilities_and_sites": 19542,

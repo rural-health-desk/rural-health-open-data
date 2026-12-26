@@ -3,7 +3,7 @@
   "name": "io.github.rural-health-desk/rural-health-desk-open-data",
   "title": "Rural Health Desk Open Data MCP Server",
   "description": "Read-only rural health safety-net, RHTP, 2027 deadlines, 77-rule grant rulebook, and 2 CFR 200 MCP.",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "websiteUrl": "https://ruralhealthdesk.com/open-data/",
   "repository": {
     "url": "https://github.com/rural-health-desk/rural-health-open-data",
@@ -18,16 +18,16 @@
   "_meta": {
     "com.ruralhealthdesk/open-data": {
       "server_id": "rural-health-desk-open-data",
-      "release_id": "2026-12-22-v2",
+      "release_id": "2026-12-25-fy25",
       "universe_release_id": "2026-12-23-universe-v1",
       "deadlines_release_id": "2026-12-23-deadlines-v1",
-      "dataset_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
-      "universe_sha256": "a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757",
+      "dataset_sha256": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba",
+      "universe_sha256": "1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89",
       "deadlines_sha256": "837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6",
       "grant_calendar_sha256": "e5a2c62e943b1fe8119fbd97f9278b490be57e17cb8ab8fd759207f9c2c45d1f",
       "pbc_crosswalk_sha256": "f7c0c09328bc656a90c3adddf115179367f107300fbfa82909cd6c78be3b64b2",
       "grant_deadlines_tracked": 95,
-      "api_version": "2.2.0",
+      "api_version": "2.3.0",
       "read_only": true,
       "authentication": {
         "required": false,

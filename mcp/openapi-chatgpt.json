@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Rural Health Desk Open Data API",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "summary": "Read-only public REST API and Streamable HTTP MCP server for US rural hospital, RHTP, and 2 CFR Part 200 reference datasets.",
     "description": "Serves immutable public-record snapshots compiled from CMS HCRIS Form 2552-10 cost reports, HRSA Data Warehouse shortage designations, USAspending.gov obligation and outlay records, state RHTP agency notices, and deterministic 2 CFR Part 200 / P.L. 119-21 compliance references. Strictly read-only, hospital-side, and free of executive PII. Informational public-record synthesis only. Not a CPA audit opinion or legal advice.",
     "license": {
@@ -124,7 +124,7 @@
                     },
                     "version": {
                       "type": "string",
-                      "example": "2.2.0"
+                      "example": "2.3.0"
                     },
                     "read_only": {
                       "type": "boolean"
@@ -3083,11 +3083,11 @@
         "properties": {
           "release_id": {
             "type": "string",
-            "example": "2026-12-22-v2"
+            "example": "2026-12-25-fy25"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
+            "example": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
           },
           "query_id": {
             "type": "string"
@@ -3166,7 +3166,7 @@
           },
           "version": {
             "type": "string",
-            "example": "2.2.0"
+            "example": "2.3.0"
           },
           "endpoint": {
             "type": "string",
@@ -3211,11 +3211,11 @@
           },
           "release_id": {
             "type": "string",
-            "example": "2026-12-22-v2"
+            "example": "2026-12-25-fy25"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
+            "example": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
           },
           "docs_url": {
             "type": "string",
@@ -3782,15 +3782,15 @@
         "properties": {
           "current_version": {
             "type": "string",
-            "example": "2.2.0"
+            "example": "2.3.0"
           },
           "current_release_id": {
             "type": "string",
-            "example": "2026-12-22-v2"
+            "example": "2026-12-25-fy25"
           },
           "dataset_sha256": {
             "type": "string",
-            "example": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
+            "example": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
           },
           "architecture": {
             "type": "object",

@@ -32,7 +32,7 @@ from sync_release import RELEASE_FILES, sha256_file, verify_release_dir
 from weekly_release_check import compute_release_diff, render_markdown_report
 
 EXPECTED_WORKER_SNAPSHOT_SHA256 = (
-    "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
+    "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
 )
 LOCAL_WORKER_SNAPSHOT = DATA_DIR / "rhd-worker-snapshot.json"
 SOURCE_WORKER_SNAPSHOT = pathlib.Path(
@@ -55,7 +55,7 @@ def built_warehouse() -> dict:
 
 def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
     report = verify_release_dir(DATA_DIR)
-    assert report["release_id"] == "2026-12-22-v2"
+    assert report["release_id"] == "2026-12-25-fy25"
     assert report["license_data"] == "CC-BY-4.0"
     manifest_sha = report["worker_snapshot_sha256"]
     assert re.fullmatch(r"[a-f0-9]{64}", manifest_sha)
@@ -113,7 +113,7 @@ def test_warehouse_manifest_and_hashes(built_warehouse: dict) -> None:
     assert manifest_path.is_file()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     rel_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
-    assert manifest["release_id"] == "2026-12-22-v2"
+    assert manifest["release_id"] == "2026-12-25-fy25"
     assert manifest["worker_snapshot_sha256"] == rel_manifest["worker_snapshot_sha256"]
     assert manifest["engines"]["sqlite3"] is True
     assert manifest["engines"]["duckdb_installed"] is True
@@ -533,8 +533,8 @@ def test_native_duckdb_replay_state_peer_benchmark_v1_1_1_receipts(monkeypatch: 
         assert float(ks["award_min_usd"]) == 141099.0
         assert float(ks["award_median_usd"]) == 1555143.0
         assert float(ks["award_max_usd"]) == 2978899.0
-        assert float(ks["median_operating_margin_pct"]) == -18.4
-        assert float(ks["median_days_cash"]) == 78.5
+        assert float(ks["median_operating_margin_pct"]) == -18.0
+        assert float(ks["median_days_cash"]) == 73.5
         assert ks["median_contract_labor_usd"] is None
 
         # 2. CT CAH-only empty cohort: counts MUST be 0 (not NULL), medians/min/max NULL
@@ -560,7 +560,7 @@ def test_native_duckdb_replay_state_peer_benchmark_v1_1_1_receipts(monkeypatch: 
         assert az["hospital_count"] == 23
         assert az["funded_facility_count"] == 0
         assert az["unmatched_count"] == 23
-        assert float(az["median_days_cash"]) == 220.2
+        assert float(az["median_days_cash"]) == 213.7
     finally:
         con.close()
 
@@ -635,9 +635,9 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                     "award_p75_usd": 2225777.0,
                     "award_max_usd": 17122625.0,
                     "award_total_usd": 1216367842.0,
-                    "median_operating_margin_pct": -4.6,
-                    "median_days_cash": 112.6,
-                    "median_contract_labor_usd": 953720.0,
+                    "median_operating_margin_pct": -4.2,
+                    "median_days_cash": 109.9,
+                    "median_contract_labor_usd": 837660.0,
                 },
             ),
             (
@@ -655,9 +655,9 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                     "award_p75_usd": 2175000.0,
                     "award_max_usd": 17122625.0,
                     "award_total_usd": 916947365.0,
-                    "median_operating_margin_pct": -4.5,
-                    "median_days_cash": 120.4,
-                    "median_contract_labor_usd": 589423.0,
+                    "median_operating_margin_pct": -4.1,
+                    "median_days_cash": 118.0,
+                    "median_contract_labor_usd": 333776.0,
                 },
             ),
             (
@@ -675,8 +675,8 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                     "award_p75_usd": 2409781.0,
                     "award_max_usd": 13438749.0,
                     "award_total_usd": 807983058.0,
-                    "median_operating_margin_pct": -8.3,
-                    "median_days_cash": 125.7,
+                    "median_operating_margin_pct": -9.0,
+                    "median_days_cash": 121.2,
                     "median_contract_labor_usd": 1295001.0,
                 },
             ),
@@ -695,9 +695,9 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                     "award_p75_usd": 2385822.0,
                     "award_max_usd": 11657685.0,
                     "award_total_usd": 648674141.0,
-                    "median_operating_margin_pct": -8.3,
-                    "median_days_cash": 128.7,
-                    "median_contract_labor_usd": None,
+                    "median_operating_margin_pct": -9.1,
+                    "median_days_cash": 126.4,
+                    "median_contract_labor_usd": 3445397.0,
                 },
             ),
         ]
@@ -775,12 +775,12 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
     diff_baseline = compute_release_diff(
         current_manifest_path=DATA_DIR / "release-manifest.json",
     )
-    assert diff_baseline["current_release_id"] == "2026-12-22-v2"
+    assert diff_baseline["current_release_id"] == "2026-12-25-fy25"
     assert diff_baseline["previous_release_id"] is None
     assert diff_baseline["worker_snapshot_changed"] is None
     assert all(fd["status"] == "baseline" for fd in diff_baseline["file_diffs"])
     md_base = render_markdown_report(diff_baseline)
-    assert "# Weekly Release Check: 2026-12-22-v2" in md_base
+    assert "# Weekly Release Check: 2026-12-25-fy25" in md_base
     assert "Local Data Checksum Audit:** PASS" in md_base
 
     # 2. Verify --current verifies its own parent directory (fail-closed on tampered copy)
@@ -799,7 +799,7 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
         data_dir=DATA_DIR,
         previous_data_dir=DATA_DIR,
     )
-    assert diff_same["current_release_id"] == "2026-12-22-v2"
+    assert diff_same["current_release_id"] == "2026-12-25-fy25"
     assert diff_same["worker_snapshot_changed"] is False
     assert diff_same["awards_diff"]["added_count"] == 0
     assert diff_same["awards_diff"]["removed_count"] == 0
@@ -866,7 +866,7 @@ def test_mcp_configs_valid() -> None:
         "websiteUrl",
     }
     assert set(server_cfg.keys()).issubset(allowed_top_keys)
-    assert server_cfg["version"] == "2.2.0"
+    assert server_cfg["version"] == "2.3.0"
     assert 1 <= len(server_cfg["description"]) <= 100
     assert server_cfg["remotes"][0]["type"] == "streamable-http"
     assert server_cfg["remotes"][0]["url"] == expected_url

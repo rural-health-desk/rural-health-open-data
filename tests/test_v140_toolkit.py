@@ -22,7 +22,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from run_query import execute_local_sql
 
 CANONICAL_MCP_URL = "https://api.ruralhealthdesk.com/mcp"
-EXPECTED_SHA = "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
+EXPECTED_SHA = "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
 
 
 def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
@@ -48,7 +48,7 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
     assert oa_path.is_file()
     oa = json.loads(oa_path.read_text(encoding="utf-8"))
     assert oa["openapi"] == "3.1.0"
-    assert oa["info"]["version"] == "2.2.0"
+    assert oa["info"]["version"] == "2.3.0"
     assert oa["servers"][0]["url"] == "https://api.ruralhealthdesk.com"
     for route in (
         "/v1/health",
@@ -82,8 +82,8 @@ def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
 
     server = json.loads((MCP_DIR / "server.json").read_text(encoding="utf-8"))
     meta = server["_meta"]["com.ruralhealthdesk/open-data"]
-    assert server["version"] == "2.2.0"
-    assert meta["api_version"] == "2.2.0"
+    assert server["version"] == "2.3.0"
+    assert meta["api_version"] == "2.3.0"
     assert meta["dataset_sha256"] == EXPECTED_SHA
     assert len(meta["universe_sha256"]) == 64
     assert len(meta["deadlines_sha256"]) == 64
@@ -171,7 +171,7 @@ def test_python_and_duckdb_examples_execute_cleanly() -> None:
     )
     payload = json.loads(res_quick.stdout)
     assert payload["ok"] is True
-    assert payload["api_version"] == "2.2.0"
+    assert payload["api_version"] == "2.3.0"
     assert payload["mcp_tools"] == 26
     assert payload["mcp_resources"] == 6
     assert payload["rulebook_rules_tracked"] == 77
@@ -197,7 +197,7 @@ def test_institutional_docs_completeness_and_hygiene() -> None:
         assert "200.501(h)" not in text.lower(), f"Obsolete 200.501(h) in {doc_name}"
         assert "glenview" not in text.lower(), f"Location tag in {doc_name}"
         assert "san antonio" not in text.lower(), f"Location tag in {doc_name}"
-        assert "2.2.0" in text, f"{doc_name} missing 2.2.0 reference"
+        assert "2.3.0" in text, f"{doc_name} missing 2.3.0 reference"
 
 
 def test_supplements_manifest_sha256_and_hygiene() -> None:

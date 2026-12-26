@@ -3,6 +3,11 @@
 All notable releases and schema updates for the Rural Health Open Data Toolkit
 and public dataset bundle are documented in this file.
 
+## 2026-12-25 (v2.3.0)
+
+- Synced `rhd-worker-snapshot.json`, `rural-hospitals-benchmark.csv`, SQLite/DuckDB warehouse, and `rural_hospitals.parquet` to canonical FY 2025 full-year CMS HCRIS parity (`2026-12-25-fy25`: 1,740 FY 2025, 87 FY 2024, 12 NONE; 979 hospitals upgraded; negative Days Cash artifacts suppressed; explicit `fy_label` carried).
+- Updated `worker_snapshot_sha256` to `cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba` and `universe_sha256` to `1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89` across all public manifests, API/MCP v2.3.0, and docs.
+
 ## [2.2.0] - Plain-English Grant Rulebook, Worksheet A-8 & Custom Domain Cutover (`2026-12-24-rulebook-v1`, API/MCP v2.2.0)
 
 ### Added & Changed

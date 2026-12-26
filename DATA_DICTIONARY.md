@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Release: `2026-12-22-v2` + `2026-12-23-universe-v1` + `2026-12-23-deadlines-v1` + `2026-12-24-rulebook-v1` (plus v5 supplements) | Toolkit Version: `2.2.0` | API Version: `2.2.0` | Data License: CC BY 4.0
+Release: `2026-12-22-v2` + `2026-12-23-universe-v1` + `2026-12-23-deadlines-v1` + `2026-12-24-rulebook-v1` (plus v5 supplements) | Toolkit Version: `2.3.0` | API Version: `2.3.0` | Data License: CC BY 4.0
 
 Every table shipped in `data/` (CSV and JSON) and `warehouse/` (ZSTD-compressed Apache Parquet, DuckDB, and SQLite) follows a strict missing-value convention: unreported public-filing fields and unmatched hospital award totals remain blank (SQL `NULL`), never coerced to `0`.
 
@@ -122,7 +122,7 @@ Four immutable, zero-PII reference datasets are served directly by the live Clou
 
 ## 6. Expanded Rural Healthcare Safety-Net Universe Tables (v2.0.0, Release `2026-12-23-universe-v1`)
 
-Three strictly zero-PII ZSTD-compressed Apache Parquet tables are committed in `data/` and mirrored into `warehouse/` alongside a unified `rural_safety_net_universe` DuckDB/SQLite view and `data/rural_universe_summary.json` (`universe_sha256`: `a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757`):
+Three strictly zero-PII ZSTD-compressed Apache Parquet tables are committed in `data/` and mirrored into `warehouse/` alongside a unified `rural_safety_net_universe` DuckDB/SQLite view and `data/rural_universe_summary.json` (`universe_sha256`: `1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89`):
 
 ### 6.1 `rural_fqhcs` (`data/rural_fqhcs.parquet`, `warehouse/rural_fqhcs.parquet`)
 

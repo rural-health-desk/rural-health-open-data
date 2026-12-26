@@ -1,10 +1,10 @@
 {
-  "release_id": "2026-12-22-v2",
-  "generated_at": "2026-12-22T22:45:00Z",
+  "release_id": "2026-12-25-fy25",
+  "generated_at": "2026-12-25T23:10:00Z",
   "schema_version": "1.0.0",
   "license_data": "CC-BY-4.0",
   "license_code": "MIT",
-  "worker_snapshot_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
+  "worker_snapshot_sha256": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba",
   "notice": "Zero-PII public rural hospital benchmark and RHTP award evidence bundle compiled from CMS Medicare Cost Reports, HRSA Data Warehouse, USAspending, and public state RHTP notices. Operational reference only; not legal advice or a CPA audit opinion.",
   "counts": {
     "states": 50,
@@ -34,10 +34,10 @@
   },
   "files": {
     "src/data/rhd-public-data.json": {
-      "bytes": 27538007,
+      "bytes": 33797260,
       "rows": 1839,
       "format": "json",
-      "sha256": "e04be1268596660f91cd7f6cee45049859980b126f479235b8d038f22f7e80b7"
+      "sha256": "a1d2ae8f40ea58cbf49e7c5f66394d56b8bc828a6027aa1a85b565d49905820b"
     },
     "public/data/lookup-index.json": {
       "bytes": 746264,
@@ -52,10 +52,10 @@
       "sha256": "dcae496f006489d7e41268ca44b16e403485a62d95da62871e0feaef08b78266"
     },
     "public/data/rural-hospitals-benchmark.csv": {
-      "bytes": 595256,
+      "bytes": 595441,
       "rows": 1839,
       "format": "csv",
-      "sha256": "323e79d36192c5e478af236da3f048a398f97df3110d4ff8cab74019cc94ef1b"
+      "sha256": "10fc22fd41615c96c96a886fa39c691bb999ca84b2f433139a0cae8386972915"
     },
     "public/data/rhtp-award-actions.csv": {
       "bytes": 651140,
@@ -70,10 +70,10 @@
       "sha256": "6f090d3e4c10d0064be68ffa7822a9d66c9265aaca63ac6be1bcf747f6fdf39b"
     },
     "public/data/rhd-worker-snapshot.json": {
-      "bytes": 2856954,
+      "bytes": 2983585,
       "rows": 1839,
       "format": "json",
-      "sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738"
+      "sha256": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
     },
     "src/data/corrections.json": {
       "bytes": 833,

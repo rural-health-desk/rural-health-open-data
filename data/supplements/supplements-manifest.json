@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "as_of_date": "2026-12-22",
   "license_data": "CC-BY-4.0",
-  "core_worker_snapshot_sha256": "4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738",
+  "core_worker_snapshot_sha256": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba",
   "notice": "Additive verified public-record supplements synced alongside the immutable core 2026-12-22-v2 release bundle. Zero PII, zero PHI, zero CPA audit opinions or legal advice.",
   "files": {
     "fac-cpa-national-summary.json": {

@@ -15,7 +15,7 @@ Built for rural healthcare CFOs, healthcare CPAs, State Offices of Rural Health
 assistants who require reproducible, cryptographically verified public figures
 with zero login and zero vendor lock-in.
 
-## Dataset Coverage (Release `2026-12-22-v2` + Universe `2026-12-23-universe-v1` + Deadlines `2026-12-23-deadlines-v1` + Rulebook `2026-12-24-rulebook-v1`, Toolkit v2.2.0, API/MCP v2.2.0)
+## Dataset Coverage (Release `2026-12-22-v2` + Universe `2026-12-23-universe-v1` + Deadlines `2026-12-23-deadlines-v1` + Rulebook `2026-12-24-rulebook-v1`, Toolkit v2.3.0, API/MCP v2.3.0)
 
 - **Plain-English Rural Healthcare Grant Rulebook (`77` atomic rules: `27` federal/cross-program rules incl. CAH Worksheet A-8 `RHD-AUDIT-005` + `50` state RHTP overlays; `rulebook_sha256`: `37d5c9d1df4db335b098140009a5288846c5a17d475903bff59a5a6b49182a86`):**
   - Searchable rule table (`warehouse/rural_grant_rulebook.parquet`, `data/rhd-rulebook-v1.json`) pairing plain-English rules with exact CFR/CMS FAQ citations, 2024 to 2026 threshold change histories, policy conflict resolutions, and CPA Single Audit PBC codes.
@@ -25,7 +25,7 @@ with zero login and zero vendor lock-in.
   - **41 Federal Rural Healthcare NOFOs:** Strictly upcoming or 2027 rolling/forecasted opportunities across HRSA BPHC Section 330 (including posted Dec 30, 2026 and Jan 8, 2027 SAC cohorts), HRSA FORHP, USDA Rural Development Community Facilities and DLT, SAMHSA Behavioral Health/CCBHC/Rural EMS, IHS Tribal Health, CDC Public Health Infrastructure, FCC Rural Health Care, and HHS ASPR HPP (`100%` `.gov` source URLs, zero expired 2025/2026 notices).
   - **Canonical Manifest and JSON Snapshot** (`data/rural-grant-deadlines-manifest.json`, `data/rural-grant-deadlines-v1.json`): Exact row counts, column counts, and SHA-256 verification digests.
 
-- **Expanded Rural Healthcare Safety-Net Universe (`6,816` organizations covering `19,542` facilities and sites, `$11.96B` disclosed recent funding, `2,159` organizations at `$1M+` Single Audit exposure; `universe_sha256`: `a0812aa1538c4406ab1196216f872a2f43914251ddb2ca7c647a0996f20dc757`):**
+- **Expanded Rural Healthcare Safety-Net Universe (`6,816` organizations covering `19,542` facilities and sites, `$11.96B` disclosed recent funding, `2,159` organizations at `$1M+` Single Audit exposure; `universe_sha256`: `1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89`):**
   - **1,839 rural hospitals** (`data/rural-hospitals-benchmark.csv`, `warehouse/rural_hospitals.parquet`): 763 funded across 37 states ($1,216,367,842 disclosed USD, 397 at $1M+, 860 independent, 1,384 CAHs).
   - **1,542 Federally Qualified Health Centers** (`data/rural_fqhcs.parquet`, `warehouse/rural_fqhcs.parquet`): 11,136 CMS PECOS sites across 55 states and territories (1,289 funded totaling $6,782,255,175 in recent FY2024-FY2027 public awards, 1,187 at $1M+).
   - **2,449 institutional Rural Health Clinics** (`data/rural_rhcs.parquet`, `warehouse/rural_rhcs.parquet`): 5,581 CMS-certified clinics across 46 states and territories (1,827 `provider_based` / 4,292 clinics including 460 linked to tracked rural hospitals; 622 `independent_or_group` / 1,289 clinics; 444 funded non-hospital-linked organizations totaling $1,097,089,227, 219 at $1M+; 42 sole-proprietor physician PII records excluded and 88 remapped to institutional DBA names).
@@ -72,7 +72,7 @@ with zero login and zero vendor lock-in.
 - **Worker API snapshot and immutable manifest** (`data/rhd-worker-snapshot.json`,
   `data/release-manifest.json`): Exact byte counts and SHA-256 digests for every
   file in the release (`worker_snapshot_sha256`:
-  `4f5a72750cf749f47333bc49bae0b91f43b64a4bb79dfc48c562307204be3738`).
+  `cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba`).
 
 See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for every column definition and
 [METHODOLOGY.md](METHODOLOGY.md) for primary source lineage and `2 CFR Part 200`

@@ -1,4 +1,4 @@
-"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v2.2.0) and toolkit v2.2.0.
+"""Zero-dependency quickstart for the Rural Health Desk Open Data REST API (v2.3.0) and toolkit v2.2.0.
 
 Uses only the Python standard library (urllib.request and json).
 Run live against the Cloudflare Worker:
@@ -17,7 +17,7 @@ import urllib.request
 from typing import Any
 
 BASE_URL = "https://api.ruralhealthdesk.com"
-USER_AGENT = "rural-health-open-data-quickstart/2.2.0"
+USER_AGENT = "rural-health-open-data-quickstart/2.3.0"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -58,8 +58,8 @@ def run_selftest() -> int:
     server = json.loads(server_path.read_text(encoding="utf-8"))
     openapi = json.loads(openapi_path.read_text(encoding="utf-8"))
 
-    assert server["version"] == "2.2.0"
-    assert openapi["info"]["version"] == "2.2.0"
+    assert server["version"] == "2.3.0"
+    assert openapi["info"]["version"] == "2.3.0"
     assert (
         server["_meta"]["com.ruralhealthdesk/open-data"]["dataset_sha256"]
         == manifest["worker_snapshot_sha256"]
