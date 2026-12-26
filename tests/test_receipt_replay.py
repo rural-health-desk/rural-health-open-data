@@ -32,7 +32,7 @@ from sync_release import RELEASE_FILES, sha256_file, verify_release_dir
 from weekly_release_check import compute_release_diff, render_markdown_report
 
 EXPECTED_WORKER_SNAPSHOT_SHA256 = (
-    "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
+    "407fd0eedf0f3a5fad9065a575f401517affddc78572b46d1cb3c87bfe1e127e"
 )
 LOCAL_WORKER_SNAPSHOT = DATA_DIR / "rhd-worker-snapshot.json"
 SOURCE_WORKER_SNAPSHOT = pathlib.Path(
@@ -55,7 +55,7 @@ def built_warehouse() -> dict:
 
 def test_release_manifest_and_worker_snapshot_sha256_parity() -> None:
     report = verify_release_dir(DATA_DIR)
-    assert report["release_id"] == "2026-12-25-fy25"
+    assert report["release_id"] == "2026-12-26-batch4"
     assert report["license_data"] == "CC-BY-4.0"
     manifest_sha = report["worker_snapshot_sha256"]
     assert re.fullmatch(r"[a-f0-9]{64}", manifest_sha)
@@ -113,7 +113,7 @@ def test_warehouse_manifest_and_hashes(built_warehouse: dict) -> None:
     assert manifest_path.is_file()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     rel_manifest = json.loads((DATA_DIR / "release-manifest.json").read_text(encoding="utf-8"))
-    assert manifest["release_id"] == "2026-12-25-fy25"
+    assert manifest["release_id"] == "2026-12-26-batch4"
     assert manifest["worker_snapshot_sha256"] == rel_manifest["worker_snapshot_sha256"]
     assert manifest["engines"]["sqlite3"] is True
     assert manifest["engines"]["duckdb_installed"] is True
@@ -266,7 +266,7 @@ def test_receipt_replay_parity_against_worker_snapshot(built_warehouse: dict) ->
     _, sum_rows = execute_local_sql(summary_sql, db_path=db_path)
     assert len(sum_rows) == 1
     assert sum_rows[0]["total_hospitals"] == snap["summary"]["total_hospitals"] == 1839
-    assert sum_rows[0]["independent_hospitals"] == snap["summary"]["independent_hospitals"] == 860
+    assert sum_rows[0]["independent_hospitals"] == snap["summary"]["independent_hospitals"] == 859
     assert sum_rows[0]["cah_hospitals"] == snap["summary"]["cah_hospitals"] == 1384
     assert sum_rows[0]["awarded_hospitals"] == snap["summary"]["awarded_hospitals"] == 763
 
@@ -396,8 +396,8 @@ def test_native_duckdb_replay_epic_ehr_receipt(monkeypatch: pytest.MonkeyPatch) 
 
     assert len(rows) == 25
     assert total_epic >= 590
-    assert rows[0]["ccn"] == "061318"
-    assert float(rows[0]["total_verified_facility_awards_usd"]) == 7747490.0
+    assert rows[0]["ccn"] == "241368"
+    assert float(rows[0]["total_verified_facility_awards_usd"]) == 7689287.0
     amounts = [float(r["total_verified_facility_awards_usd"]) for r in rows if r["total_verified_facility_awards_usd"] is not None]
     assert amounts == sorted(amounts, reverse=True)
 
@@ -634,7 +634,7 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                     "award_median_usd": 1110146.0,
                     "award_p75_usd": 2225777.0,
                     "award_max_usd": 17122625.0,
-                    "award_total_usd": 1216367842.0,
+                    "award_total_usd": 1216156099.0,
                     "median_operating_margin_pct": -4.2,
                     "median_days_cash": 109.9,
                     "median_contract_labor_usd": 837660.0,
@@ -654,7 +654,7 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                     "award_median_usd": 1043942.0,
                     "award_p75_usd": 2175000.0,
                     "award_max_usd": 17122625.0,
-                    "award_total_usd": 916947365.0,
+                    "award_total_usd": 916735622.0,
                     "median_operating_margin_pct": -4.1,
                     "median_days_cash": 118.0,
                     "median_contract_labor_usd": 333776.0,
@@ -665,16 +665,16 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                 True,
                 " WHERE is_independent = TRUE",
                 {
-                    "hospital_count": 860,
-                    "funded_facility_count": 471,
+                    "hospital_count": 859,
+                    "funded_facility_count": 470,
                     "unmatched_count": 389,
                     "states_with_funded_facilities": 34,
                     "award_min_usd": 7800.0,
-                    "award_p25_usd": 533715.0,
-                    "award_median_usd": 1272647.0,
-                    "award_p75_usd": 2409781.0,
+                    "award_p25_usd": 532815.0,
+                    "award_median_usd": 1263299.0,
+                    "award_p75_usd": 2409345.0,
                     "award_max_usd": 13438749.0,
-                    "award_total_usd": 807983058.0,
+                    "award_total_usd": 800451283.0,
                     "median_operating_margin_pct": -9.0,
                     "median_days_cash": 121.2,
                     "median_contract_labor_usd": 1295001.0,
@@ -691,10 +691,10 @@ def test_native_duckdb_replay_v1_2_0_eligibility_and_national_benchmarks_receipt
                     "states_with_funded_facilities": 33,
                     "award_min_usd": 7800.0,
                     "award_p25_usd": 401246.0,
-                    "award_median_usd": 1301814.0,
+                    "award_median_usd": 1315001.0,
                     "award_p75_usd": 2385822.0,
                     "award_max_usd": 11657685.0,
-                    "award_total_usd": 648674141.0,
+                    "award_total_usd": 648462398.0,
                     "median_operating_margin_pct": -9.1,
                     "median_days_cash": 126.4,
                     "median_contract_labor_usd": 3445397.0,
@@ -775,12 +775,12 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
     diff_baseline = compute_release_diff(
         current_manifest_path=DATA_DIR / "release-manifest.json",
     )
-    assert diff_baseline["current_release_id"] == "2026-12-25-fy25"
+    assert diff_baseline["current_release_id"] == "2026-12-26-batch4"
     assert diff_baseline["previous_release_id"] is None
     assert diff_baseline["worker_snapshot_changed"] is None
     assert all(fd["status"] == "baseline" for fd in diff_baseline["file_diffs"])
     md_base = render_markdown_report(diff_baseline)
-    assert "# Weekly Release Check: 2026-12-25-fy25" in md_base
+    assert "# Weekly Release Check: 2026-12-26-batch4" in md_base
     assert "Local Data Checksum Audit:** PASS" in md_base
 
     # 2. Verify --current verifies its own parent directory (fail-closed on tampered copy)
@@ -799,7 +799,7 @@ def test_weekly_release_check_diff_and_markdown(tmp_path: pathlib.Path) -> None:
         data_dir=DATA_DIR,
         previous_data_dir=DATA_DIR,
     )
-    assert diff_same["current_release_id"] == "2026-12-25-fy25"
+    assert diff_same["current_release_id"] == "2026-12-26-batch4"
     assert diff_same["worker_snapshot_changed"] is False
     assert diff_same["awards_diff"]["added_count"] == 0
     assert diff_same["awards_diff"]["removed_count"] == 0

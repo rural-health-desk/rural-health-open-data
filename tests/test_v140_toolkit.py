@@ -22,7 +22,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from run_query import execute_local_sql
 
 CANONICAL_MCP_URL = "https://api.ruralhealthdesk.com/mcp"
-EXPECTED_SHA = "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba"
+EXPECTED_SHA = "407fd0eedf0f3a5fad9065a575f401517affddc78572b46d1cb3c87bfe1e127e"
 
 
 def test_all_ai_client_configs_and_chatgpt_openapi() -> None:

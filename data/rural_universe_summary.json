@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "universe_release_id": "2026-12-23-universe-v1",
-  "hospital_baseline_release_id": "2026-12-25-fy25",
-  "hospital_worker_snapshot_sha256": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba",
+  "hospital_baseline_release_id": "2026-12-26-batch4",
+  "hospital_worker_snapshot_sha256": "407fd0eedf0f3a5fad9065a575f401517affddc78572b46d1cb3c87bfe1e127e",
   "as_of_date": "2026-12-23",
   "license_data": "CC-BY-4.0",
   "universe_sha256": "1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89",
@@ -10,17 +10,17 @@
     "total_organizations": 6816,
     "total_facilities_and_sites": 19542,
     "total_funded_organizations": 3482,
-    "total_disclosed_funding_usd": 11956245192.65,
+    "total_disclosed_funding_usd": 11956033449.65,
     "total_single_audit_1m_organizations": 2159
   },
   "classes": {
     "rural_hospitals": {
       "org_count": 1839,
       "funded_org_count": 763,
-      "disclosed_funding_usd": 1216367842.0,
+      "disclosed_funding_usd": 1216156099.0,
       "single_audit_1m_count": 397,
       "states_represented": 47,
-      "independent_count": 860,
+      "independent_count": 859,
       "cah_count": 1384,
       "funded_states_count": 37
     },

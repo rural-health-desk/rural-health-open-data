@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "universe_release_id": "2026-12-23-universe-v1",
-  "hospital_baseline_release_id": "2026-12-25-fy25",
-  "hospital_worker_snapshot_sha256": "cb2dff4f13abea999ed3c6eb12ca802842a27a94c43108e78da52e0069d9a8ba",
+  "hospital_baseline_release_id": "2026-12-26-batch4",
+  "hospital_worker_snapshot_sha256": "407fd0eedf0f3a5fad9065a575f401517affddc78572b46d1cb3c87bfe1e127e",
   "as_of_date": "2026-12-23",
   "license_data": "CC-BY-4.0",
   "universe_sha256": "1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89",
@@ -39,9 +39,9 @@
       "sha256": "dbe378853144a1292a90cfc9dedf876dd70b2e4e0322072f91470ebdf43b1ba5"
     },
     "data/rural_universe_summary.json": {
-      "bytes": 79344,
+      "bytes": 79346,
       "rows": 55,
-      "sha256": "d9ec4f7f07e20df0ec3d7858b35e053a60b0b533e0e1adb6124fd11265750aa1"
+      "sha256": "d7fc0db210d02a1b4e892531e36a710b2a2f6346427ae1a8c825a8a504e44469"
     }
   }
 }
