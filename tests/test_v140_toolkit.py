@@ -22,7 +22,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from run_query import execute_local_sql
 
 CANONICAL_MCP_URL = "https://api.ruralhealthdesk.com/mcp"
-EXPECTED_SHA = "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613"
+EXPECTED_SHA = "c0010bacbd4da33cb291c2e3b52d70385922d5d45015363666073fb339c5d7a1"
 
 
 def test_all_ai_client_configs_and_chatgpt_openapi() -> None:
@@ -201,7 +201,7 @@ def test_python_and_duckdb_examples_execute_cleanly() -> None:
         check=True,
     )
     assert EXPECTED_SHA in res_duck.stdout
-    assert "total_actions=1434" in res_duck.stdout
+    assert "total_actions=1286" in res_duck.stdout
     assert "state_rhtp" in res_duck.stdout
     assert "federal_nofo" in res_duck.stdout
 

@@ -18,11 +18,11 @@
   "_meta": {
     "com.ruralhealthdesk/open-data": {
       "server_id": "rural-health-desk-open-data",
-      "release_id": "2026-12-26-batch56",
+      "release_id": "2026-12-26-batch7",
       "universe_release_id": "2026-12-23-universe-v1",
       "deadlines_release_id": "2026-12-23-deadlines-v1",
       "v3_intel_release_id": "2026-12-26-v3.1-intel",
-      "dataset_sha256": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613",
+      "dataset_sha256": "c0010bacbd4da33cb291c2e3b52d70385922d5d45015363666073fb339c5d7a1",
       "universe_sha256": "1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89",
       "deadlines_sha256": "837ff37483bc5ce3fa85e3af0fa93f148fa8d33a82cf8c2c002e25e81619a5d6",
       "stress_hospitals_count": 1838,

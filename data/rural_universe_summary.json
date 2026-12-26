@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "universe_release_id": "2026-12-23-universe-v1",
-  "hospital_baseline_release_id": "2026-12-26-batch4",
-  "hospital_worker_snapshot_sha256": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613",
+  "hospital_baseline_release_id": "2026-12-26-batch7",
+  "hospital_worker_snapshot_sha256": "c0010bacbd4da33cb291c2e3b52d70385922d5d45015363666073fb339c5d7a1",
   "as_of_date": "2026-12-23",
   "license_data": "CC-BY-4.0",
   "universe_sha256": "1be3513dab9a9b1ad072ea7f8ed9a5ea5a0cc87232385c943977cc144fbe4a89",

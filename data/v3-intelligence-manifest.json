@@ -3,8 +3,8 @@
   "release_id": "2026-12-26-v3.1-intel",
   "as_of_date": "2026-12-26",
   "license_data": "CC-BY-4.0",
-  "core_dataset_release_id": "2026-12-26-batch56",
-  "core_worker_snapshot_sha256": "a4060fe4e2cc62ceee130d8e4bc7d276c5cb904717ed7d8982a84366dea9e613",
+  "core_dataset_release_id": "2026-12-26-batch7",
+  "core_worker_snapshot_sha256": "c0010bacbd4da33cb291c2e3b52d70385922d5d45015363666073fb339c5d7a1",
   "counts": {
     "active_stress_hospitals": 1838,
     "canonical_cpa_firms": 117,
